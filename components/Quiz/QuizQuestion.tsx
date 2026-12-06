@@ -5,6 +5,8 @@ import { Card, Stack, Title, Button, Radio, Text, Paper, Image, Flex, Group, Vis
 import { IconCheck, IconX } from '@tabler/icons-react'
 import { useState, useEffect } from 'react'
 import DOMPurify from 'dompurify'
+import { RichText } from '@/components/RichText'
+import { htmlToPlainText } from '@/utils/html'
 
 interface QuizQuestionProps {
     item: QuizItem
@@ -103,7 +105,7 @@ const QuizQuestion = ({ item, onAnswer, onNext, feedback, shuffled, feedbackVisi
                     value={selectedIndex?.toString() || ''}
                     onChange={(value) => !isFeedbackMode && setUserSelectedIndex(parseInt(value))}
                     name={`question-${item.item_id}`}
-                    label={<VisuallyHidden>{item.stem}</VisuallyHidden>}
+                    label={<VisuallyHidden>{htmlToPlainText(item.stem)}</VisuallyHidden>}
                 >
                     <Stack gap="md" mt="md">
                         {shuffledIndices.map((shuffledIndex, displayIndex) => {
@@ -153,7 +155,7 @@ const QuizQuestion = ({ item, onAnswer, onNext, feedback, shuffled, feedbackVisi
                                             <Text size="sm" fw={500}>
                                                 Feedback:
                                             </Text>
-                                            <Text size="sm" dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(feedback.justification) }} />
+                                            <RichText size="sm" html={feedback.justification} />
                                         </>
                                     )}
 
@@ -162,7 +164,7 @@ const QuizQuestion = ({ item, onAnswer, onNext, feedback, shuffled, feedbackVisi
                                             <Text size="sm" fw={500}>
                                                 Reference:
                                             </Text>
-                                            <Text size="sm" dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(reference) }} />
+                                            <RichText size="sm" html={reference} />
                                         </>
                                     )}
                                 </>

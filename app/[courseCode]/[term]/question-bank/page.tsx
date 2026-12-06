@@ -10,6 +10,7 @@ import { useRouter } from 'next/navigation'
 import { Item } from '@/types'
 import { QuestionBankTable } from '@/components/Tables'
 import { EditQuestionModal } from '@/components/Modals'
+import { plainTextExcerpt } from '@/utils/html'
 
 
 const QuestionBankContent = () => {
@@ -437,7 +438,7 @@ const QuestionBankContent = () => {
                         <Box style={{ maxHeight: 200, overflowY: 'auto' }}>
                             {deletingItems.map((item, index) => (
                                 <Text key={item.id} size="sm" c="dimmed">
-                                    {index + 1}. {item.externalQuestionId} - {item.stem.substring(0, 50)}{item.stem.length > 50 ? '...' : ''}
+                                    {index + 1}. {item.externalQuestionId} - {plainTextExcerpt(item.stem, 50)}
                                 </Text>
                             ))}
                         </Box>
