@@ -21,6 +21,7 @@ import { IconCheck, IconX, IconClock, IconInfoCircle } from '@tabler/icons-react
 import { CompositeChart } from '@mantine/charts'
 import { FeedbackData, DetailedQuestionReview, feedbackLevels } from '@/types'
 import { getBloomColor } from '@/utils/getBloomColor'
+import { RichText } from '@/components/RichText'
 
 interface QuizFeedbackProps {
     feedbackData: FeedbackData
@@ -94,14 +95,12 @@ export default function QuizFeedback({ feedbackData, onContinue, onReturnToDashb
                 <Group gap="sm" align="flex-start">
                     {icon && <Box mt={2}>{icon}</Box>}
                     <Stack gap="xs" style={{ flex: 1 }}>
-                        <Group gap="xs">
+                        <Group gap="xs" align="flex-start" wrap="nowrap">
                             <Text fw={600}>{option.label}.</Text>
-                            <Text>{option.text}</Text>
+                            <RichText html={option.text} style={{ flex: 1, minWidth: 0, overflowX: 'auto' }} />
                         </Group>
                         {justificationVisible && option.justification && (
-                            <Text size="sm" style={{ fontStyle: 'italic' }}>
-                                {option.justification}
-                            </Text>
+                            <RichText size="sm" style={{ fontStyle: 'italic' }} html={option.justification} />
                         )}
                     </Stack>
                 </Group>
@@ -369,7 +368,7 @@ export default function QuizFeedback({ feedbackData, onContinue, onReturnToDashb
                                                     <Text fw={600} mb="xs">
                                                         Question:
                                                     </Text>
-                                                    <Text>{question.stem}</Text>
+                                                    <RichText html={question.stem} />
                                                 </Box>
 
                                                 {/* Figure if present */}
@@ -386,9 +385,7 @@ export default function QuizFeedback({ feedbackData, onContinue, onReturnToDashb
 
                                                 {/* Reference if present */}
                                                 {question.reference && (
-                                                    <Text size="sm" style={{ fontStyle: 'italic' }}>
-                                                        Reference: {question.reference}
-                                                    </Text>
+                                                    <RichText size="sm" style={{ fontStyle: 'italic' }} html={`Reference: ${question.reference}`} />
                                                 )}
 
                                                 <Divider />

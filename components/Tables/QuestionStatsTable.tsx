@@ -4,7 +4,8 @@ import { Paper, Title, Group, Badge, Text, Box, Flex } from '@mantine/core'
 import { DataTable, DataTableSortStatus } from 'mantine-datatable'
 import { useMemo, useState, useEffect } from 'react'
 import { QuestionData } from '@/types'
-import DOMPurify from 'dompurify'
+import { RichText } from '@/components/RichText'
+import { htmlToPlainText } from '@/utils/html'
 
 interface QuestionStatsTableProps {
     questions: QuestionData[]
@@ -94,7 +95,9 @@ export const QuestionStatsTable = ({ questions, selectedQuizId }: QuestionStatsT
                                     borderRadius: '6px',
                                     backgroundColor: option.isCorrect ? '#d1ecf1' : 'white',
                                     minWidth: 200,
-                                    flex: '1 1 200px'
+                                    maxWidth: '100%',
+                                    flex: '1 1 200px',
+                                    overflowX: 'auto'
                                 }}
                             >
                                 <Group justify="space-between" mb="xs">
@@ -112,7 +115,7 @@ export const QuestionStatsTable = ({ questions, selectedQuizId }: QuestionStatsT
                                         {percentage.toFixed(1)}%
                                     </Badge>
                                 </Group>
-                                <Text size="sm" mb="xs" dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(option.text) }} />
+                                <RichText size="sm" mb="xs" html={option.text} />
                             </Box>
                         )
                     })}
@@ -135,7 +138,7 @@ export const QuestionStatsTable = ({ questions, selectedQuizId }: QuestionStatsT
             sortable: true,
             width: 300,
             render: (question: QuestionData) => (
-                <Text size="sm" lineClamp={2} style={{ maxWidth: 300 }} dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(question.stem) }} />
+                <Text size="sm" lineClamp={2} style={{ maxWidth: 300 }}>{htmlToPlainText(question.stem)}</Text>
             )
         },
         {

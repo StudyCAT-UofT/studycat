@@ -8,6 +8,7 @@ import { notifications } from '@mantine/notifications'
 import { ProtectedRoute, RoleBasedRoute } from '@/components'
 import { useCourse } from '@/lib/course-context'
 import * as xlsx from 'xlsx'
+import { htmlToPlainText } from '@/utils/html'
 
 type DetailEntry = {
     status: string
@@ -31,7 +32,7 @@ function EntryLabel({ d }: { d: DetailEntry }) {
             {(d.moduleName || d.bloom) && (
                 <Text size="xs">{[d.moduleName, d.bloom].filter(Boolean).join(' · ')}</Text>
             )}
-            {d.stem && <Text size="xs">{trunc(d.stem)}</Text>}
+            {d.stem && <Text size="xs">{trunc(htmlToPlainText(d.stem))}</Text>}
             {d.diff && Object.entries(d.diff).map(([field, { old: o, new: n }]) => (
                 <div key={field} style={{
                     display: 'grid',

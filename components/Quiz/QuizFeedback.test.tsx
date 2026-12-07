@@ -380,6 +380,38 @@ describe('QuizFeedback', () => {
       expect(screen.queryByText('Because basic arithmetic.')).not.toBeInTheDocument()
     })
 
+    it('renders HTML in the stem, options, justification and reference as markup, not literal tags', async () => {
+      const user = userEvent.setup()
+      const feedbackData = makeFeedbackData({
+        feedbackVisibility: feedbackLevels.FULL,
+        questions: [makeQuestionReview({
+          stem: '<p>Compute <code>2+2</code></p>',
+          reference: 'See <em>Chapter 1</em>',
+          options: [
+            { label: 'A', text: '<b>four</b>', justification: 'Because <i>arithmetic</i>.', isCorrect: true },
+            { label: 'B', text: '3', justification: null, isCorrect: false },
+            { label: 'C', text: '5', justification: null, isCorrect: false },
+            { label: 'D', text: '22', justification: null, isCorrect: false },
+          ],
+        })],
+      })
+      const { container } = renderWithProviders(
+        <QuizFeedback
+          feedbackData={feedbackData}
+          onContinue={vi.fn()}
+          onReturnToDashboard={vi.fn()}
+          allMastered={false}
+        />
+      )
+
+      await user.click(screen.getByText('Question 1'))
+      expect(screen.getByText('2+2').tagName).toBe('CODE')
+      expect(screen.getByText('four').tagName).toBe('B')
+      expect(screen.getByText('arithmetic').tagName).toBe('I')
+      expect(screen.getByText('Chapter 1').tagName).toBe('EM')
+      expect(container.textContent).not.toContain('<code>')
+    })
+
     it('does not render the accordion when questions array is empty (FULL)', () => {
       const feedbackData = makeFeedbackData({
         feedbackVisibility: feedbackLevels.FULL,

@@ -82,6 +82,20 @@ describe('QuestionBankTable', () => {
     expect(screen.getByText('Q001')).toBeInTheDocument()
   })
 
+  it('shows the stem as plain text with HTML tags stripped', () => {
+    const htmlItem = makeItem({
+      id: 'item-3',
+      externalQuestionId: 'Q003',
+      stem: '<p>Consider:</p><pre>x = 1 &lt; 2</pre>',
+    })
+    const { container } = renderWithProviders(
+      <QuestionBankTable items={[htmlItem]} loading={false} error={null} />
+    )
+    const stemCell = container.querySelector('td[data-col="stem"]')!
+    expect(stemCell.textContent).toBe('Consider: x = 1 < 2')
+    expect(stemCell.querySelector('pre')).toBeNull()
+  })
+
   it('shows "Inactive" badge for inactive item', () => {
     renderWithProviders(
       <QuestionBankTable items={[inactiveItem]} loading={false} error={null} />

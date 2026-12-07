@@ -16,7 +16,8 @@ import { IconEdit } from '@tabler/icons-react'
 import { EditQuestionModal } from '@/components/Modals'
 import { getBloomColor } from '@/utils/getBloomColor'
 import { Item } from '@/types'
-import DOMPurify from 'dompurify'
+import { RichText } from '@/components/RichText'
+import { htmlToPlainText } from '@/utils/html'
 
 
 interface QuestionBankTableProps {
@@ -140,7 +141,7 @@ export const QuestionBankTable = ({ items, loading, error, onRefresh, selectedRe
             sortable: true,
             width: 300,
             render: (item: Item) => (
-                <Text size="sm" lineClamp={2} style={{ maxWidth: 300 }} dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(item.stem) }} />
+                <Text size="sm" lineClamp={2} style={{ maxWidth: 300 }}>{htmlToPlainText(item.stem)}</Text>
             )
         },
         {
@@ -192,7 +193,7 @@ export const QuestionBankTable = ({ items, loading, error, onRefresh, selectedRe
     const expandedRowContent = ({ record }: { record: Item }) => (
         <Box p="md" style={{ backgroundColor: '#f8f9fa' }}>
             <Text fw={500} mb="sm">Question Options:</Text>
-            <Flex direction="row" gap="sm">
+            <Flex direction="row" gap="sm" wrap="wrap">
                 {record.options.map((option) => (
                     <Box
                         key={option.id}
@@ -200,7 +201,11 @@ export const QuestionBankTable = ({ items, loading, error, onRefresh, selectedRe
                         style={{
                             border: '1px solid #dee2e6',
                             borderRadius: '6px',
-                            backgroundColor: option.isCorrect ? '#d1ecf1' : 'white'
+                            backgroundColor: option.isCorrect ? '#d1ecf1' : 'white',
+                            minWidth: 200,
+                            maxWidth: '100%',
+                            flex: '1 1 200px',
+                            overflowX: 'auto'
                         }}
                     >
                         <Group justify="space-between" mb="xs">
@@ -215,9 +220,9 @@ export const QuestionBankTable = ({ items, loading, error, onRefresh, selectedRe
                                 )}
                             </Group>
                         </Group>
-                        <Text size="sm" mb="xs" dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(option.text) }} />
+                        <RichText size="sm" mb="xs" html={option.text} />
                         {option.justification && (
-                            <Text size="xs" fs="italic" dangerouslySetInnerHTML={{ __html: `Justification: ${DOMPurify.sanitize(option.justification)}` }} />
+                            <RichText size="xs" fs="italic" html={`Justification: ${option.justification}`} />
                         )}
                     </Box>
                 ))}
