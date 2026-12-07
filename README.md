@@ -101,6 +101,20 @@ Notes:
 
 - Creating new migrations (`pnpm db:migrate --name ...`) works the same way via `docker compose exec web`.
 
+## Browser Tests (Playwright)
+
+End-to-end browser tests live in `e2e/` and run in a separate `playwright` container (built from `Dockerfile.playwright`, on Microsoft's Playwright image with browsers preinstalled). It is not started by `docker compose up`. With the stack running:
+
+```bash
+docker compose --profile e2e build playwright                                   # first time, and after upgrading Playwright
+docker compose --profile e2e run --rm --no-deps playwright pnpm test:e2e        # run the tests
+docker compose --profile e2e run --rm --no-deps playwright pnpm exec playwright screenshot --wait-for-selector button http://localhost:3001/login test-results/login.png
+```
+
+The container shares the `web` container's network, so it reaches the app at `http://localhost:3001`. Failure traces and screenshots go to `test-results/`, and the HTML report to `playwright-report/`.
+
+When upgrading `@playwright/test`, keep it pinned to an exact version and set `PLAYWRIGHT_VERSION` in `Dockerfile.playwright` to the same version, then rebuild the image; otherwise Playwright cannot find its browsers.
+
 ## Environment Variables
 
 The following environment variables are read from your `.env` file. After changing `.env`, restart the web container (`docker compose restart web`) so the change takes effect.

@@ -1,0 +1,15 @@
+# Browser test runner for StudyCAT (dev only).
+#
+# Based on Microsoft's Playwright image, which ships Chromium, Firefox and WebKit
+# with their system libraries. The tag MUST match the exact @playwright/test
+# version in package.json, or Playwright will not find its browsers.
+# When upgrading @playwright/test, bump PLAYWRIGHT_VERSION here too and rebuild:
+#   docker compose --profile e2e build playwright
+
+ARG PLAYWRIGHT_VERSION=1.65.2
+FROM mcr.microsoft.com/playwright:v${PLAYWRIGHT_VERSION}-noble
+
+ARG PNPM_VERSION=11.21.0
+RUN npm install -g pnpm@${PNPM_VERSION}
+
+WORKDIR /app
