@@ -373,11 +373,13 @@ export default function QuizFeedback({ feedbackData, onContinue, onReturnToDashb
 
                                                 {/* Figure if present */}
                                                 {question.figureUrl && (
-                                                    <Flex mah="500px" justify="center">
+                                                    <Flex justify="center">
                                                         <Image
                                                             src={question.figureUrl}
                                                             alt="Question figure"
                                                             w="auto"
+                                                            maw="100%"
+                                                            mah={500}
                                                             fit="contain"
                                                         />
                                                     </Flex>

@@ -91,11 +91,13 @@ const QuizQuestion = ({ item, onAnswer, onNext, feedback, shuffled, feedbackVisi
                 <Title order={2} id={stemId} dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(item.stem) }} />
 
                 {figureUrl && (
-                    <Flex mah="500px" justify="center">
+                    <Flex justify="center">
                         <Image
                             src={figureUrl}
                             alt="Question illustration"
                             w="auto"
+                            maw="100%"
+                            mah={500}
                             fit="contain"
                         />
                     </Flex>
@@ -132,9 +134,9 @@ const QuizQuestion = ({ item, onAnswer, onNext, feedback, shuffled, feedbackVisi
                                     }}
                                 >
                                     <Group justify="space-between" align="center">
-                                        <Group align="center" gap="sm" wrap="nowrap">
-                                            <Radio value={displayIndex.toString()} size="md" disabled={isFeedbackMode || isAwaitingFeedback} style={{ flex: 1 }} />
-                                            <span dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(option)}} />
+                                        <Group align="center" gap="sm" wrap="nowrap" style={{ flex: 1, minWidth: 0 }}>
+                                            <Radio value={displayIndex.toString()} size="md" disabled={isFeedbackMode || isAwaitingFeedback} style={{ flexShrink: 0 }} />
+                                            <span style={{ minWidth: 0 }} dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(option)}} />
                                         </Group>
                                         {isCorrectOption && <IconCheck size={20} color="#22c55e" />}
                                         {isWrongSelected && <IconX size={20} color="#ef4444" />}
