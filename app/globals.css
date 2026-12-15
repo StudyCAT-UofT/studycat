@@ -30,6 +30,12 @@ body {
   margin: 0;
 }
 
+/* Images in question HTML scale down to fit their container instead of being clipped */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
 a {
   color: inherit;
   text-decoration: none;
