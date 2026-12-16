@@ -42,7 +42,7 @@ This document describes the expected format for the spreadsheet file used to imp
 
 | Column | Description | Default |
 |--------|-------------|---------|
-| `question_figure` | URL or path to an image displayed with the question. | `null` |
+| `question_figure` | URL or path to an image displayed with the question: an `http(s)://` URL, a path starting with `/`, or a relative path to a file such as `images/fig1.png`. **Leave the cell empty when the question has no image.** Placeholder text such as `[none]`, `none` or `N/A` is still stored as the figure's value, but it isn't treated as an image and nothing is shown. | `null` |
 | `reference` | Source reference (e.g. textbook chapter, lecture slide number). | `null` |
 | `status` | Set to `inactive` to import the question as inactive. Any other value (or absent) is treated as `active`. | `active` |
 

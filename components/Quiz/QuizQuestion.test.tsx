@@ -243,4 +243,32 @@ describe('QuizQuestion', () => {
     )
     expect(screen.queryByText('Reference:')).not.toBeInTheDocument()
   })
+
+  // ─── Figure ───────────────────────────────────────────────────────────────
+
+  it('shows the question figure when its URL is valid', () => {
+    renderWithProviders(
+      <QuizQuestion
+        item={makeQuizItem({ item_id: 'q1', figure_url: 'https://example.com/fig.png' })}
+        onAnswer={vi.fn()}
+        feedback={null}
+        shuffled={false}
+        feedbackVisibility={feedbackLevels.FULL}
+      />
+    )
+    expect(screen.getByAltText('Question illustration')).toHaveAttribute('src', 'https://example.com/fig.png')
+  })
+
+  it('does not show a figure when its URL is placeholder text like [none]', () => {
+    renderWithProviders(
+      <QuizQuestion
+        item={makeQuizItem({ item_id: 'q1', figure_url: '[none]' })}
+        onAnswer={vi.fn()}
+        feedback={null}
+        shuffled={false}
+        feedbackVisibility={feedbackLevels.FULL}
+      />
+    )
+    expect(screen.queryByAltText('Question illustration')).not.toBeInTheDocument()
+  })
 })
