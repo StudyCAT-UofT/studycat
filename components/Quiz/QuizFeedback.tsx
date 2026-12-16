@@ -14,14 +14,13 @@ import {
     Card,
     Alert,
     Box,
-    Image,
-    Flex,
 } from '@mantine/core'
 import { IconCheck, IconX, IconClock, IconInfoCircle } from '@tabler/icons-react'
 import { CompositeChart } from '@mantine/charts'
 import { FeedbackData, DetailedQuestionReview, feedbackLevels } from '@/types'
 import { getBloomColor } from '@/utils/getBloomColor'
 import { RichText } from '@/components/RichText'
+import QuestionFigure from './QuestionFigure'
 
 interface QuizFeedbackProps {
     feedbackData: FeedbackData
@@ -372,18 +371,7 @@ export default function QuizFeedback({ feedbackData, onContinue, onReturnToDashb
                                                 </Box>
 
                                                 {/* Figure if present */}
-                                                {question.figureUrl && (
-                                                    <Flex justify="center">
-                                                        <Image
-                                                            src={question.figureUrl}
-                                                            alt="Question figure"
-                                                            w="auto"
-                                                            maw="100%"
-                                                            mah={500}
-                                                            fit="contain"
-                                                        />
-                                                    </Flex>
-                                                )}
+                                                <QuestionFigure url={question.figureUrl} alt="Question figure" />
 
                                                 {/* Reference if present */}
                                                 {question.reference && (

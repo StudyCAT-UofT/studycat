@@ -342,6 +342,47 @@ describe('QuizFeedback', () => {
       expect(screen.getByText('3')).toBeInTheDocument()
     })
 
+    it('shows the question figure when its URL is valid', async () => {
+      const user = userEvent.setup()
+      const feedbackData = makeFeedbackData({
+        feedbackVisibility: feedbackLevels.FULL,
+        questions: [makeQuestionReview({ figureUrl: 'https://example.com/fig.png' })],
+      })
+      renderWithProviders(
+        <QuizFeedback
+          feedbackData={feedbackData}
+          onContinue={vi.fn()}
+          onReturnToDashboard={vi.fn()}
+          allMastered={false}
+        />
+      )
+
+      await user.click(screen.getByText('Question 1'))
+
+      expect(screen.getByAltText('Question figure')).toHaveAttribute('src', 'https://example.com/fig.png')
+    })
+
+    it('does not show a figure when its URL is placeholder text like [none]', async () => {
+      const user = userEvent.setup()
+      const feedbackData = makeFeedbackData({
+        feedbackVisibility: feedbackLevels.FULL,
+        questions: [makeQuestionReview({ figureUrl: '[none]' })],
+      })
+      renderWithProviders(
+        <QuizFeedback
+          feedbackData={feedbackData}
+          onContinue={vi.fn()}
+          onReturnToDashboard={vi.fn()}
+          allMastered={false}
+        />
+      )
+
+      await user.click(screen.getByText('Question 1'))
+
+      expect(screen.getByText('What is 2+2?')).toBeInTheDocument()
+      expect(screen.queryByAltText('Question figure')).not.toBeInTheDocument()
+    })
+
     it('shows justification text when feedbackVisibility is FULL', async () => {
       const user = userEvent.setup()
       const feedbackData = makeFeedbackData({

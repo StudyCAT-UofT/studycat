@@ -42,7 +42,7 @@ This document describes the expected format for the spreadsheet file used to imp
 
 | Column | Description | Default |
 |--------|-------------|---------|
-| `question_figure` | URL or path to an image displayed with the question. | `null` |
+| `question_figure` | URL or path to an image displayed with the question. | blank (`null`) |
 | `reference` | Source reference (e.g. textbook chapter, lecture slide number). | `null` |
 | `status` | Set to `inactive` to import the question as inactive. Any other value (or absent) is treated as `active`. | `active` |
 

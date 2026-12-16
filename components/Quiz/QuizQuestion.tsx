@@ -1,12 +1,13 @@
 'use client'
 
 import { QuizItem, Feedback, FeedbackLevel, feedbackLevels } from '@/types'
-import { Card, Stack, Title, Button, Radio, Text, Paper, Image, Flex, Group, VisuallyHidden } from '@mantine/core'
+import { Card, Stack, Title, Button, Radio, Text, Paper, Group, VisuallyHidden } from '@mantine/core'
 import { IconCheck, IconX } from '@tabler/icons-react'
 import { useState, useEffect } from 'react'
 import DOMPurify from 'dompurify'
 import { RichText } from '@/components/RichText'
 import { htmlToPlainText } from '@/utils/html'
+import QuestionFigure from './QuestionFigure'
 
 interface QuizQuestionProps {
     item: QuizItem
@@ -23,9 +24,6 @@ const QuizQuestion = ({ item, onAnswer, onNext, feedback, shuffled, feedbackVisi
     const isFeedbackMode = feedback !== null && feedback !== undefined
     // Answer sent, waiting for feedback: the answer can no longer be changed or resubmitted
     const isAwaitingFeedback = !isFeedbackMode && submittedDisplayIndex !== null
-    const figureUrl = typeof item.figure_url === 'string' && item.figure_url.trim().length > 0
-        ? item.figure_url.trim()
-        : null
     const reference = typeof item.reference === 'string' && item.reference.trim().length > 0
         ? item.reference.trim()
         : null
@@ -90,18 +88,7 @@ const QuizQuestion = ({ item, onAnswer, onNext, feedback, shuffled, feedbackVisi
             <Stack gap="md">
                 <Title order={2} id={stemId} dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(item.stem) }} />
 
-                {figureUrl && (
-                    <Flex justify="center">
-                        <Image
-                            src={figureUrl}
-                            alt="Question illustration"
-                            w="auto"
-                            maw="100%"
-                            mah={500}
-                            fit="contain"
-                        />
-                    </Flex>
-                )}
+                <QuestionFigure url={item.figure_url} alt="Question illustration" />
 
                 <Radio.Group
                     value={selectedIndex?.toString() || ''}
