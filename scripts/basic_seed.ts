@@ -20,21 +20,21 @@ const BloomCategory = {
   APPLY: 'APPLY',
   ANALYZE: 'ANALYZE',
   EVALUATE: 'EVALUATE',
-  CREATE: 'CREATE'
+  CREATE: 'CREATE',
 }
 
 const OptionLabel = {
   A: 'A',
   B: 'B',
   C: 'C',
-  D: 'D'
+  D: 'D',
 }
 
 // --- Enums as Objects (AttemptStatus is not an Enum in schema) ---
 const AttemptStatus = {
   IN_PROGRESS: 'IN_PROGRESS',
   COMPLETED: 'COMPLETED',
-  ABANDONED: 'ABANDONED'
+  ABANDONED: 'ABANDONED',
 }
 
 // --- Main ---
@@ -62,38 +62,42 @@ async function main() {
   // 2. Create Users
   console.log('👤 Creating users...')
   const student = await prisma.user.create({ data: { username: 'student', givenName: 'Test', familyName: 'Student' } })
-  const instructor = await prisma.user.create({ data: { username: 'instructor', givenName: 'Prof', familyName: 'Instructor' } })
+  const instructor = await prisma.user.create({
+    data: { username: 'instructor', givenName: 'Prof', familyName: 'Instructor' },
+  })
   const admin = await prisma.user.create({ data: { username: 'admin', givenName: 'Sys', familyName: 'Admin' } })
 
   // Dummy users for "Multiple Users" requirement
   const alice = await prisma.user.create({ data: { username: 'alice', givenName: 'Alice', familyName: 'Wonderland' } })
   const bob = await prisma.user.create({ data: { username: 'bob', givenName: 'Bob', familyName: 'Builder' } })
-  const charlie = await prisma.user.create({ data: { username: 'charlie', givenName: 'Charlie', familyName: 'Chocolate' } })
+  const charlie = await prisma.user.create({
+    data: { username: 'charlie', givenName: 'Charlie', familyName: 'Chocolate' },
+  })
 
   const allStudents = [student, alice, bob, charlie]
 
   // 3. Create Structure (Term, Course, Offering)
   console.log('🏫 Creating courses...')
   const term = await prisma.term.create({
-    data: { name: 'Fall 2024', startDate: new Date('2024-09-01'), endDate: new Date('2024-12-31') }
+    data: { name: 'Fall 2024', startDate: new Date('2024-09-01'), endDate: new Date('2024-12-31') },
   })
 
   // Course 1: CSC101 (The main active course)
   const csc101 = await prisma.course.create({ data: { code: 'CSC101', title: 'Intro to Computer Science' } })
   const off101 = await prisma.courseOffering.create({
-    data: { courseId: csc101.id, termId: term.id, display: 'CSC101 - Fall 2024' }
+    data: { courseId: csc101.id, termId: term.id, display: 'CSC101 - Fall 2024' },
   })
 
   // Course 2: CSC207 (For Dual Role: Instructor is a student here)
   const csc207 = await prisma.course.create({ data: { code: 'CSC207', title: 'Software Design' } })
   const off207 = await prisma.courseOffering.create({
-    data: { courseId: csc207.id, termId: term.id, display: 'CSC207 - Fall 2024' }
+    data: { courseId: csc207.id, termId: term.id, display: 'CSC207 - Fall 2024' },
   })
 
   // Course 3: CSC343 (Another course)
   const csc343 = await prisma.course.create({ data: { code: 'CSC343', title: 'Introduction to Databases' } })
   const off343 = await prisma.courseOffering.create({
-    data: { courseId: csc343.id, termId: term.id, display: 'CSC343 - Fall 2024' }
+    data: { courseId: csc343.id, termId: term.id, display: 'CSC343 - Fall 2024' },
   })
 
   // 4. Enrollments
@@ -113,7 +117,6 @@ async function main() {
   // CSC343: Just admin as student, random setup
   await prisma.enrollment.create({ data: { userId: admin.id, offeringId: off343.id, offeringRole: 'STUDENT' } })
 
-
   // 5. Content Generation (Modules, Items)
   console.log('📚 Generating component content...')
 
@@ -125,17 +128,17 @@ async function main() {
       modules: [
         { name: 'Variables & Types', topic: 'Programming' },
         { name: 'Control Flow', topic: 'Logic' },
-        { name: 'Functions', topic: 'Abstraction' }
-      ]
+        { name: 'Functions', topic: 'Abstraction' },
+      ],
     },
     {
       offering: off207,
       course: csc207,
       modules: [
         { name: 'Design Patterns', topic: 'Architecture' },
-        { name: 'Clean Code', topic: 'Style' }
-      ]
-    }
+        { name: 'Clean Code', topic: 'Style' },
+      ],
+    },
   ]
 
   // Track created items for quiz generation
@@ -145,7 +148,7 @@ async function main() {
   for (const spec of contentSpecs) {
     for (const modSpec of spec.modules) {
       const mod = await prisma.module.create({
-        data: { offeringId: spec.offering.id, name: modSpec.name }
+        data: { offeringId: spec.offering.id, name: modSpec.name },
       })
       createdModules.push(mod)
 
@@ -165,8 +168,8 @@ async function main() {
             irtC: Math.random() * 0.25,
             ptBi: Math.random(),
             average: Math.random(),
-            attemptsCount: getRandomInt(0, 100)
-          }
+            attemptsCount: getRandomInt(0, 100),
+          },
         })
         createdItems.push(item)
 
@@ -181,8 +184,8 @@ async function main() {
               label: labels[j],
               text: `Option ${labels[j]} for ${item.externalQuestionId}`,
               isCorrect: j === correctIdx,
-              justification: j === correctIdx ? 'This is correct because...' : 'Incorrect.'
-            }
+              justification: j === correctIdx ? 'This is correct because...' : 'Incorrect.',
+            },
           })
         }
       }
@@ -204,9 +207,9 @@ async function main() {
       fixedLength: 5,
       createdById: instructor.id,
       quizModules: {
-        create: off101Modules.map((m) => ({ moduleId: m.id, masteryThreshold: 0.7 }))
-      }
-    }
+        create: off101Modules.map((m) => ({ moduleId: m.id, masteryThreshold: 0.7 })),
+      },
+    },
   })
 
   // Quiz 2: Practice (Inactive)
@@ -218,9 +221,9 @@ async function main() {
       fixedLength: 3,
       createdById: instructor.id,
       quizModules: {
-        create: [{ moduleId: off101Modules[0].id, masteryThreshold: 0.7 }] // Just first module
-      }
-    }
+        create: [{ moduleId: off101Modules[0].id, masteryThreshold: 0.7 }], // Just first module
+      },
+    },
   })
 
   // Link Items to Quizzes
@@ -228,9 +231,8 @@ async function main() {
   const quiz1Items = await prisma.item.findMany({ where: { moduleId: { in: off101Modules.map((m) => m.id) } } })
   const quiz1Selection = getRandomSubset(quiz1Items, 10) // Select 10 random items from pool
   await prisma.quizItem.createMany({
-    data: quiz1Selection.map(item => ({ quizId: quiz1.id, itemId: item.id }))
+    data: quiz1Selection.map((item) => ({ quizId: quiz1.id, itemId: item.id })),
   })
-
 
   // 7. Attempts & Responses
   console.log('✍️ Simulating student attempts...')
@@ -238,7 +240,7 @@ async function main() {
   // Find users enrolled in 101 (students)
   const students101 = await prisma.enrollment.findMany({
     where: { offeringId: off101.id, offeringRole: 'STUDENT' },
-    include: { user: true }
+    include: { user: true },
   })
 
   for (const enroll of students101) {
@@ -252,7 +254,7 @@ async function main() {
           fixedLengthN: 5,
           startedAt: new Date(Date.now() - getRandomInt(0, 10000000)),
           finishedAt: new Date(),
-        }
+        },
       })
 
       // Generate responses for the 5 items (subset of the quiz items)
@@ -270,8 +272,8 @@ async function main() {
             isCorrect: selected.isCorrect,
             askedAt: new Date(),
             answeredAt: new Date(),
-            responseTimeMs: getRandomInt(1000, 30000)
-          }
+            responseTimeMs: getRandomInt(1000, 30000),
+          },
         })
       }
       console.log(`   -> Attempt recorded for ${enroll.user.username}`)

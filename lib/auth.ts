@@ -32,7 +32,7 @@ export const setSessionCookie = async (token: string) => {
     secure: process.env.NODE_ENV === 'production',
     sameSite: 'lax',
     maxAge: getSessionLifetimeSeconds(),
-    path: '/'
+    path: '/',
   })
 }
 
@@ -44,19 +44,19 @@ export const clearSessionCookie = async () => {
 export const isAdmin = async (userId: string): Promise<boolean> => {
   const user = await prisma.user.findFirst({
     where: {
-      id: userId
-    }
+      id: userId,
+    },
   })
   if (!user) {
-    return false;
+    return false
   } else {
-    return user.isAdmin;
+    return user.isAdmin
   }
-};
+}
 
 export const requireAdmin = async (userId: string) => {
-  const admin = await isAdmin(userId);
+  const admin = await isAdmin(userId)
   if (!admin) {
-    throw new Error('Unauthorized: Admin access required');
+    throw new Error('Unauthorized: Admin access required')
   }
-};
+}

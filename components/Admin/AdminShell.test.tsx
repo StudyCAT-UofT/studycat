@@ -11,9 +11,7 @@ vi.mock('../Navbar', () => ({
 }))
 
 vi.mock('./AdminNavbar', () => ({
-  AdminNavbar: ({ links }: { links: unknown[] }) => (
-    <nav data-testid="admin-navbar">{links.length} links</nav>
-  ),
+  AdminNavbar: ({ links }: { links: unknown[] }) => <nav data-testid="admin-navbar">{links.length} links</nav>,
 }))
 
 // Mock AppShell compound components
@@ -22,18 +20,12 @@ vi.mock('@mantine/core', async () => {
   return {
     ...actual,
     AppShell: Object.assign(
-      ({ children }: { children: React.ReactNode }) => (
-        <div data-testid="app-shell">{children}</div>
-      ),
+      ({ children }: { children: React.ReactNode }) => <div data-testid="app-shell">{children}</div>,
       {
-        ...(actual as Record<string, unknown>).AppShell as object,
-        Navbar: ({ children }: { children: React.ReactNode }) => (
-          <nav>{children}</nav>
-        ),
-        Main: ({ children }: { children: React.ReactNode }) => (
-          <main>{children}</main>
-        ),
-      }
+        ...((actual as Record<string, unknown>).AppShell as object),
+        Navbar: ({ children }: { children: React.ReactNode }) => <nav>{children}</nav>,
+        Main: ({ children }: { children: React.ReactNode }) => <main>{children}</main>,
+      },
     ),
   }
 })
@@ -54,7 +46,7 @@ describe('AdminShell', () => {
     renderWithProviders(
       <AdminShell links={links}>
         <div>Child Content</div>
-      </AdminShell>
+      </AdminShell>,
     )
     expect(screen.getByText('Child Content')).toBeInTheDocument()
   })
@@ -63,7 +55,7 @@ describe('AdminShell', () => {
     renderWithProviders(
       <AdminShell links={links}>
         <div>Content</div>
-      </AdminShell>
+      </AdminShell>,
     )
     expect(screen.getByTestId('navbar')).toBeInTheDocument()
   })
@@ -72,7 +64,7 @@ describe('AdminShell', () => {
     renderWithProviders(
       <AdminShell links={links}>
         <div>Content</div>
-      </AdminShell>
+      </AdminShell>,
     )
     expect(screen.getByTestId('admin-navbar')).toBeInTheDocument()
   })

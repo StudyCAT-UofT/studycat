@@ -20,24 +20,24 @@ The Catalyze quiz engine service can be found in the [studycat-service](https://
 
 ### Pages
 
-| Route | Access | Description |
-|-------|--------|-------------|
-| `/` | All authenticated users | Home / course selection dashboard |
-| `/quizzes` | All authenticated users | View and manage quizzes for the selected course |
-| `/quiz/[id]` | Students | Take an adaptive quiz |
-| `/question-bank` | Instructors, TAs | View and edit all questions for the course |
-| `/upload` | Instructors, TAs | Import questions from a spreadsheet file |
-| `/students` | Instructors, TAs | Manage student enrolments |
-| `/analytics` | Instructors, TAs | View quiz analytics and export data |
-| `/login` | Unauthenticated | Login page |
+| Route            | Access                  | Description                                     |
+| ---------------- | ----------------------- | ----------------------------------------------- |
+| `/`              | All authenticated users | Home / course selection dashboard               |
+| `/quizzes`       | All authenticated users | View and manage quizzes for the selected course |
+| `/quiz/[id]`     | Students                | Take an adaptive quiz                           |
+| `/question-bank` | Instructors, TAs        | View and edit all questions for the course      |
+| `/upload`        | Instructors, TAs        | Import questions from a spreadsheet file        |
+| `/students`      | Instructors, TAs        | Manage student enrolments                       |
+| `/analytics`     | Instructors, TAs        | View quiz analytics and export data             |
+| `/login`         | Unauthenticated         | Login page                                      |
 
 ### User Roles
 
-| Role | Capabilities |
-|------|-------------|
-| `STUDENT` | Take quizzes, view personal feedback and performance |
-| `TA` | Everything a student can do, plus access the question bank, upload questions, view analytics, and manage students |
-| `INSTRUCTOR` | Everything a TA can do, plus create, edit, and delete quizzes |
+| Role         | Capabilities                                                                                                      |
+| ------------ | ----------------------------------------------------------------------------------------------------------------- |
+| `STUDENT`    | Take quizzes, view personal feedback and performance                                                              |
+| `TA`         | Everything a student can do, plus access the question bank, upload questions, view analytics, and manage students |
+| `INSTRUCTOR` | Everything a TA can do, plus create, edit, and delete quizzes                                                     |
 
 ## Prerequisites
 
@@ -52,50 +52,50 @@ The whole development stack (database, web app, and quiz engine service) runs in
 
 1. Clone this repository and the [studycat-service](https://github.com/StudyCAT-UofT/studycat-service) repository **side by side** in the same parent directory, and initialize both submodules:
 
-    ```bash
-    git clone --recurse-submodules https://github.com/StudyCAT-UofT/studycat.git
-    git clone --recurse-submodules https://github.com/StudyCAT-UofT/studycat-service.git
-    cd studycat
-    ```
+   ```bash
+   git clone --recurse-submodules https://github.com/StudyCAT-UofT/studycat.git
+   git clone --recurse-submodules https://github.com/StudyCAT-UofT/studycat-service.git
+   cd studycat
+   ```
 
-    If `studycat-service` is checked out somewhere else, set `STUDYCAT_SERVICE_DIR` to its path (in your shell or in a `.env` file next to `docker-compose.yml`).
+   If `studycat-service` is checked out somewhere else, set `STUDYCAT_SERVICE_DIR` to its path (in your shell or in a `.env` file next to `docker-compose.yml`).
 
 2. Create the `.env` file (see [Environment Variables](#environment-variables)):
 
-    ```bash
-    cp .env.example .env
-    ```
+   ```bash
+   cp .env.example .env
+   ```
 
-    `DATABASE_URL` and `FASTAPI_BASE_URL` are overridden by `docker-compose.yml` to use the container network, so the values in `.env` are ignored inside Docker.
+   `DATABASE_URL` and `FASTAPI_BASE_URL` are overridden by `docker-compose.yml` to use the container network, so the values in `.env` are ignored inside Docker.
 
 3. Build and start everything:
 
-    ```bash
-    docker compose up -d --build
-    ```
+   ```bash
+   docker compose up -d --build
+   ```
 
-    On every start, a one-off `setup` container installs dependencies, generates the Prisma client, and applies any pending migrations before `web` and `service` start.
+   On every start, a one-off `setup` container installs dependencies, generates the Prisma client, and applies any pending migrations before `web` and `service` start.
 
 4. Seed the database (first time only):
 
-    ```bash
-    docker compose exec web pnpm db:seed
-    ```
+   ```bash
+   docker compose exec web pnpm db:seed
+   ```
 
 5. Open <http://localhost:3001> with your browser to visit Catalyze! The quiz engine's API docs are at <http://localhost:8000/docs>, and Prisma Studio (a database browser) is at <http://localhost:5555>.
 
-    You can login as the `instructor` or `student` users. For a full list of users, see `scripts/seed.ts`.
-    If using Shibboleth authentication, supply the password `password`.
+   You can login as the `instructor` or `student` users. For a full list of users, see `scripts/seed.ts`.
+   If using Shibboleth authentication, supply the password `password`.
 
 Both apps hot-reload when you edit source files on your machine. Useful commands:
 
-| Command | Description |
-|---------|-------------|
-| `docker compose logs -f web service studio` | Follow app logs |
-| `docker compose exec web pnpm <script>` | Run any `package.json` script (e.g. `db:seed`, `test:run`) in the web container |
-| `docker compose run --rm setup && docker compose restart web` | Re-run setup after pulling new dependencies or migrations |
-| `docker compose up -d --build service` | Rebuild the quiz engine after its dependencies or schema submodule change |
-| `docker compose down` | Stop everything (add `-v` to also delete the database and dependency volumes) |
+| Command                                                       | Description                                                                     |
+| ------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `docker compose logs -f web service studio`                   | Follow app logs                                                                 |
+| `docker compose exec web pnpm <script>`                       | Run any `package.json` script (e.g. `db:seed`, `test:run`) in the web container |
+| `docker compose run --rm setup && docker compose restart web` | Re-run setup after pulling new dependencies or migrations                       |
+| `docker compose up -d --build service`                        | Rebuild the quiz engine after its dependencies or schema submodule change       |
+| `docker compose down`                                         | Stop everything (add `-v` to also delete the database and dependency volumes)   |
 
 Notes:
 
@@ -119,15 +119,15 @@ When upgrading `@playwright/test`, keep it pinned to an exact version and set `P
 
 The following environment variables are read from your `.env` file. After changing `.env`, restart the web container (`docker compose restart web`) so the change takes effect.
 
-| Variable | Description | Example |
-|----------|-------------|---------|
-| `DATABASE_URL` | PostgreSQL connection string. Overridden by `docker-compose.yml` inside Docker. | `postgresql://catalyze:...@localhost:5432/catalyze?schema=public` |
-| `AUTH_MODE` | Authentication mode. Use `shibboleth` for SSO or `simple` for username-only local login. **Defaults to `simple` if not set.** | `shibboleth` |
-| `NEXT_PUBLIC_AUTH_MODE` | Authentication mode (for client-side authentication detection). **Read at build time:** `next build` bakes it into the browser code, so set it in the build environment and rebuild after changing it. Setting it only at runtime (e.g. in a systemd unit) has no effect. | `shibboleth` |
-| `JWT_SECRET` | Secret key used to sign session tokens. **Required in production:** the server refuses to start if it is unset, shorter than 32 characters, or one of the placeholder values in this repository. Generate one with `openssl rand -base64 48`. Outside production it falls back to an insecure placeholder if omitted. | `change-me-to-a-long-random-string` |
-| `SESSION_LIFETIME_SECONDS` | How long a session lasts after signing in, in seconds; it isn't extended by activity. Sessions also end immediately if the user is deleted. Must be a positive whole number: in production the server refuses to start otherwise. **Defaults to `86400` (24 hours) if not set.** | `86400` |
-| `ENABLE_MOCK_SHIBBOLETH` | Set to `true` to enable the `/mock-shibboleth` login page for local development without the full Shibboleth stack | `true` |
-| `FASTAPI_BASE_URL` | Base URL of the quiz engine service. Defaults to `http://localhost:8000/v1` if not set. | `http://localhost:8000/v1` |
+| Variable                   | Description                                                                                                                                                                                                                                                                                                           | Example                                                           |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `DATABASE_URL`             | PostgreSQL connection string. Overridden by `docker-compose.yml` inside Docker.                                                                                                                                                                                                                                       | `postgresql://catalyze:...@localhost:5432/catalyze?schema=public` |
+| `AUTH_MODE`                | Authentication mode. Use `shibboleth` for SSO or `simple` for username-only local login. **Defaults to `simple` if not set.**                                                                                                                                                                                         | `shibboleth`                                                      |
+| `NEXT_PUBLIC_AUTH_MODE`    | Authentication mode (for client-side authentication detection). **Read at build time:** `next build` bakes it into the browser code, so set it in the build environment and rebuild after changing it. Setting it only at runtime (e.g. in a systemd unit) has no effect.                                             | `shibboleth`                                                      |
+| `JWT_SECRET`               | Secret key used to sign session tokens. **Required in production:** the server refuses to start if it is unset, shorter than 32 characters, or one of the placeholder values in this repository. Generate one with `openssl rand -base64 48`. Outside production it falls back to an insecure placeholder if omitted. | `change-me-to-a-long-random-string`                               |
+| `SESSION_LIFETIME_SECONDS` | How long a session lasts after signing in, in seconds; it isn't extended by activity. Sessions also end immediately if the user is deleted. Must be a positive whole number: in production the server refuses to start otherwise. **Defaults to `86400` (24 hours) if not set.**                                      | `86400`                                                           |
+| `ENABLE_MOCK_SHIBBOLETH`   | Set to `true` to enable the `/mock-shibboleth` login page for local development without the full Shibboleth stack                                                                                                                                                                                                     | `true`                                                            |
+| `FASTAPI_BASE_URL`         | Base URL of the quiz engine service. Defaults to `http://localhost:8000/v1` if not set.                                                                                                                                                                                                                               | `http://localhost:8000/v1`                                        |
 
 > **Note:** `ENABLE_MOCK_SHIBBOLETH` only matters when `AUTH_MODE=shibboleth`. The app reaches the Shibboleth SP through the relative path `/Shibboleth.sso/...`, so no SP URL needs to be configured; the SP must serve that path on the same host as the app. `DATABASE_URL` and `FASTAPI_BASE_URL` only matter when running the app outside Docker.
 
@@ -166,16 +166,16 @@ docker compose restart web studio
 
 The following pnpm scripts are available for working with the database. Run them in the `web` container with `docker compose exec web pnpm <script>`:
 
-| Script | Description |
-|--------|-------------|
-| `pnpm db:generate` | Generate the Prisma client |
-| `pnpm db:migrate` | Run migrations in development mode |
-| `pnpm db:migrate:deploy` | Apply pending migrations without creating new ones (run automatically by the `setup` container; also used in production) |
-| `pnpm db:migrate:reset` | Reset the database and run all migrations |
-| `pnpm db:studio` | Open Prisma Studio (runs automatically in the `studio` container) |
-| `pnpm db:status` | Check migration status |
-| `pnpm db:seed` | Seed the database with full test data (users, courses, questions, quizzes, and mock responses). User credentials match the Shibboleth IdP test accounts. |
-| `pnpm db:seed:basic` | Seed the database with a minimal dataset (users, a course, and modules only). Useful for manual testing without pre-existing quiz data. |
+| Script                   | Description                                                                                                                                              |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm db:generate`       | Generate the Prisma client                                                                                                                               |
+| `pnpm db:migrate`        | Run migrations in development mode                                                                                                                       |
+| `pnpm db:migrate:deploy` | Apply pending migrations without creating new ones (run automatically by the `setup` container; also used in production)                                 |
+| `pnpm db:migrate:reset`  | Reset the database and run all migrations                                                                                                                |
+| `pnpm db:studio`         | Open Prisma Studio (runs automatically in the `studio` container)                                                                                        |
+| `pnpm db:status`         | Check migration status                                                                                                                                   |
+| `pnpm db:seed`           | Seed the database with full test data (users, courses, questions, quizzes, and mock responses). User credentials match the Shibboleth IdP test accounts. |
+| `pnpm db:seed:basic`     | Seed the database with a minimal dataset (users, a course, and modules only). Useful for manual testing without pre-existing quiz data.                  |
 
 ### Working with the Schema Submodule
 
@@ -226,11 +226,11 @@ docker compose exec web pnpm test
 
 Other testing commands (run the same way, with `docker compose exec web`):
 
-| Command | Description |
-|---------|-------------|
-| `pnpm test:run` | Run tests once (no watch mode) |
-| `pnpm test:coverage` | Run tests with coverage report |
-| `pnpm test:ui` | Open the Vitest UI for interactive test inspection |
+| Command              | Description                                        |
+| -------------------- | -------------------------------------------------- |
+| `pnpm test:run`      | Run tests once (no watch mode)                     |
+| `pnpm test:coverage` | Run tests with coverage report                     |
+| `pnpm test:ui`       | Open the Vitest UI for interactive test inspection |
 
 Tests are also run automatically in CI on every push and pull request to `main` (see `.github/workflows/ci.yml`).
 
@@ -263,8 +263,9 @@ pnpm exec tsc --noEmit
 A local Shibboleth Service Provider (SP) and Identity Provider (IdP) simulation environment has been set up for development and testing.
 
 **Note:** This setup is designed to mimic the production environment locally. In the actual production deployment:
-*   The **IdP** will be replaced by the University of Toronto's **UTORauth** system.
-*   The **SP** container will potentially be replaced by a standard **Apache** server in front of the application.
+
+- The **IdP** will be replaced by the University of Toronto's **UTORauth** system.
+- The **SP** container will potentially be replaced by a standard **Apache** server in front of the application.
 
 For detailed instructions on running, configuring, and testing the Shibboleth environment, please refer to [SHIBBOLETH-SETUP.md](SHIBBOLETH-SETUP.md).
 

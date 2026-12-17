@@ -8,26 +8,26 @@ import { feedbackLevels, type DetailedQuestionReview } from '@/types'
 // ─── Per-question review factory ──────────────────────────────────────────────
 
 const makeQuestionReview = (overrides: Partial<DetailedQuestionReview> = {}): DetailedQuestionReview => ({
-    questionNumber: 1,
-    itemId: 'item-1',
-    moduleId: 'mod-1',
-    moduleName: 'Module 1',
-    bloomLevel: 'REMEMBER',
-    stem: 'What is 2+2?',
-    figureUrl: null,
-    reference: null,
-    selectedAnswerIndex: 0,
-    correctAnswerIndex: 0,
-    isCorrect: true,
-    options: [
-        { label: 'A', text: '4', justification: 'Because basic arithmetic.', isCorrect: true },
-        { label: 'B', text: '3', justification: null, isCorrect: false },
-        { label: 'C', text: '5', justification: null, isCorrect: false },
-        { label: 'D', text: '22', justification: null, isCorrect: false },
-    ],
-    answeredAt: '2024-01-01T00:01:00.000Z',
-    responseTimeMs: 1500,
-    ...overrides,
+  questionNumber: 1,
+  itemId: 'item-1',
+  moduleId: 'mod-1',
+  moduleName: 'Module 1',
+  bloomLevel: 'REMEMBER',
+  stem: 'What is 2+2?',
+  figureUrl: null,
+  reference: null,
+  selectedAnswerIndex: 0,
+  correctAnswerIndex: 0,
+  isCorrect: true,
+  options: [
+    { label: 'A', text: '4', justification: 'Because basic arithmetic.', isCorrect: true },
+    { label: 'B', text: '3', justification: null, isCorrect: false },
+    { label: 'C', text: '5', justification: null, isCorrect: false },
+    { label: 'D', text: '22', justification: null, isCorrect: false },
+  ],
+  answeredAt: '2024-01-01T00:01:00.000Z',
+  responseTimeMs: 1500,
+  ...overrides,
 })
 
 // Mock the CompositeChart from @mantine/charts — chart rendering is not relevant
@@ -63,7 +63,7 @@ describe('QuizFeedback', () => {
         onContinue={vi.fn()}
         onReturnToDashboard={vi.fn()}
         allMastered={false}
-      />
+      />,
     )
     expect(screen.getByText('Quiz Feedback')).toBeInTheDocument()
   })
@@ -75,7 +75,7 @@ describe('QuizFeedback', () => {
         onContinue={vi.fn()}
         onReturnToDashboard={vi.fn()}
         allMastered={false}
-      />
+      />,
     )
     expect(screen.getByText('Midterm Practice')).toBeInTheDocument()
   })
@@ -87,7 +87,7 @@ describe('QuizFeedback', () => {
         onContinue={vi.fn()}
         onReturnToDashboard={vi.fn()}
         allMastered={false}
-      />
+      />,
     )
     expect(screen.getByText('70%')).toBeInTheDocument()
   })
@@ -99,7 +99,7 @@ describe('QuizFeedback', () => {
         onContinue={vi.fn()}
         onReturnToDashboard={vi.fn()}
         allMastered={false}
-      />
+      />,
     )
     expect(screen.getByText('7 / 10 correct')).toBeInTheDocument()
   })
@@ -111,7 +111,7 @@ describe('QuizFeedback', () => {
         onContinue={vi.fn()}
         onReturnToDashboard={vi.fn()}
         allMastered={false}
-      />
+      />,
     )
     expect(screen.getByText('1m 30s')).toBeInTheDocument()
   })
@@ -125,11 +125,9 @@ describe('QuizFeedback', () => {
         onContinue={vi.fn()}
         onReturnToDashboard={vi.fn()}
         allMastered={false}
-      />
+      />,
     )
-    expect(
-      screen.getByRole('button', { name: /Return to Dashboard/i })
-    ).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Return to Dashboard/i })).toBeInTheDocument()
   })
 
   it('shows Continue Quiz button when canContinue is true', () => {
@@ -140,7 +138,7 @@ describe('QuizFeedback', () => {
         onContinue={vi.fn()}
         onReturnToDashboard={vi.fn()}
         allMastered={false}
-      />
+      />,
     )
     expect(screen.getByRole('button', { name: /Continue Quiz/i })).toBeInTheDocument()
   })
@@ -152,7 +150,7 @@ describe('QuizFeedback', () => {
         onContinue={vi.fn()}
         onReturnToDashboard={vi.fn()}
         allMastered={false}
-      />
+      />,
     )
     expect(screen.queryByRole('button', { name: /Continue Quiz/i })).not.toBeInTheDocument()
   })
@@ -167,7 +165,7 @@ describe('QuizFeedback', () => {
         onContinue={onContinue}
         onReturnToDashboard={vi.fn()}
         allMastered={false}
-      />
+      />,
     )
 
     await user.click(screen.getByRole('button', { name: /Continue Quiz/i }))
@@ -183,7 +181,7 @@ describe('QuizFeedback', () => {
         onContinue={vi.fn()}
         onReturnToDashboard={onReturnToDashboard}
         allMastered={false}
-      />
+      />,
     )
 
     await user.click(screen.getByRole('button', { name: /Return to Dashboard/i }))
@@ -199,11 +197,9 @@ describe('QuizFeedback', () => {
         onContinue={vi.fn()}
         onReturnToDashboard={vi.fn()}
         allMastered={true}
-      />
+      />,
     )
-    expect(
-      screen.getByText(/Congratulations! You've Mastered All Modules!/i)
-    ).toBeInTheDocument()
+    expect(screen.getByText(/Congratulations! You've Mastered All Modules!/i)).toBeInTheDocument()
   })
 
   it('does not show mastery alert when allMastered is false', () => {
@@ -213,11 +209,9 @@ describe('QuizFeedback', () => {
         onContinue={vi.fn()}
         onReturnToDashboard={vi.fn()}
         allMastered={false}
-      />
+      />,
     )
-    expect(
-      screen.queryByText(/Congratulations! You've Mastered All Modules!/i)
-    ).not.toBeInTheDocument()
+    expect(screen.queryByText(/Congratulations! You've Mastered All Modules!/i)).not.toBeInTheDocument()
   })
 
   // ─── Feedback visibility ──────────────────────────────────────────────────
@@ -230,11 +224,9 @@ describe('QuizFeedback', () => {
         onContinue={vi.fn()}
         onReturnToDashboard={vi.fn()}
         allMastered={false}
-      />
+      />,
     )
-    expect(
-      screen.getByText(/Detailed feedback is not available for this quiz/i)
-    ).toBeInTheDocument()
+    expect(screen.getByText(/Detailed feedback is not available for this quiz/i)).toBeInTheDocument()
   })
 
   // ─── Module performance chart ─────────────────────────────────────────────
@@ -260,7 +252,7 @@ describe('QuizFeedback', () => {
         onContinue={vi.fn()}
         onReturnToDashboard={vi.fn()}
         allMastered={false}
-      />
+      />,
     )
     expect(screen.getByTestId('composite-chart')).toBeInTheDocument()
   })
@@ -281,7 +273,7 @@ describe('QuizFeedback', () => {
           onContinue={vi.fn()}
           onReturnToDashboard={vi.fn()}
           allMastered={false}
-        />
+        />,
       )
       expect(screen.getByText('Question-by-Question Review')).toBeInTheDocument()
     })
@@ -297,7 +289,7 @@ describe('QuizFeedback', () => {
           onContinue={vi.fn()}
           onReturnToDashboard={vi.fn()}
           allMastered={false}
-        />
+        />,
       )
       expect(screen.getByText('Question-by-Question Review')).toBeInTheDocument()
     })
@@ -313,7 +305,7 @@ describe('QuizFeedback', () => {
           onContinue={vi.fn()}
           onReturnToDashboard={vi.fn()}
           allMastered={false}
-        />
+        />,
       )
       expect(screen.getByText('Module 1')).toBeInTheDocument()
       expect(screen.getByText('REMEMBER')).toBeInTheDocument()
@@ -331,7 +323,7 @@ describe('QuizFeedback', () => {
           onContinue={vi.fn()}
           onReturnToDashboard={vi.fn()}
           allMastered={false}
-        />
+        />,
       )
 
       // Click the accordion control to expand
@@ -354,7 +346,7 @@ describe('QuizFeedback', () => {
           onContinue={vi.fn()}
           onReturnToDashboard={vi.fn()}
           allMastered={false}
-        />
+        />,
       )
 
       await user.click(screen.getByText('Question 1'))
@@ -374,7 +366,7 @@ describe('QuizFeedback', () => {
           onContinue={vi.fn()}
           onReturnToDashboard={vi.fn()}
           allMastered={false}
-        />
+        />,
       )
 
       await user.click(screen.getByText('Question 1'))
@@ -395,7 +387,7 @@ describe('QuizFeedback', () => {
           onContinue={vi.fn()}
           onReturnToDashboard={vi.fn()}
           allMastered={false}
-        />
+        />,
       )
 
       await user.click(screen.getByText('Question 1'))
@@ -414,7 +406,7 @@ describe('QuizFeedback', () => {
           onContinue={vi.fn()}
           onReturnToDashboard={vi.fn()}
           allMastered={false}
-        />
+        />,
       )
 
       await user.click(screen.getByText('Question 1'))
@@ -425,16 +417,18 @@ describe('QuizFeedback', () => {
       const user = userEvent.setup()
       const feedbackData = makeFeedbackData({
         feedbackVisibility: feedbackLevels.FULL,
-        questions: [makeQuestionReview({
-          stem: '<p>Compute <code>2+2</code></p>',
-          reference: 'See <em>Chapter 1</em>',
-          options: [
-            { label: 'A', text: '<b>four</b>', justification: 'Because <i>arithmetic</i>.', isCorrect: true },
-            { label: 'B', text: '3', justification: null, isCorrect: false },
-            { label: 'C', text: '5', justification: null, isCorrect: false },
-            { label: 'D', text: '22', justification: null, isCorrect: false },
-          ],
-        })],
+        questions: [
+          makeQuestionReview({
+            stem: '<p>Compute <code>2+2</code></p>',
+            reference: 'See <em>Chapter 1</em>',
+            options: [
+              { label: 'A', text: '<b>four</b>', justification: 'Because <i>arithmetic</i>.', isCorrect: true },
+              { label: 'B', text: '3', justification: null, isCorrect: false },
+              { label: 'C', text: '5', justification: null, isCorrect: false },
+              { label: 'D', text: '22', justification: null, isCorrect: false },
+            ],
+          }),
+        ],
       })
       const { container } = renderWithProviders(
         <QuizFeedback
@@ -442,7 +436,7 @@ describe('QuizFeedback', () => {
           onContinue={vi.fn()}
           onReturnToDashboard={vi.fn()}
           allMastered={false}
-        />
+        />,
       )
 
       await user.click(screen.getByText('Question 1'))
@@ -464,7 +458,7 @@ describe('QuizFeedback', () => {
           onContinue={vi.fn()}
           onReturnToDashboard={vi.fn()}
           allMastered={false}
-        />
+        />,
       )
       expect(screen.queryByText('Question-by-Question Review')).not.toBeInTheDocument()
     })
@@ -480,7 +474,7 @@ describe('QuizFeedback', () => {
           onContinue={vi.fn()}
           onReturnToDashboard={vi.fn()}
           allMastered={false}
-        />
+        />,
       )
       expect(screen.getByText('Correct')).toBeInTheDocument()
     })
@@ -496,7 +490,7 @@ describe('QuizFeedback', () => {
           onContinue={vi.fn()}
           onReturnToDashboard={vi.fn()}
           allMastered={false}
-        />
+        />,
       )
       expect(screen.getByText('Incorrect')).toBeInTheDocument()
     })

@@ -2,11 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { InstructorTabs } from './InstructorTabs'
-import {
-  renderWithProviders,
-  makeDefaultCourseValue,
-  makeCourseOffering,
-} from '@/test-utils'
+import { renderWithProviders, makeDefaultCourseValue, makeCourseOffering } from '@/test-utils'
 
 // ─── Module mocks ─────────────────────────────────────────────────────────────
 
@@ -35,14 +31,15 @@ describe('InstructorTabs', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     mockUsePathname.mockReturnValue('/quiz')
-    mockUseParams.mockReturnValue({ courseCode: 'CSC207', term: 'Fall-2024' })  })
+    mockUseParams.mockReturnValue({ courseCode: 'CSC207', term: 'Fall-2024' })
+  })
 
   it('renders all tabs for an INSTRUCTOR', () => {
     mockUseCourse.mockReturnValue(
       makeDefaultCourseValue({
         selectedCourseOffering: makeCourseOffering({ role: 'INSTRUCTOR' }),
         loading: false,
-      })
+      }),
     )
     renderWithProviders(<InstructorTabs>{children}</InstructorTabs>)
 
@@ -58,7 +55,7 @@ describe('InstructorTabs', () => {
       makeDefaultCourseValue({
         selectedCourseOffering: makeCourseOffering({ role: 'TA' }),
         loading: false,
-      })
+      }),
     )
     renderWithProviders(<InstructorTabs>{children}</InstructorTabs>)
 
@@ -74,7 +71,7 @@ describe('InstructorTabs', () => {
       makeDefaultCourseValue({
         selectedCourseOffering: makeCourseOffering({ role: 'STUDENT' }),
         loading: false,
-      })
+      }),
     )
     renderWithProviders(<InstructorTabs>{children}</InstructorTabs>)
 
@@ -82,14 +79,12 @@ describe('InstructorTabs', () => {
     expect(screen.getByTestId('child-content')).toBeInTheDocument()
   })
 
-  it.each(['INSTRUCTOR', 'TA'])(
-  'shows all tabs when switching from a STUDENT course to an %s course', 
-  (targetRole) => {
+  it.each(['INSTRUCTOR', 'TA'])('shows all tabs when switching from a STUDENT course to an %s course', (targetRole) => {
     mockUseCourse.mockReturnValue(
       makeDefaultCourseValue({
         selectedCourseOffering: makeCourseOffering({ role: 'STUDENT' }),
         loading: false,
-      })
+      }),
     )
 
     const { rerender } = renderWithProviders(<InstructorTabs>{children}</InstructorTabs>)
@@ -97,31 +92,28 @@ describe('InstructorTabs', () => {
     expect(screen.queryByRole('tab')).not.toBeInTheDocument()
     expect(screen.getByTestId('child-content')).toBeInTheDocument()
 
-    mockUseCourse.mockReturnValue(
-      makeDefaultCourseValue({
-        selectedCourseOffering: makeCourseOffering({ role: targetRole }), 
-        loading: false,
-      })
-    )
-
-    rerender(<InstructorTabs>{children}</InstructorTabs>)
-
-    expect(screen.getByRole('tab', { name: 'Dashboard' })).toBeInTheDocument()
-    expect(screen.getByRole('tab', { name: 'Question Bank' })).toBeInTheDocument()
-    expect(screen.getByRole('tab', { name: 'Quizzes' })).toBeInTheDocument()
-    expect(screen.getByRole('tab', { name: 'Analytics' })).toBeInTheDocument()
-    expect(screen.getByRole('tab', { name: 'Students' })).toBeInTheDocument()
-  }
-)
-
-  it.each(['INSTRUCTOR', 'TA'])(
-  'hides all tabs when switching from an %s course to a STUDENT course', 
-  (targetRole) => {
     mockUseCourse.mockReturnValue(
       makeDefaultCourseValue({
         selectedCourseOffering: makeCourseOffering({ role: targetRole }),
         loading: false,
-      })
+      }),
+    )
+
+    rerender(<InstructorTabs>{children}</InstructorTabs>)
+
+    expect(screen.getByRole('tab', { name: 'Dashboard' })).toBeInTheDocument()
+    expect(screen.getByRole('tab', { name: 'Question Bank' })).toBeInTheDocument()
+    expect(screen.getByRole('tab', { name: 'Quizzes' })).toBeInTheDocument()
+    expect(screen.getByRole('tab', { name: 'Analytics' })).toBeInTheDocument()
+    expect(screen.getByRole('tab', { name: 'Students' })).toBeInTheDocument()
+  })
+
+  it.each(['INSTRUCTOR', 'TA'])('hides all tabs when switching from an %s course to a STUDENT course', (targetRole) => {
+    mockUseCourse.mockReturnValue(
+      makeDefaultCourseValue({
+        selectedCourseOffering: makeCourseOffering({ role: targetRole }),
+        loading: false,
+      }),
     )
 
     const { rerender } = renderWithProviders(<InstructorTabs>{children}</InstructorTabs>)
@@ -134,25 +126,23 @@ describe('InstructorTabs', () => {
 
     mockUseCourse.mockReturnValue(
       makeDefaultCourseValue({
-        selectedCourseOffering: makeCourseOffering({ role: 'STUDENT' }), 
+        selectedCourseOffering: makeCourseOffering({ role: 'STUDENT' }),
         loading: false,
-      })
+      }),
     )
 
     rerender(<InstructorTabs>{children}</InstructorTabs>)
 
     expect(screen.queryByRole('tab')).not.toBeInTheDocument()
     expect(screen.getByTestId('child-content')).toBeInTheDocument()
-  }
-)
-
+  })
 
   it('does not render tabs when no course offering is selected', () => {
     mockUseCourse.mockReturnValue(
       makeDefaultCourseValue({
         selectedCourseOffering: null,
         loading: false,
-      })
+      }),
     )
     renderWithProviders(<InstructorTabs>{children}</InstructorTabs>)
 
@@ -164,7 +154,7 @@ describe('InstructorTabs', () => {
       makeDefaultCourseValue({
         selectedCourseOffering: makeCourseOffering({ role: 'INSTRUCTOR' }),
         loading: true,
-      })
+      }),
     )
     renderWithProviders(<InstructorTabs>{children}</InstructorTabs>)
 
@@ -177,7 +167,7 @@ describe('InstructorTabs', () => {
       makeDefaultCourseValue({
         selectedCourseOffering: makeCourseOffering({ role: 'INSTRUCTOR' }),
         loading: false,
-      })
+      }),
     )
     renderWithProviders(<InstructorTabs>{children}</InstructorTabs>)
 
@@ -191,7 +181,7 @@ describe('InstructorTabs', () => {
       makeDefaultCourseValue({
         selectedCourseOffering: makeCourseOffering({ role: 'INSTRUCTOR' }),
         loading: false,
-      })
+      }),
     )
     renderWithProviders(<InstructorTabs>{children}</InstructorTabs>)
 
@@ -205,7 +195,7 @@ describe('InstructorTabs', () => {
       makeDefaultCourseValue({
         selectedCourseOffering: makeCourseOffering({ role: 'INSTRUCTOR' }),
         loading: false,
-      })
+      }),
     )
     renderWithProviders(<InstructorTabs>{children}</InstructorTabs>)
 
@@ -219,7 +209,7 @@ describe('InstructorTabs', () => {
       makeDefaultCourseValue({
         selectedCourseOffering: makeCourseOffering({ role: 'INSTRUCTOR' }),
         loading: false,
-      })
+      }),
     )
     renderWithProviders(<InstructorTabs>{children}</InstructorTabs>)
 

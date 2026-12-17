@@ -23,8 +23,7 @@ vi.mock('mantine-datatable', () => ({
   }) => {
     if (error) return <div data-testid="table-error">{error}</div>
     if (fetching) return <div data-testid="table-loading">Loading...</div>
-    if (!records || records.length === 0)
-      return <div data-testid="table-empty">{noRecordsText}</div>
+    if (!records || records.length === 0) return <div data-testid="table-empty">{noRecordsText}</div>
     return (
       <table data-testid="data-table">
         <tbody>
@@ -60,32 +59,24 @@ describe('QuizzesTable', () => {
   // ─── Rendering ────────────────────────────────────────────────────────────
 
   it('renders quiz titles', () => {
-    renderWithProviders(
-      <QuizzesTable quizzes={[activeQuiz, inactiveQuiz]} loading={false} error={null} />
-    )
+    renderWithProviders(<QuizzesTable quizzes={[activeQuiz, inactiveQuiz]} loading={false} error={null} />)
     expect(screen.getByText('Active Quiz')).toBeInTheDocument()
     expect(screen.getByText('Inactive Quiz')).toBeInTheDocument()
   })
 
   it('shows Active badge for an active quiz', () => {
-    renderWithProviders(
-      <QuizzesTable quizzes={[activeQuiz]} loading={false} error={null} />
-    )
+    renderWithProviders(<QuizzesTable quizzes={[activeQuiz]} loading={false} error={null} />)
     expect(screen.getByText('Active')).toBeInTheDocument()
   })
 
   it('shows Inactive badge for an inactive quiz', () => {
-    renderWithProviders(
-      <QuizzesTable quizzes={[inactiveQuiz]} loading={false} error={null} />
-    )
+    renderWithProviders(<QuizzesTable quizzes={[inactiveQuiz]} loading={false} error={null} />)
     expect(screen.getByText('Inactive')).toBeInTheDocument()
   })
 
   it('renders quiz fixedLength (question count)', () => {
     const quiz = makeQuiz({ id: 'q-3', fixedLength: 15 })
-    renderWithProviders(
-      <QuizzesTable quizzes={[quiz]} loading={false} error={null} />
-    )
+    renderWithProviders(<QuizzesTable quizzes={[quiz]} loading={false} error={null} />)
     expect(screen.getByText('15')).toBeInTheDocument()
   })
 
@@ -94,42 +85,30 @@ describe('QuizzesTable', () => {
       id: 'q-4',
       stats: { totalAttempts: 42, averageScore: 75.5, completionRate: 90.0 },
     })
-    renderWithProviders(
-      <QuizzesTable quizzes={[quiz]} loading={false} error={null} />
-    )
+    renderWithProviders(<QuizzesTable quizzes={[quiz]} loading={false} error={null} />)
     expect(screen.getByText('Attempts: 42')).toBeInTheDocument()
     expect(screen.getByText('Avg: 75.5%')).toBeInTheDocument()
   })
 
   it('shows "No attempts yet" when quiz has no attempts', () => {
-    renderWithProviders(
-      <QuizzesTable quizzes={[activeQuiz]} loading={false} error={null} />
-    )
+    renderWithProviders(<QuizzesTable quizzes={[activeQuiz]} loading={false} error={null} />)
     expect(screen.getByText('No attempts yet')).toBeInTheDocument()
   })
 
   // ─── Empty / loading / error states ──────────────────────────────────────
 
   it('shows "No quizzes found" when the list is empty', () => {
-    renderWithProviders(
-      <QuizzesTable quizzes={[]} loading={false} error={null} />
-    )
-    expect(screen.getByTestId('table-empty')).toHaveTextContent(
-      'No quizzes found for this course.'
-    )
+    renderWithProviders(<QuizzesTable quizzes={[]} loading={false} error={null} />)
+    expect(screen.getByTestId('table-empty')).toHaveTextContent('No quizzes found for this course.')
   })
 
   it('shows a loading indicator while fetching', () => {
-    renderWithProviders(
-      <QuizzesTable quizzes={[]} loading={true} error={null} />
-    )
+    renderWithProviders(<QuizzesTable quizzes={[]} loading={true} error={null} />)
     expect(screen.getByTestId('table-loading')).toBeInTheDocument()
   })
 
   it('shows error message when error is provided', () => {
-    renderWithProviders(
-      <QuizzesTable quizzes={[]} loading={false} error="Failed to load quizzes" />
-    )
+    renderWithProviders(<QuizzesTable quizzes={[]} loading={false} error="Failed to load quizzes" />)
     expect(screen.getByText(/Failed to load quizzes/i)).toBeInTheDocument()
   })
 
@@ -138,14 +117,7 @@ describe('QuizzesTable', () => {
   it('calls onEditQuiz with the correct quiz when the edit icon is clicked', async () => {
     const user = userEvent.setup()
     const onEditQuiz = vi.fn()
-    renderWithProviders(
-      <QuizzesTable
-        quizzes={[activeQuiz]}
-        loading={false}
-        error={null}
-        onEditQuiz={onEditQuiz}
-      />
-    )
+    renderWithProviders(<QuizzesTable quizzes={[activeQuiz]} loading={false} error={null} onEditQuiz={onEditQuiz} />)
 
     // The edit action icon is rendered inside the 'actions' column
     const editButton = screen.getByRole('button')

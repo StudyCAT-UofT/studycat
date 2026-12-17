@@ -4,11 +4,7 @@ import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
 import { server } from '@/mocks/server'
 import { Navbar } from './Navbar'
-import {
-  renderWithProviders,
-  makeDefaultAuthValue,
-  makeDefaultCourseValue,
-} from '@/test-utils'
+import { renderWithProviders, makeDefaultAuthValue, makeDefaultCourseValue } from '@/test-utils'
 
 // ─── Module mocks ─────────────────────────────────────────────────────────────
 
@@ -42,10 +38,8 @@ vi.mock('@mantine/core', async () => {
   return {
     ...actual,
     AppShell: {
-      ...(actual as Record<string, unknown>).AppShell as object,
-      Header: ({ children }: { children: React.ReactNode }) => (
-        <header data-testid="navbar-header">{children}</header>
-      ),
+      ...((actual as Record<string, unknown>).AppShell as object),
+      Header: ({ children }: { children: React.ReactNode }) => <header data-testid="navbar-header">{children}</header>,
     },
   }
 })
@@ -86,7 +80,17 @@ describe('Navbar', () => {
   it('shows the course picker on non-dashboard routes', async () => {
     setupMocks('/quizzes')
     mockUseCourse.mockReturnValue(
-      makeDefaultCourseValue({ courseOfferings: [{ id: 'o-1', display: 'CSC494 F24', course: { id: 'c-1', code: 'CSC494', title: 'Topics in CS' }, term: { id: 't-1', name: 'Fall 2024' }, role: 'INSTRUCTOR' }] })
+      makeDefaultCourseValue({
+        courseOfferings: [
+          {
+            id: 'o-1',
+            display: 'CSC494 F24',
+            course: { id: 'c-1', code: 'CSC494', title: 'Topics in CS' },
+            term: { id: 't-1', name: 'Fall 2024' },
+            role: 'INSTRUCTOR',
+          },
+        ],
+      }),
     )
     renderWithProviders(<Navbar />)
     expect(screen.getByPlaceholderText('Select course')).toBeInTheDocument()
@@ -100,9 +104,7 @@ describe('Navbar', () => {
 
   it('shows Admin Dashboard button when user is admin', async () => {
     setupMocks()
-    server.use(
-      http.get('/api/admin/status', () => HttpResponse.json({ admin: true }))
-    )
+    server.use(http.get('/api/admin/status', () => HttpResponse.json({ admin: true })))
     renderWithProviders(<Navbar />)
     await waitFor(() => {
       expect(screen.getByRole('button', { name: /Admin Dashboard/i })).toBeInTheDocument()

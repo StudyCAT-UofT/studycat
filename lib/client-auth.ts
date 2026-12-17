@@ -59,7 +59,7 @@ export const logout = async (): Promise<{ success: boolean } | { error: string }
 export const getCurrentUser = async (): Promise<User | null> => {
   try {
     const response = await fetch('/api/auth/session', {
-      credentials: 'include'
+      credentials: 'include',
     })
     const data = await response.json()
 
@@ -91,7 +91,7 @@ export interface CourseOffering {
 export const getEnrollments = async (): Promise<CourseOffering[]> => {
   try {
     const response = await fetch('/api/enrollments', {
-      credentials: 'include'
+      credentials: 'include',
     })
     const data = await response.json()
 

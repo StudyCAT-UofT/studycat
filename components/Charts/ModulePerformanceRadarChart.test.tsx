@@ -6,9 +6,7 @@ import { ModulePerformanceRadarChart } from './ModulePerformanceRadarChart'
 // ─── Module mocks ─────────────────────────────────────────────────────────────
 
 vi.mock('recharts', () => ({
-  RadarChart: ({ data }: { data: unknown[] }) => (
-    <div data-testid="radar-chart" data-chart={JSON.stringify(data)} />
-  ),
+  RadarChart: ({ data }: { data: unknown[] }) => <div data-testid="radar-chart" data-chart={JSON.stringify(data)} />,
   PolarGrid: () => null,
   PolarAngleAxis: () => null,
   PolarRadiusAxis: () => null,
@@ -49,7 +47,7 @@ describe('ModulePerformanceRadarChart', () => {
     ]
     renderWithProviders(<ModulePerformanceRadarChart questions={questions} />)
     const data = getChartData()
-    const arrayEntries = data.filter(d => d.module === 'Arrays')
+    const arrayEntries = data.filter((d) => d.module === 'Arrays')
     expect(arrayEntries).toHaveLength(1)
   })
 
@@ -57,7 +55,7 @@ describe('ModulePerformanceRadarChart', () => {
     const questions = [makeQuestionData({ moduleName: null, average: 0.5 })]
     renderWithProviders(<ModulePerformanceRadarChart questions={questions} />)
     const data = getChartData()
-    const unassigned = data.find(d => d.module === 'Unassigned')
+    const unassigned = data.find((d) => d.module === 'Unassigned')
     expect(unassigned).toBeDefined()
   })
 
@@ -68,7 +66,7 @@ describe('ModulePerformanceRadarChart', () => {
     ]
     renderWithProviders(<ModulePerformanceRadarChart questions={questions} />)
     const data = getChartData()
-    const entry = data.find(d => d.module === 'Arrays')
+    const entry = data.find((d) => d.module === 'Arrays')
     expect(entry).toBeDefined()
     expect(entry!['% Correct']).toBeCloseTo(70.0, 1)
   })

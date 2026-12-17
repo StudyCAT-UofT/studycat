@@ -27,7 +27,7 @@ describe('InstructorDashboard', () => {
       http.get('/api/quizzes', async () => {
         await new Promise(() => {}) // never resolves
         return HttpResponse.json({})
-      })
+      }),
     )
 
     renderWithProviders(<InstructorDashboard />)
@@ -37,12 +37,8 @@ describe('InstructorDashboard', () => {
 
   it('renders quiz title in table after data loads', async () => {
     server.use(
-      http.get('/api/quizzes', () =>
-        HttpResponse.json({ quizzes: [makeQuiz({ title: 'Test Quiz 1' })] })
-      ),
-      http.get('/api/data/attempt', () =>
-        HttpResponse.json({ attempts: [] })
-      )
+      http.get('/api/quizzes', () => HttpResponse.json({ quizzes: [makeQuiz({ title: 'Test Quiz 1' })] })),
+      http.get('/api/data/attempt', () => HttpResponse.json({ attempts: [] })),
     )
 
     renderWithProviders(<InstructorDashboard />)
@@ -57,18 +53,12 @@ describe('InstructorDashboard', () => {
     renderWithProviders(<InstructorDashboard />)
 
     await waitFor(() => {
-      expect(
-        screen.getByText('No quizzes found for this course.')
-      ).toBeInTheDocument()
+      expect(screen.getByText('No quizzes found for this course.')).toBeInTheDocument()
     })
   })
 
   it('shows error message when fetch fails', async () => {
-    server.use(
-      http.get('/api/quizzes', () =>
-        HttpResponse.json({ error: 'Internal Server Error' }, { status: 500 })
-      )
-    )
+    server.use(http.get('/api/quizzes', () => HttpResponse.json({ error: 'Internal Server Error' }, { status: 500 })))
 
     renderWithProviders(<InstructorDashboard />)
 

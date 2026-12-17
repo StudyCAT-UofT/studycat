@@ -7,12 +7,12 @@ export const runtime = 'nodejs'
 
 /**
  * GET /api/modules
- * 
+ *
  * Fetches all modules for a specific course offering.
- * 
+ *
  * Query Parameters:
  * - courseOfferingId (required): The ID of the course offering to fetch modules for
- * 
+ *
  * Returns:
  * - 200: Array of modules
  * - 400: Missing course offering ID
@@ -34,16 +34,16 @@ export async function GET(request: Request) {
     // Fetch all modules for the specified course offering
     const modules = await prisma.module.findMany({
       where: {
-        offeringId: courseOfferingId
+        offeringId: courseOfferingId,
       },
       select: {
         id: true,
         name: true,
-        createdAt: true
+        createdAt: true,
       },
       orderBy: {
-        name: 'asc'
-      }
+        name: 'asc',
+      },
     })
 
     return NextResponse.json({ modules })

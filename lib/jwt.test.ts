@@ -1,7 +1,14 @@
 // @vitest-environment node
 import { describe, it, expect, vi, afterEach } from 'vitest'
 import jwt from 'jsonwebtoken'
-import { getJwtSecret, getSessionLifetimeSeconds, jwtSecretProblem, signToken, verifyToken, deriveSigningKey } from './jwt'
+import {
+  getJwtSecret,
+  getSessionLifetimeSeconds,
+  jwtSecretProblem,
+  signToken,
+  verifyToken,
+  deriveSigningKey,
+} from './jwt'
 
 const STRONG = 'k3Jq9vX2mP7rT4wZ8yB1nC6dF0gH5jL2sA9eQ3uV'
 

@@ -14,9 +14,7 @@ vi.mock('@/lib/course-context', () => ({
 }))
 
 vi.mock('@/components/StudentQuizCard', () => ({
-  default: ({ quiz }: { quiz: { title: string } }) => (
-    <div data-testid="quiz-card">{quiz.title}</div>
-  ),
+  default: ({ quiz }: { quiz: { title: string } }) => <div data-testid="quiz-card">{quiz.title}</div>,
 }))
 
 // Dynamic import so mocks are registered before the module loads
@@ -32,7 +30,7 @@ describe('StudentDashboard', () => {
       http.get('/api/quizzes', async () => {
         await new Promise(() => {}) // never resolves
         return HttpResponse.json({})
-      })
+      }),
     )
 
     renderWithProviders(<StudentDashboard />)
@@ -41,11 +39,7 @@ describe('StudentDashboard', () => {
   })
 
   it('renders quiz cards after data loads', async () => {
-    server.use(
-      http.get('/api/quizzes', () =>
-        HttpResponse.json({ quizzes: [makeQuiz({ title: 'Quiz 1' })] })
-      )
-    )
+    server.use(http.get('/api/quizzes', () => HttpResponse.json({ quizzes: [makeQuiz({ title: 'Quiz 1' })] })))
 
     renderWithProviders(<StudentDashboard />)
 
@@ -60,18 +54,12 @@ describe('StudentDashboard', () => {
     renderWithProviders(<StudentDashboard />)
 
     await waitFor(() => {
-      expect(
-        screen.getByText('No quizzes available at this time.')
-      ).toBeInTheDocument()
+      expect(screen.getByText('No quizzes available at this time.')).toBeInTheDocument()
     })
   })
 
   it('shows error alert when fetch fails', async () => {
-    server.use(
-      http.get('/api/quizzes', () =>
-        HttpResponse.json({ error: 'Internal Server Error' }, { status: 500 })
-      )
-    )
+    server.use(http.get('/api/quizzes', () => HttpResponse.json({ error: 'Internal Server Error' }, { status: 500 })))
 
     renderWithProviders(<StudentDashboard />)
 

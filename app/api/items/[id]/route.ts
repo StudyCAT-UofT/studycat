@@ -8,34 +8,28 @@ export const runtime = 'nodejs'
 
 /**
  * DELETE /api/items/[id]
- * 
+ *
  * Deletes a question item and all its associated options.
- * 
+ *
  * Path Parameters:
  * - id: The ID of the item to delete
- * 
+ *
  * Returns:
  * - 200: Success message
  * - 404: Item not found
  * - 500: Server error
  */
-export async function DELETE(
-  request: Request,
-  { params }: { params: Promise<{ id: string }> }
-) {
+export async function DELETE(request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
     const { id } = await params
 
     // Check if item exists
     const existingItem = await prisma.item.findUnique({
-      where: { id }
+      where: { id },
     })
 
     if (!existingItem) {
-      return NextResponse.json(
-        { error: 'Item not found' },
-        { status: 404 }
-      )
+      return NextResponse.json({ error: 'Item not found' }, { status: 404 })
     }
 
     const auth = await requireCourseRole(existingItem.courseId, STAFF_ROLES)
@@ -43,16 +37,13 @@ export async function DELETE(
 
     // Delete the item (options will be automatically deleted due to onDelete: Cascade)
     await prisma.item.delete({
-      where: { id }
+      where: { id },
     })
 
     return NextResponse.json({ message: 'Item deleted successfully' })
   } catch (error) {
     logger.error({ err: error }, 'Failed to delete item')
-    return NextResponse.json(
-      { error: 'Failed to delete item' },
-      { status: 500 }
-    )
+    return NextResponse.json({ error: 'Failed to delete item' }, { status: 500 })
   }
 }
 
@@ -73,31 +64,22 @@ export async function DELETE(
  * - 404: Item not found
  * - 500: Server error
  */
-export async function PATCH(
-  request: Request,
-  { params }: { params: Promise<{ id: string }> }
-) {
+export async function PATCH(request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
     const { id } = await params
     const body = await request.json()
     const { active } = body
 
     if (typeof active !== 'boolean') {
-      return NextResponse.json(
-        { error: 'active must be a boolean' },
-        { status: 400 }
-      )
+      return NextResponse.json({ error: 'active must be a boolean' }, { status: 400 })
     }
 
     const existingItem = await prisma.item.findUnique({
-      where: { id }
+      where: { id },
     })
 
     if (!existingItem) {
-      return NextResponse.json(
-        { error: 'Item not found' },
-        { status: 404 }
-      )
+      return NextResponse.json({ error: 'Item not found' }, { status: 404 })
     }
 
     const auth = await requireCourseRole(existingItem.courseId, STAFF_ROLES)
@@ -108,28 +90,25 @@ export async function PATCH(
       data: { active },
       include: {
         options: { orderBy: { label: 'asc' } },
-        module: { select: { id: true, name: true } }
-      }
+        module: { select: { id: true, name: true } },
+      },
     })
 
     return NextResponse.json({ item: updatedItem })
   } catch (error) {
     logger.error({ err: error }, 'Failed to update item active status')
-    return NextResponse.json(
-      { error: 'Failed to update item' },
-      { status: 500 }
-    )
+    return NextResponse.json({ error: 'Failed to update item' }, { status: 500 })
   }
 }
 
 /**
  * PUT /api/items/[id]
- * 
+ *
  * Updates an existing question item and its options.
- * 
+ *
  * Path Parameters:
  * - id: The ID of the item to update
- * 
+ *
  * Request Body:
  * - externalQuestionId: string
  * - moduleId: string
@@ -144,66 +123,46 @@ export async function PATCH(
  *     justification?: string
  *     isCorrect: boolean
  *   }>
- * 
+ *
  * Returns:
  * - 200: Updated item with options
  * - 400: Invalid request data
  * - 404: Item not found
  * - 500: Server error
  */
-export async function PUT(
-  request: Request,
-  { params }: { params: Promise<{ id: string }> }
-) {
+export async function PUT(request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
     const { id } = await params
     const body = await request.json()
 
     // Validate required fields
-    const {
-      externalQuestionId,
-      moduleId,
-      bloom,
-      stem,
-      reference,
-      figureUrl,
-      options
-    } = body
+    const { externalQuestionId, moduleId, bloom, stem, reference, figureUrl, options } = body
 
     if (!externalQuestionId || !moduleId || !bloom || !stem || !options) {
       return NextResponse.json(
         { error: 'Missing required fields: externalQuestionId, moduleId, bloom, stem, options' },
-        { status: 400 }
+        { status: 400 },
       )
     }
 
     // Validate bloom category
     if (!bloomCategories.includes(bloom as BloomCategory)) {
-      return NextResponse.json(
-        { error: 'Invalid bloom category' },
-        { status: 400 }
-      );
+      return NextResponse.json({ error: 'Invalid bloom category' }, { status: 400 })
     }
 
     // Validate options
     if (!Array.isArray(options) || options.length === 0) {
-      return NextResponse.json(
-        { error: 'Options must be a non-empty array' },
-        { status: 400 }
-      )
+      return NextResponse.json({ error: 'Options must be a non-empty array' }, { status: 400 })
     }
 
     // Check if item exists
     const existingItem = await prisma.item.findUnique({
       where: { id },
-      include: { options: true }
+      include: { options: true },
     })
 
     if (!existingItem) {
-      return NextResponse.json(
-        { error: 'Item not found' },
-        { status: 404 }
-      )
+      return NextResponse.json({ error: 'Item not found' }, { status: 404 })
     }
 
     const auth = await requireCourseRole(existingItem.courseId, STAFF_ROLES)
@@ -211,19 +170,16 @@ export async function PUT(
 
     // Check if module exists and belongs to a course offering for this course
     const existingModule = await prisma.module.findFirst({
-      where: { 
+      where: {
         id: moduleId,
         offering: {
-          courseId: existingItem.courseId
-        }
-      }
+          courseId: existingItem.courseId,
+        },
+      },
     })
 
     if (!existingModule) {
-      return NextResponse.json(
-        { error: 'Module not found or does not belong to this course' },
-        { status: 404 }
-      )
+      return NextResponse.json({ error: 'Module not found or does not belong to this course' }, { status: 404 })
     }
 
     // Check for duplicate externalQuestionId within the same course
@@ -231,43 +187,34 @@ export async function PUT(
       where: {
         id: { not: id },
         courseId: existingItem.courseId,
-        externalQuestionId
-      }
+        externalQuestionId,
+      },
     })
 
     if (duplicateItem) {
-      return NextResponse.json(
-        { error: 'A question with this ID already exists in this course' },
-        { status: 400 }
-      )
+      return NextResponse.json({ error: 'A question with this ID already exists in this course' }, { status: 400 })
     }
 
     // Validate that at least one option is marked as correct
-    const correctOptions = options.filter(opt => opt.isCorrect)
+    const correctOptions = options.filter((opt) => opt.isCorrect)
     if (correctOptions.length === 0) {
-      return NextResponse.json(
-        { error: 'At least one option must be marked as correct' },
-        { status: 400 }
-      )
+      return NextResponse.json({ error: 'At least one option must be marked as correct' }, { status: 400 })
     }
 
     // Validate option labels are unique
-    const optionLabels = options.map(opt => opt.label)
+    const optionLabels = options.map((opt) => opt.label)
     const uniqueLabels = new Set(optionLabels)
     if (optionLabels.length !== uniqueLabels.size) {
-      return NextResponse.json(
-        { error: 'Option labels must be unique' },
-        { status: 400 }
-      )
+      return NextResponse.json({ error: 'Option labels must be unique' }, { status: 400 })
     }
 
     // Validate option text content is unique (no duplicate answer options)
-    const optionTexts = options.map(opt => opt.text.trim())
+    const optionTexts = options.map((opt) => opt.text.trim())
     const uniqueTexts = new Set(optionTexts)
     if (optionTexts.length !== uniqueTexts.size) {
       return NextResponse.json(
         { error: 'Answer options must be unique - no duplicate text content allowed' },
-        { status: 400 }
+        { status: 400 },
       )
     }
 
@@ -289,27 +236,27 @@ export async function PUT(
           ptBi: body.ptBi,
           average: body.average,
           attemptsCount: body.attemptsCount,
-        }
+        },
       })
 
       // Delete existing options (needed for update - onDelete: Cascade only applies when parent is deleted)
       await tx.itemOption.deleteMany({
-        where: { itemId: id }
+        where: { itemId: id },
       })
 
       // Create new options
       const newOptions = await Promise.all(
-        options.map(option => 
+        options.map((option) =>
           tx.itemOption.create({
             data: {
               itemId: id,
               label: option.label,
               text: option.text,
               justification: option.justification || null,
-              isCorrect: option.isCorrect
-            }
-          })
-        )
+              isCorrect: option.isCorrect,
+            },
+          }),
+        ),
       )
 
       return { ...item, options: newOptions }
@@ -318,9 +265,6 @@ export async function PUT(
     return NextResponse.json({ item: updatedItem })
   } catch (error) {
     logger.error({ err: error }, 'Failed to update item')
-    return NextResponse.json(
-      { error: 'Failed to update item' },
-      { status: 500 }
-    )
+    return NextResponse.json({ error: 'Failed to update item' }, { status: 500 })
   }
 }

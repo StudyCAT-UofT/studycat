@@ -43,22 +43,26 @@ export default function CoursesPage() {
     }
   }
 
-  useEffect(() => { fetchCourses() }, [])
+  useEffect(() => {
+    fetchCourses()
+  }, [])
 
   const handleCodeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = e.target.value;
-    setCode(value);
+    const value = e.target.value
+    setCode(value)
 
     if (value && !/^[a-zA-Z0-9]+$/.test(value)) {
-        setInvalidCode("Course code can only contain letters and numbers.");
+      setInvalidCode('Course code can only contain letters and numbers.')
     } else {
-        setInvalidCode(""); // Clear the error if it's valid
+      setInvalidCode('') // Clear the error if it's valid
     }
   }
 
   return (
     <div>
-      <Title order={1} mb="lg">Courses</Title>
+      <Title order={1} mb="lg">
+        Courses
+      </Title>
 
       <Paper withBorder p="lg" radius="md" mb="xl">
         <Stack>
@@ -75,7 +79,9 @@ export default function CoursesPage() {
             value={title}
             onChange={(e) => setTitle(e.target.value)}
           />
-          <Button onClick={createCourse} disabled={!!invalidCode} w="fit-content" color='dark'>Create Course</Button>
+          <Button onClick={createCourse} disabled={!!invalidCode} w="fit-content" color="dark">
+            Create Course
+          </Button>
         </Stack>
       </Paper>
 

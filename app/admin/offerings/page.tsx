@@ -1,9 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import {
-  Title, Select, TextInput, Button, Paper, Stack, Group, Text
-} from '@mantine/core'
+import { Title, Select, TextInput, Button, Paper, Stack, Group, Text } from '@mantine/core'
 
 type Course = { id: string; code: string }
 type Term = { id: string; name: string }
@@ -43,11 +41,15 @@ export default function OfferingsPage() {
     fetchAll()
   }
 
-  useEffect(() => { fetchAll() }, [])
+  useEffect(() => {
+    fetchAll()
+  }, [])
 
   return (
     <div>
-      <Title order={1} mb="lg">Course Offerings</Title>
+      <Title order={1} mb="lg">
+        Course Offerings
+      </Title>
 
       <Paper withBorder p="lg" radius="md" mb="xl">
         <Stack>

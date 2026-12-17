@@ -2,14 +2,20 @@
  * Client utility for interacting with quiz attempt endpoints
  */
 
-import type { AttemptResultsResponse, InitAttemptRequest, InitAttemptResponse, StepAttemptRequest, StepAttemptResponse, FeedbackData } from '@/types';
-
+import type {
+  AttemptResultsResponse,
+  InitAttemptRequest,
+  InitAttemptResponse,
+  StepAttemptRequest,
+  StepAttemptResponse,
+  FeedbackData,
+} from '@/types'
 
 export class QuizClient {
-  private baseUrl: string;
+  private baseUrl: string
 
   constructor(baseUrl: string = '/api/quiz/attempt') {
-    this.baseUrl = baseUrl;
+    this.baseUrl = baseUrl
   }
 
   async initAttempt(request: InitAttemptRequest): Promise<InitAttemptResponse> {
@@ -20,16 +26,16 @@ export class QuizClient {
       },
       credentials: 'include',
       body: JSON.stringify(request),
-    });
+    })
 
     if (!response.ok) {
-      const errorData = await response.json();
-      const err = new Error(errorData.error || 'Failed to initialize quiz attempt') as Error & {code?: string};
-      err.code = errorData.code;
+      const errorData = await response.json()
+      const err = new Error(errorData.error || 'Failed to initialize quiz attempt') as Error & { code?: string }
+      err.code = errorData.code
       throw err
     }
 
-    return response.json();
+    return response.json()
   }
 
   async stepAttempt(request: StepAttemptRequest): Promise<StepAttemptResponse> {
@@ -40,14 +46,14 @@ export class QuizClient {
       },
       credentials: 'include',
       body: JSON.stringify(request),
-    });
+    })
 
     if (!response.ok) {
-      const errorData = await response.json();
-      throw new Error(errorData.error || 'Failed to process quiz step');
+      const errorData = await response.json()
+      throw new Error(errorData.error || 'Failed to process quiz step')
     }
 
-    return response.json();
+    return response.json()
   }
 
   async getResults(attemptId: string): Promise<AttemptResultsResponse> {
@@ -58,14 +64,14 @@ export class QuizClient {
       },
       credentials: 'include',
       body: JSON.stringify({ attemptId }),
-    });
+    })
 
     if (!response.ok) {
-      const errorData = await response.json();
-      throw new Error(errorData.error || 'Failed to fetch quiz results');
+      const errorData = await response.json()
+      throw new Error(errorData.error || 'Failed to fetch quiz results')
     }
 
-    return response.json();
+    return response.json()
   }
 
   async getFeedback(attemptId: string): Promise<FeedbackData> {
@@ -76,18 +82,18 @@ export class QuizClient {
       },
       credentials: 'include',
       body: JSON.stringify({ attemptId }),
-    });
+    })
 
     if (!response.ok) {
-      const errorData = await response.json();
-      throw new Error(errorData.error || 'Failed to fetch quiz feedback');
+      const errorData = await response.json()
+      throw new Error(errorData.error || 'Failed to fetch quiz feedback')
     }
 
-    return response.json();
+    return response.json()
   }
 }
 
-export const quizClient = new QuizClient();
+export const quizClient = new QuizClient()
 
 // Example usage:
 /*

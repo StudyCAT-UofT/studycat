@@ -26,11 +26,9 @@ type Denied = { ok: false; response: NextResponse }
 type SessionResult = { ok: true; session: UserSession } | Denied
 type RoleResult = { ok: true; session: UserSession; isAdmin: boolean } | Denied
 
-export const unauthorizedResponse = () =>
-  NextResponse.json({ error: 'Authentication required' }, { status: 401 })
+export const unauthorizedResponse = () => NextResponse.json({ error: 'Authentication required' }, { status: 401 })
 
-export const forbiddenResponse = () =>
-  NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+export const forbiddenResponse = () => NextResponse.json({ error: 'Forbidden' }, { status: 403 })
 
 const deny = (response: NextResponse): Denied => ({ ok: false, response })
 

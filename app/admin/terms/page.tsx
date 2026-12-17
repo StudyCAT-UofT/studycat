@@ -40,11 +40,15 @@ export default function TermsPage() {
     }
   }
 
-  useEffect(() => { fetchTerms() }, [])
+  useEffect(() => {
+    fetchTerms()
+  }, [])
 
   return (
     <div>
-      <Title order={1} mb="lg">Terms</Title>
+      <Title order={1} mb="lg">
+        Terms
+      </Title>
 
       <Paper withBorder p="lg" radius="md" mb="xl">
         <Stack>
@@ -54,7 +58,9 @@ export default function TermsPage() {
             onChange={(e) => setName(e.target.value)}
             label="Term Name"
           />
-          <Button onClick={createTerm} color="dark" w="fit-content">Create Term</Button>
+          <Button onClick={createTerm} color="dark" w="fit-content">
+            Create Term
+          </Button>
         </Stack>
       </Paper>
 

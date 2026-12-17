@@ -8,9 +8,9 @@ export const runtime = 'nodejs'
 
 /**
  * PUT /api/quizzes/[id]
- * 
+ *
  * Updates an existing quiz.
- * 
+ *
  * Body:
  * - title (optional): The quiz title
  * - includedModuleIds (optional): Array of module IDs to include
@@ -18,7 +18,7 @@ export const runtime = 'nodejs'
  * - fixedLength (optional): Number of questions in the quiz
  * - shuffled (optional): Whether the quiz answers should be shuffled or not
  * - feedbackVisibility (optional): The level of feedback that should be provided to a student during and after the quiz
- * 
+ *
  * Returns:
  * - 200: Updated quiz
  * - 404: Quiz not found
@@ -35,15 +35,24 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
 
     const { id } = await params
     const body = await request.json()
-    const { title, includedModuleIds, masteryThresholds, active, shuffled, repeatCorrectQuestions, feedbackVisibility, fixedLength } = body
+    const {
+      title,
+      includedModuleIds,
+      masteryThresholds,
+      active,
+      shuffled,
+      repeatCorrectQuestions,
+      feedbackVisibility,
+      fixedLength,
+    } = body
 
     // Check if quiz exists
     const existingQuiz = await prisma.quiz.findUnique({
       where: { id },
-      include: { 
+      include: {
         offering: true,
-        quizModules: true
-       }
+        quizModules: true,
+      },
     })
 
     if (!existingQuiz) {
@@ -59,15 +68,18 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
       const modules = await prisma.module.findMany({
         where: {
           id: { in: includedModuleIds },
-          offeringId: existingQuiz.offeringId
-        }
+          offeringId: existingQuiz.offeringId,
+        },
       })
 
       if (modules.length !== includedModuleIds.length) {
-        return NextResponse.json({ error: 'One or more modules not found or do not belong to this course offering' }, { status: 400 })
+        return NextResponse.json(
+          { error: 'One or more modules not found or do not belong to this course offering' },
+          { status: 400 },
+        )
       }
 
-      validModuleIds = modules.map(m => m.id)
+      validModuleIds = modules.map((m) => m.id)
     }
 
     // Validate fixedLength if provided
@@ -81,28 +93,26 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
       data: {
         ...(title !== undefined && { title }),
         ...(active !== undefined && { active }),
-        ...(shuffled !== undefined && {shuffled}),
-        ...(repeatCorrectQuestions !== undefined && {repeatCorrectQuestions}),
-        ...(feedbackVisibility !== undefined && {feedbackVisibility}),
+        ...(shuffled !== undefined && { shuffled }),
+        ...(repeatCorrectQuestions !== undefined && { repeatCorrectQuestions }),
+        ...(feedbackVisibility !== undefined && { feedbackVisibility }),
         ...(fixedLength !== undefined && { fixedLength }),
         ...(validModuleIds !== undefined && {
           quizModules: {
             // Remove modules that are no longer included
             deleteMany: {
-              moduleId: { notIn: validModuleIds }
+              moduleId: { notIn: validModuleIds },
             },
             // Add new modules (skip duplicates)
             create: validModuleIds
-              .filter(
-                moduleId => !existingQuiz.quizModules.some(qm => qm.moduleId === moduleId)
-              )
+              .filter((moduleId) => !existingQuiz.quizModules.some((qm) => qm.moduleId === moduleId))
               .map((moduleId, index) => ({
                 moduleId,
-                masteryThreshold: masteryThresholds[index]
-              }))
-          }
-        })
-      }
+                masteryThreshold: masteryThresholds[index],
+              })),
+          },
+        }),
+      },
     })
 
     return NextResponse.json({ quiz: updatedQuiz })
@@ -114,9 +124,9 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
 
 /**
  * DELETE /api/quizzes/[id]
- * 
+ *
  * Deletes a quiz.
- * 
+ *
  * Returns:
  * - 200: Success
  * - 404: Quiz not found
@@ -134,7 +144,7 @@ export async function DELETE(request: Request, { params }: { params: Promise<{ i
 
     // Check if quiz exists
     const existingQuiz = await prisma.quiz.findUnique({
-      where: { id }
+      where: { id },
     })
 
     if (!existingQuiz) {
@@ -146,7 +156,7 @@ export async function DELETE(request: Request, { params }: { params: Promise<{ i
 
     // Delete the quiz
     await prisma.quiz.delete({
-      where: { id }
+      where: { id },
     })
 
     return NextResponse.json({ success: true })

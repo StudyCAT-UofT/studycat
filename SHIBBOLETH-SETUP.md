@@ -35,6 +35,7 @@ This guide provides step-by-step instructions for setting up Shibboleth Single S
 ```
 
 **Components:**
+
 - **Identity Provider (IdP)**: Authenticates users via OpenLDAP, issues SAML assertions
 - **Service Provider (SP)**: Apache with [`mod_shib`](https://shibboleth.atlassian.net/wiki/spaces/SP3/pages/2065335062/Apache), protects the application, validates SAML assertions
 - **OpenLDAP**: Directory server storing test user credentials
@@ -46,12 +47,14 @@ This guide provides step-by-step instructions for setting up Shibboleth Single S
 ## Prerequisites
 
 ### Required Software
+
 - **Docker & Docker Compose** (v2.0+)
 - **OpenSSL** (for certificate generation)
 - **Python 3** (for automated XML edits)
 - **A text editor** for configuration files
 
 ### Required Permissions
+
 - Ability to modify `/etc/hosts` file (requires sudo)
 - Ports 80, 443, 3001, 4443, 5432, 5555, 8000, and 8443 available
 
@@ -78,15 +81,15 @@ docker compose --profile init run --rm idp-init
 
 The script will prompt you for configuration values. Use these settings:
 
-| Prompt | Value |
-|--------|-------|
-| Hostname | `idp.studycat.local` |
-| SAML Entity ID | `https://idp.studycat.local/idp/shibboleth` |
-| Attribute Scope | `studycat.local` |
-| Backchannel PKCS12 Password | `abc123` |
-| Re-enter password | `abc123` |
-| Cookie Encryption Key Password | `abc123` |
-| Re-enter password | `abc123` |
+| Prompt                         | Value                                       |
+| ------------------------------ | ------------------------------------------- |
+| Hostname                       | `idp.studycat.local`                        |
+| SAML Entity ID                 | `https://idp.studycat.local/idp/shibboleth` |
+| Attribute Scope                | `studycat.local`                            |
+| Backchannel PKCS12 Password    | `abc123`                                    |
+| Re-enter password              | `abc123`                                    |
+| Cookie Encryption Key Password | `abc123`                                    |
+| Re-enter password              | `abc123`                                    |
 
 This creates the `shibboleth/idp/customized-shibboleth-idp/` directory with default Shibboleth IdP configuration. You must then apply the customizations documented in the steps below.
 
@@ -416,7 +419,7 @@ See "Getting Started with Docker" in [README.md](README.md) for first-time setup
 With the services and Next.js app running, you can that the Shibboleth authentication is working by doing the following:
 
 1. Open a browser to <https://sp.studycat.local>
-   
+
 2. **Click "Login" button** (you'll see "Access Denied" if not authenticated)
 
 3. **Click "Login with UTORid" button**. You'll be redirected to IdP login page.
@@ -478,6 +481,7 @@ You should see a JSON response of the form
 **Cause:** Apache configuration issue with Shibboleth handlers
 
 **Fix:**
+
 1. Check `apache-studycat.conf` has `ProxyPass /Shibboleth.sso !`
 2. Restart SP: `docker compose restart sp`
 
@@ -488,6 +492,7 @@ You should see a JSON response of the form
 **Cause:** The SP forwards to port 3001 on the host, where the Docker `web` container runs. If `web` is not running (or you are running `pnpm dev` outside Docker, which uses port 3000), the SP has nothing to forward to.
 
 **Fix:**
+
 1. Check that `web` is running and bound to port 3001: `docker compose ps web`
 2. If not, recreate it: `docker compose up -d web`
 3. Check its logs: `docker compose logs -f web`
@@ -498,11 +503,13 @@ You should see a JSON response of the form
 **Symptom:** Successfully log in at IdP but see "Access Denied" on homepage
 
 **Causes:**
+
 1. Cookie domain mismatch
 2. Redirect to wrong URL
 3. Session token not being set
 
 **Fix:**
+
 1. Check browser cookies - should see `session-token` for `sp.studycat.local`
 2. Check the web app logs (`docker compose logs -f web`): a successful callback shows `GET /api/auth/shibboleth/callback 307`, and failures log `Missing UTORid from Shibboleth` or `User not found`
 3. Verify redirect URL in logs: should be `https://sp.studycat.local/`
@@ -514,10 +521,12 @@ You should see a JSON response of the form
 **Symptom:** IdP page shows "HTTP ERROR 503"
 
 **Causes:**
+
 1. Attribute resolver configuration error
 2. LDAP connection failure
 
 **Fix:**
+
 1. Check IdP logs: `docker compose logs idp`
 2. Verify LDAP is running: `docker compose ps ldap`
 3. Test LDAP connection:
@@ -530,10 +539,12 @@ You should see a JSON response of the form
 **Symptom:** No logs appear in the web app logs (`docker compose logs -f web`) after IdP login
 
 **Causes:**
+
 1. Wrong redirect URL after authentication
 2. Apache not proxying to Next.js
 
 **Fix:**
+
 1. Check where you land after IdP login - should be `/api/auth/shibboleth/callback`
 2. If you land on `/`, the SessionInitiator `target` parameter is missing
 3. Verify login button uses: `/Shibboleth.sso/Login?target=/api/auth/shibboleth/callback`
@@ -543,11 +554,13 @@ You should see a JSON response of the form
 **Symptom:** IdP shows "Login Failure: Invalid credentials"
 
 **Causes:**
+
 1. User doesn't exist in LDAP
 2. Wrong password
 3. LDAP not properly bootstrapped
 
 **Fix:**
+
 1. Check LDAP users:
    ```bash
    docker compose exec ldap ldapsearch -x -H ldap://localhost -b "ou=people,dc=studycat,dc=local" -D "cn=admin,dc=studycat,dc=local" -w admin123 uid
@@ -568,6 +581,7 @@ You should see a JSON response of the form
 **Fix:** This is expected in development. Click "Advanced" → "Proceed to site" in your browser.
 
 **For persistent fix:**
+
 1. Import certificates into your system keychain (macOS/Linux)
 2. Or use browser flags to accept self-signed certs on localhost
 
@@ -578,6 +592,7 @@ You should see a JSON response of the form
 **Cause:** Your SP private key doesn't match the public certificate registered with the IdP. This typically happens when you regenerate SP certificates but don't update the IdP's `sp-metadata.xml`.
 
 **Fix:**
+
 1. Open your SP certificate: `shibboleth/sp/certificates/sp-cert.pem`
 2. Copy the certificate content (between `BEGIN CERTIFICATE` and `END CERTIFICATE`)
 3. Open `shibboleth/idp/customized-shibboleth-idp/metadata/sp-metadata.xml`
@@ -593,16 +608,19 @@ You should see a JSON response of the form
 ### Issue 9: "Metadata instance was invalid at time of acquisition"
 
 **Symptom:** SP logs show:
+
 ```
 ERROR OpenSAML.MetadataProvider.XML : metadata instance was invalid at time of acquisition
 CRIT Shibboleth.Application : error initializing MetadataProvider
 ```
 
 **Cause:** The IdP metadata has expired. The `validUntil` attribute in the metadata XML is in the past. This commonly happens in two scenarios:
+
 - The committed `shibboleth/sp/config/idp-metadata.xml` has an old `validUntil` date.
 - The `init-idp.sh` script (Step 1) generates `idp-metadata.xml` with a `validUntil` only minutes in the future — if you don't run Step 3g promptly after Step 1, the newly-generated metadata will already be expired by the time the SP loads it.
 
 **Fix:**
+
 1. Check the `validUntil` date in both files:
    - `shibboleth/sp/config/idp-metadata.xml`
    - `shibboleth/idp/customized-shibboleth-idp/metadata/idp-metadata.xml`
@@ -623,6 +641,7 @@ CRIT Shibboleth.Application : error initializing MetadataProvider
 **Symptom:** `docker compose up` fails with "port is already allocated"
 
 **Fix:**
+
 ```bash
 # Find what's using the port
 lsof -i :443
@@ -634,6 +653,7 @@ lsof -i :4443
 ### Issue 11: SP Cannot Reach IdP (DNS Resolution)
 
 **Symptom:** SP logs show:
+
 ```
 ERROR XMLTooling.ParserPool : unable to connect socket for URL 'https://idp.studycat.local:4443/idp/shibboleth'
 ```
@@ -641,14 +661,16 @@ ERROR XMLTooling.ParserPool : unable to connect socket for URL 'https://idp.stud
 **Cause:** The SP container cannot resolve `idp.studycat.local` hostname.
 
 **Fix:** Ensure `docker-compose.yml` has the `extra_hosts` entry for the SP service:
+
 ```yaml
 sp:
   extra_hosts:
-    - "host.docker.internal:host-gateway"
-    - "idp.studycat.local:host-gateway"  # This line is required
+    - 'host.docker.internal:host-gateway'
+    - 'idp.studycat.local:host-gateway' # This line is required
 ```
 
 Then rebuild and restart the SP:
+
 ```bash
 docker compose --profile shibboleth up -d sp
 ```
@@ -656,6 +678,7 @@ docker compose --profile shibboleth up -d sp
 ### Issue 12: "Message was signed, but signature could not be verified"
 
 **Symptom:** After authenticating at the IdP, you see:
+
 ```
 opensaml::SecurityPolicyException at (https://sp.studycat.local/Shibboleth.sso/SAML2/POST)
 Message was signed, but signature could not be verified.
@@ -664,7 +687,9 @@ Message was signed, but signature could not be verified.
 **Cause:** The IdP's signing certificate in the metadata files doesn't match the actual certificate the IdP is using to sign assertions. This happens when IdP credentials are regenerated but the metadata files aren't updated.
 
 **Fix:**
+
 1. Get the current IdP signing certificate content:
+
    ```bash
    cat shibboleth/idp/customized-shibboleth-idp/credentials/idp-signing.crt
    ```
@@ -688,6 +713,7 @@ Message was signed, but signature could not be verified.
 ### Issue 13: "A valid authentication statement was not found"
 
 **Symptom:** After authenticating at the IdP, you see:
+
 ```
 opensaml::FatalProfileException at (https://sp.studycat.local/Shibboleth.sso/SAML2/POST)
 A valid authentication statement was not found in the incoming message.
@@ -711,6 +737,7 @@ A valid authentication statement was not found in the incoming message.
 ```
 
 Then rebuild the IdP:
+
 ```bash
 docker compose --profile shibboleth up -d --build idp
 ```
@@ -724,12 +751,15 @@ docker compose --profile shibboleth up -d --build idp
 **Cause:** The `idp-metadata.xml` SSO endpoint `Location` URLs are missing the `:4443` port. The `init-idp.sh` script generates metadata URLs without an explicit port (defaulting to the standard HTTPS port 443), but the IdP Docker container exposes HTTPS on port 4443.
 
 **Diagnosis:** Check the `SingleSignOnService` entries in `shibboleth/sp/config/idp-metadata.xml`:
+
 ```bash
 grep "SingleSignOnService" shibboleth/sp/config/idp-metadata.xml
 ```
+
 If the `Location` URLs say `https://idp.studycat.local/idp/...` (no port), they need `:4443`.
 
 **Fix:** Run this Python script to add `:4443` to endpoint `Location` URLs in both metadata files. It only targets `Location=` attributes so the `entityID` is not affected:
+
 ```bash
 python3 << 'PYEOF'
 import re
@@ -758,14 +788,17 @@ docker compose --profile shibboleth up -d idp sp
 ### Issue 15: "Unable to locate metadata for identity provider"
 
 **Symptom:** SP logs (`docker compose logs sp`) show:
+
 ```
 WARN Shibboleth.SessionInitiator.SAML2 : unable to locate metadata for provider (https://idp.studycat.local/idp/shibboleth)
 ```
+
 And clicking "Login with UTORid" returns HTTP 500 from the SP.
 
 **Cause:** The `entityID` attribute in `idp-metadata.xml` does not match the entity ID the IdP is serving. The most common cause is accidentally modifying the `entityID` attribute when you meant to only change endpoint `Location` URLs. The `entityID` must exactly match `idp.entityID` in `shibboleth/idp/customized-shibboleth-idp/conf/idp.properties`.
 
 **Diagnosis:**
+
 ```bash
 # Check what entityID the metadata files declare
 grep 'entityID=' shibboleth/sp/config/idp-metadata.xml | head -1
@@ -777,9 +810,11 @@ curl -k -s https://idp.studycat.local:4443/idp/shibboleth | grep -o 'entityID="[
 # Check what entityID is configured in idp.properties
 grep "^idp.entityID" shibboleth/idp/customized-shibboleth-idp/conf/idp.properties
 ```
+
 All four values must be identical.
 
 **Fix:** Restore the `entityID` to `https://idp.studycat.local/idp/shibboleth` (no port) in both metadata files:
+
 ```bash
 python3 << 'PYEOF'
 import re
@@ -857,6 +892,7 @@ Catalyze implements **local logout only**—when a user logs out, only the appli
 ### Key Files
 
 **IdP (generated locally, not in git):**
+
 - `shibboleth/idp/customized-shibboleth-idp/conf/idp.properties` - Core IdP settings (entity ID, scope, passwords)
 - `shibboleth/idp/customized-shibboleth-idp/conf/ldap.properties` - LDAP connection settings
 - `shibboleth/idp/customized-shibboleth-idp/conf/attribute-resolver.xml` - Defines uid and eppn attributes
@@ -867,12 +903,14 @@ Catalyze implements **local logout only**—when a user logs out, only the appli
 > **Note:** The `customized-shibboleth-idp/` directory is gitignored. See Step 1 and Steps 3a–3g above for configuration instructions.
 
 **SP (in git):**
+
 - `shibboleth/sp/config/shibboleth2.xml` - SP configuration
 - `shibboleth/sp/config/attribute-map.xml` - Maps uid and eppn to HTTP headers
 - `shibboleth/sp/config/apache-studycat.conf` - Apache reverse proxy config
 - `shibboleth/sp/config/idp-metadata.xml` - IdP metadata for trust
 
 **Application:**
+
 - `app/api/auth/shibboleth/callback/route.ts` - Handles SAML assertion, creates JWT
 - `app/api/auth/session/route.ts` - Validates JWT session
 - `app/login/page.tsx` - Login page with Shibboleth button
@@ -974,6 +1012,7 @@ Catalyze implements **local logout only**—when a user logs out, only the appli
 ## Support
 
 For issues or questions:
+
 1. Check the troubleshooting section above
 2. Review logs: `docker compose logs -f`
 3. Consult Shibboleth documentation
@@ -986,10 +1025,10 @@ For issues or questions:
 
 > **Version 2.4 Changes:** Added Issues 14 and 15 to the Troubleshooting section covering the two runtime issues discovered during end-to-end testing: IdP login page returning 404 due to missing `:4443` port in SSO endpoint URLs (Issue 14), and SP failing to locate IdP metadata when the `entityID` attribute is accidentally changed alongside the endpoint URLs (Issue 15). Expanded Issue 9 to explain the init script's short-lived `validUntil` as a common cause.
 
-> **Version 2.3 Changes:** Fixed one additional bug in Step 3g found during end-to-end login testing:
-> 4. **Step 3g**: Added Python script to fix SSO/SLO endpoint `Location` URLs to include `:4443` (the IdP's HTTPS port). The init script generates metadata with port-less URLs (defaulting to 443), causing browsers to 404 on the IdP login page. The fix explicitly targets only `Location=` attributes to avoid corrupting the `entityID` attribute.
+> **Version 2.3 Changes:** Fixed one additional bug in Step 3g found during end-to-end login testing: 4. **Step 3g**: Added Python script to fix SSO/SLO endpoint `Location` URLs to include `:4443` (the IdP's HTTPS port). The init script generates metadata with port-less URLs (defaulting to 443), causing browsers to 404 on the IdP login page. The fix explicitly targets only `Location=` attributes to avoid corrupting the `entityID` attribute.
 
 > **Version 2.2 Changes:** Fixed three bugs found during fresh-setup verification:
+>
 > 1. **Step 3b**: Replaced non-functional `sed` commands (which fail because the generated `ldap.properties` uses spaces around `=`) with a cross-format Python script.
 > 2. **Step 3f**: Replaced the Python `replace()` script (which incorrectly inserted `StudyCATSP` before the root XML element) with a `cat > file` command that writes the correct file directly.
 > 3. **Step 3g**: Added copy + `validUntil` fix for both `idp-metadata.xml` files—the init script generates metadata that expires within minutes, causing the SP to fail with "metadata instance was invalid".

@@ -20,14 +20,14 @@ describe('StudentQuizCard', () => {
     vi.clearAllMocks()
     mockUseCourse.mockReturnValue({
       selectedCourseOffering: {
-      course: {
-        code: 'CSC494',
+        course: {
+          code: 'CSC494',
+        },
+        term: {
+          name: 'Fall 2024',
+        },
       },
-      term: {
-        name: 'Fall 2024',
-      },
-    },
-    setSelectedCourseOffering: vi.fn(),
+      setSelectedCourseOffering: vi.fn(),
     })
   })
 

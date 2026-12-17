@@ -28,7 +28,7 @@ describe('QuizQuestion', () => {
         feedback={null}
         shuffled={false}
         feedbackVisibility={feedbackLevels.FULL}
-      />
+      />,
     )
     // The stem appears as a visible heading (also hidden in Radio.Group label)
     expect(screen.getByRole('heading', { name: 'What is 2 + 2?' })).toBeInTheDocument()
@@ -42,7 +42,7 @@ describe('QuizQuestion', () => {
         feedback={null}
         shuffled={false}
         feedbackVisibility={feedbackLevels.FULL}
-      />
+      />,
     )
     expect(screen.getByText('1')).toBeInTheDocument()
     expect(screen.getByText('2')).toBeInTheDocument()
@@ -60,7 +60,7 @@ describe('QuizQuestion', () => {
         feedback={null}
         shuffled={false}
         feedbackVisibility={feedbackLevels.FULL}
-      />
+      />,
     )
     expect(screen.getByRole('button', { name: /Submit Answer/i })).toBeDisabled()
   })
@@ -74,7 +74,7 @@ describe('QuizQuestion', () => {
         feedback={null}
         shuffled={false}
         feedbackVisibility={feedbackLevels.FULL}
-      />
+      />,
     )
 
     const option = screen.getByLabelText('4')
@@ -93,7 +93,7 @@ describe('QuizQuestion', () => {
         feedback={null}
         shuffled={false}
         feedbackVisibility={feedbackLevels.FULL}
-      />
+      />,
     )
 
     // Click the 3rd option (index 2 in the options array = '4')
@@ -115,7 +115,7 @@ describe('QuizQuestion', () => {
         feedback={null}
         shuffled={false}
         feedbackVisibility={feedbackLevels.FULL}
-      />
+      />,
     )
 
     await user.click(screen.getByLabelText('4'))
@@ -144,7 +144,7 @@ describe('QuizQuestion', () => {
         feedback={feedback}
         shuffled={false}
         feedbackVisibility={feedbackLevels.FULL}
-      />
+      />,
     )
     expect(screen.getByRole('button', { name: /Next/i })).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: /Submit Answer/i })).not.toBeInTheDocument()
@@ -162,7 +162,7 @@ describe('QuizQuestion', () => {
         feedback={feedback}
         shuffled={false}
         feedbackVisibility={feedbackLevels.FULL}
-      />
+      />,
     )
 
     await user.click(screen.getByRole('button', { name: /Next/i }))
@@ -178,7 +178,7 @@ describe('QuizQuestion', () => {
         feedback={feedback}
         shuffled={false}
         feedbackVisibility={feedbackLevels.FULL}
-      />
+      />,
     )
     expect(screen.getByText('Because 2 + 2 equals 4.')).toBeInTheDocument()
   })
@@ -192,7 +192,7 @@ describe('QuizQuestion', () => {
         feedback={feedback}
         shuffled={false}
         feedbackVisibility={feedbackLevels.NONE}
-      />
+      />,
     )
     expect(screen.getByText('Response recorded.')).toBeInTheDocument()
   })
@@ -206,7 +206,7 @@ describe('QuizQuestion', () => {
         feedback={feedback}
         shuffled={false}
         feedbackVisibility={feedbackLevels.NO_JUST}
-      />
+      />,
     )
     expect(screen.queryByText('Hidden justification.')).not.toBeInTheDocument()
     expect(screen.getByText('Response recorded.')).toBeInTheDocument()
@@ -224,7 +224,7 @@ describe('QuizQuestion', () => {
         feedback={feedback}
         shuffled={false}
         feedbackVisibility={feedbackLevels.FULL}
-      />
+      />,
     )
     expect(screen.getByText('Lecture 3, Slide 12')).toBeInTheDocument()
   })
@@ -239,7 +239,7 @@ describe('QuizQuestion', () => {
         feedback={feedback}
         shuffled={false}
         feedbackVisibility={feedbackLevels.FULL}
-      />
+      />,
     )
     expect(screen.queryByText('Reference:')).not.toBeInTheDocument()
   })
@@ -254,7 +254,7 @@ describe('QuizQuestion', () => {
         feedback={null}
         shuffled={false}
         feedbackVisibility={feedbackLevels.FULL}
-      />
+      />,
     )
     expect(screen.getByAltText('Question illustration')).toHaveAttribute('src', 'https://example.com/fig.png')
   })
@@ -267,7 +267,7 @@ describe('QuizQuestion', () => {
         feedback={null}
         shuffled={false}
         feedbackVisibility={feedbackLevels.FULL}
-      />
+      />,
     )
     expect(screen.queryByAltText('Question illustration')).not.toBeInTheDocument()
   })

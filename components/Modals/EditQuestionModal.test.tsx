@@ -26,13 +26,7 @@ describe('EditQuestionModal', () => {
 
   it('shows "Create New Question" title in create mode', async () => {
     renderWithProviders(
-      <EditQuestionModal
-        opened={true}
-        onClose={vi.fn()}
-        isCreating={true}
-        item={null}
-        onSave={vi.fn()}
-      />
+      <EditQuestionModal opened={true} onClose={vi.fn()} isCreating={true} item={null} onSave={vi.fn()} />,
     )
 
     await waitFor(() => {
@@ -42,13 +36,7 @@ describe('EditQuestionModal', () => {
 
   it('shows "Edit Question" title in edit mode', async () => {
     renderWithProviders(
-      <EditQuestionModal
-        opened={true}
-        onClose={vi.fn()}
-        isCreating={false}
-        item={makeItem()}
-        onSave={vi.fn()}
-      />
+      <EditQuestionModal opened={true} onClose={vi.fn()} isCreating={false} item={makeItem()} onSave={vi.fn()} />,
     )
 
     await waitFor(() => {
@@ -58,106 +46,62 @@ describe('EditQuestionModal', () => {
 
   it('shows "Create Question" button in create mode', async () => {
     renderWithProviders(
-      <EditQuestionModal
-        opened={true}
-        onClose={vi.fn()}
-        isCreating={true}
-        item={null}
-        onSave={vi.fn()}
-      />
+      <EditQuestionModal opened={true} onClose={vi.fn()} isCreating={true} item={null} onSave={vi.fn()} />,
     )
 
     await waitFor(() => {
-      expect(
-        screen.getByRole('button', { name: /Create Question/i })
-      ).toBeInTheDocument()
+      expect(screen.getByRole('button', { name: /Create Question/i })).toBeInTheDocument()
     })
   })
 
   it('shows "Save Changes" button in edit mode', async () => {
     renderWithProviders(
-      <EditQuestionModal
-        opened={true}
-        onClose={vi.fn()}
-        isCreating={false}
-        item={makeItem()}
-        onSave={vi.fn()}
-      />
+      <EditQuestionModal opened={true} onClose={vi.fn()} isCreating={false} item={makeItem()} onSave={vi.fn()} />,
     )
 
     await waitFor(() => {
-      expect(
-        screen.getByRole('button', { name: /Save Changes/i })
-      ).toBeInTheDocument()
+      expect(screen.getByRole('button', { name: /Save Changes/i })).toBeInTheDocument()
     })
   })
 
   it('adds a new option and labels it correctly', async () => {
     renderWithProviders(
-      <EditQuestionModal
-        opened={true}
-        onClose={vi.fn()}
-        isCreating={true}
-        item={null}
-        onSave={vi.fn()}
-      />
+      <EditQuestionModal opened={true} onClose={vi.fn()} isCreating={true} item={null} onSave={vi.fn()} />,
     )
 
     await waitFor(() => {
-      expect(
-        screen.getByText('Option D')
-      ).toBeInTheDocument()
+      expect(screen.getByText('Option D')).toBeInTheDocument()
     })
 
     fireEvent.click(screen.getByRole('button', { name: /Add Option/i }))
 
     await waitFor(() => {
-      expect(
-        screen.getByText('Option E')
-      ).toBeInTheDocument()
+      expect(screen.getByText('Option E')).toBeInTheDocument()
     })
   })
 
   it('re-labels options correctly when one is removed', async () => {
     renderWithProviders(
-      <EditQuestionModal
-        opened={true}
-        onClose={vi.fn()}
-        isCreating={true}
-        item={null}
-        onSave={vi.fn()}
-      />
+      <EditQuestionModal opened={true} onClose={vi.fn()} isCreating={true} item={null} onSave={vi.fn()} />,
     )
 
     await waitFor(() => {
-      expect(
-        screen.getByText('Option D')
-      ).toBeInTheDocument()
+      expect(screen.getByText('Option D')).toBeInTheDocument()
     })
 
     const removeButtons = screen.getAllByRole('button', { name: /Remove/i })
-    
+
     fireEvent.click(removeButtons[1])
 
     await waitFor(() => {
-      expect(
-        screen.getByText('Option C')
-      ).toBeInTheDocument()
-      expect(
-        screen.queryByText('Option D')
-      ).not.toBeInTheDocument()
+      expect(screen.getByText('Option C')).toBeInTheDocument()
+      expect(screen.queryByText('Option D')).not.toBeInTheDocument()
     })
   })
 
   it('disables remove buttons when only 2 options remain', async () => {
     renderWithProviders(
-      <EditQuestionModal
-        opened={true}
-        onClose={vi.fn()}
-        isCreating={true}
-        item={null}
-        onSave={vi.fn()}
-      />
+      <EditQuestionModal opened={true} onClose={vi.fn()} isCreating={true} item={null} onSave={vi.fn()} />,
     )
 
     await waitFor(() => {
@@ -178,13 +122,7 @@ describe('EditQuestionModal', () => {
   // full parallel test run, so this test needs more than the default 5s timeout
   it('disables the add option button when the 26 option limit is reached', async () => {
     renderWithProviders(
-      <EditQuestionModal
-        opened={true}
-        onClose={vi.fn()}
-        isCreating={true}
-        item={null}
-        onSave={vi.fn()}
-      />
+      <EditQuestionModal opened={true} onClose={vi.fn()} isCreating={true} item={null} onSave={vi.fn()} />,
     )
 
     const addButton = await screen.findByRole('button', { name: /Add Option/i })
@@ -202,13 +140,7 @@ describe('EditQuestionModal', () => {
 
   it('does NOT show active/inactive toggle in create mode', async () => {
     renderWithProviders(
-      <EditQuestionModal
-        opened={true}
-        onClose={vi.fn()}
-        isCreating={true}
-        item={null}
-        onSave={vi.fn()}
-      />
+      <EditQuestionModal opened={true} onClose={vi.fn()} isCreating={true} item={null} onSave={vi.fn()} />,
     )
 
     // Wait for the modal to render fully
@@ -228,25 +160,17 @@ describe('EditQuestionModal', () => {
         isCreating={false}
         item={makeItem({ active: true })}
         onSave={vi.fn()}
-      />
+      />,
     )
 
     await waitFor(() => {
-      expect(
-        screen.getByText(/Active/i) || screen.getByText(/Inactive/i)
-      ).toBeInTheDocument()
+      expect(screen.getByText(/Active/i) || screen.getByText(/Inactive/i)).toBeInTheDocument()
     })
   })
 
   it('renders null when not creating and item is null', () => {
     renderWithProviders(
-      <EditQuestionModal
-        opened={true}
-        onClose={vi.fn()}
-        isCreating={false}
-        item={null}
-        onSave={vi.fn()}
-      />
+      <EditQuestionModal opened={true} onClose={vi.fn()} isCreating={false} item={null} onSave={vi.fn()} />,
     )
 
     // Component returns null — the modal content should not be present
@@ -258,18 +182,10 @@ describe('EditQuestionModal', () => {
 
   it('shows error when stem is empty and save clicked in create mode', async () => {
     renderWithProviders(
-      <EditQuestionModal
-        opened={true}
-        onClose={vi.fn()}
-        isCreating={true}
-        item={null}
-        onSave={vi.fn()}
-      />
+      <EditQuestionModal opened={true} onClose={vi.fn()} isCreating={true} item={null} onSave={vi.fn()} />,
     )
 
-    await waitFor(() =>
-      expect(screen.getByRole('button', { name: /Create Question/i })).toBeInTheDocument()
-    )
+    await waitFor(() => expect(screen.getByRole('button', { name: /Create Question/i })).toBeInTheDocument())
 
     // Fill required fields except stem
     fireEvent.change(screen.getByRole('textbox', { name: /Question ID/i }), {
@@ -287,13 +203,7 @@ describe('EditQuestionModal', () => {
 
   it('shows an error when the question stem exceeds the allowed character limit', async () => {
     renderWithProviders(
-      <EditQuestionModal
-        opened={true}
-        onClose={vi.fn()}
-        isCreating={false}
-        item={makeItem()}
-        onSave={vi.fn()}
-      />
+      <EditQuestionModal opened={true} onClose={vi.fn()} isCreating={false} item={makeItem()} onSave={vi.fn()} />,
     )
 
     const STEM_MAX = 16161
@@ -310,13 +220,7 @@ describe('EditQuestionModal', () => {
 
   it('allows saving when the question stem is at the allowed character limit', async () => {
     renderWithProviders(
-      <EditQuestionModal
-        opened={true}
-        onClose={vi.fn()}
-        isCreating={false}
-        item={makeItem()}
-        onSave={vi.fn()}
-      />
+      <EditQuestionModal opened={true} onClose={vi.fn()} isCreating={false} item={makeItem()} onSave={vi.fn()} />,
     )
 
     const STEM_MAX = 16161
@@ -331,15 +235,9 @@ describe('EditQuestionModal', () => {
     })
   })
 
-  it('shows an error when an answer option\'s text exceeds the allowed character limit', async () => {
+  it("shows an error when an answer option's text exceeds the allowed character limit", async () => {
     renderWithProviders(
-      <EditQuestionModal
-        opened={true}
-        onClose={vi.fn()}
-        isCreating={false}
-        item={makeItem()}
-        onSave={vi.fn()}
-      />
+      <EditQuestionModal opened={true} onClose={vi.fn()} isCreating={false} item={makeItem()} onSave={vi.fn()} />,
     )
 
     const OPTION_TEXT_MAX = 5000
@@ -354,15 +252,9 @@ describe('EditQuestionModal', () => {
     })
   })
 
-  it('allows saving when an answer option\'s text is at the allowed character limit', async () => {
+  it("allows saving when an answer option's text is at the allowed character limit", async () => {
     renderWithProviders(
-      <EditQuestionModal
-        opened={true}
-        onClose={vi.fn()}
-        isCreating={false}
-        item={makeItem()}
-        onSave={vi.fn()}
-      />
+      <EditQuestionModal opened={true} onClose={vi.fn()} isCreating={false} item={makeItem()} onSave={vi.fn()} />,
     )
 
     const OPTION_TEXT_MAX = 5000
@@ -377,15 +269,9 @@ describe('EditQuestionModal', () => {
     })
   })
 
-  it('shows an error when an answer option\'s justification exceeds the allowed character limit', async () => {
+  it("shows an error when an answer option's justification exceeds the allowed character limit", async () => {
     renderWithProviders(
-      <EditQuestionModal
-        opened={true}
-        onClose={vi.fn()}
-        isCreating={false}
-        item={makeItem()}
-        onSave={vi.fn()}
-      />
+      <EditQuestionModal opened={true} onClose={vi.fn()} isCreating={false} item={makeItem()} onSave={vi.fn()} />,
     )
 
     const JUSTIFICATION_MAX = 16384
@@ -400,15 +286,9 @@ describe('EditQuestionModal', () => {
     })
   })
 
-  it('allows saving when an answer option\'s justification is at the allowed character limit', async () => {
+  it("allows saving when an answer option's justification is at the allowed character limit", async () => {
     renderWithProviders(
-      <EditQuestionModal
-        opened={true}
-        onClose={vi.fn()}
-        isCreating={false}
-        item={makeItem()}
-        onSave={vi.fn()}
-      />
+      <EditQuestionModal opened={true} onClose={vi.fn()} isCreating={false} item={makeItem()} onSave={vi.fn()} />,
     )
 
     const JUSTIFICATION_MAX = 16384
@@ -429,26 +309,18 @@ describe('EditQuestionModal', () => {
     let capturedBody: Record<string, unknown> | null = null
     server.use(
       http.put('/api/items/:id', async ({ request }) => {
-        capturedBody = await request.json() as Record<string, unknown>
+        capturedBody = (await request.json()) as Record<string, unknown>
         return HttpResponse.json({ id: 'item-1' })
-      })
+      }),
     )
 
     const item = makeItem()
 
     renderWithProviders(
-      <EditQuestionModal
-        opened={true}
-        onClose={vi.fn()}
-        isCreating={false}
-        item={item}
-        onSave={vi.fn()}
-      />
+      <EditQuestionModal opened={true} onClose={vi.fn()} isCreating={false} item={item} onSave={vi.fn()} />,
     )
 
-    await waitFor(() =>
-      expect(screen.getByRole('button', { name: /Save Changes/i })).toBeInTheDocument()
-    )
+    await waitFor(() => expect(screen.getByRole('button', { name: /Save Changes/i })).toBeInTheDocument())
 
     fireEvent.click(screen.getByRole('button', { name: /Save Changes/i }))
 
@@ -464,18 +336,10 @@ describe('EditQuestionModal', () => {
     const item = makeItem()
 
     renderWithProviders(
-      <EditQuestionModal
-        opened={true}
-        onClose={vi.fn()}
-        isCreating={false}
-        item={item}
-        onSave={onSave}
-      />
+      <EditQuestionModal opened={true} onClose={vi.fn()} isCreating={false} item={item} onSave={onSave} />,
     )
 
-    await waitFor(() =>
-      expect(screen.getByRole('button', { name: /Save Changes/i })).toBeInTheDocument()
-    )
+    await waitFor(() => expect(screen.getByRole('button', { name: /Save Changes/i })).toBeInTheDocument())
 
     fireEvent.click(screen.getByRole('button', { name: /Save Changes/i }))
 
@@ -485,27 +349,15 @@ describe('EditQuestionModal', () => {
   })
 
   it('shows error alert when PUT returns 500', async () => {
-    server.use(
-      http.put('/api/items/:id', () =>
-        HttpResponse.json({ error: 'Internal server error' }, { status: 500 })
-      )
-    )
+    server.use(http.put('/api/items/:id', () => HttpResponse.json({ error: 'Internal server error' }, { status: 500 })))
 
     const item = makeItem()
 
     renderWithProviders(
-      <EditQuestionModal
-        opened={true}
-        onClose={vi.fn()}
-        isCreating={false}
-        item={item}
-        onSave={vi.fn()}
-      />
+      <EditQuestionModal opened={true} onClose={vi.fn()} isCreating={false} item={item} onSave={vi.fn()} />,
     )
 
-    await waitFor(() =>
-      expect(screen.getByRole('button', { name: /Save Changes/i })).toBeInTheDocument()
-    )
+    await waitFor(() => expect(screen.getByRole('button', { name: /Save Changes/i })).toBeInTheDocument())
 
     fireEvent.click(screen.getByRole('button', { name: /Save Changes/i }))
 
@@ -521,53 +373,33 @@ describe('EditQuestionModal', () => {
     let capturedBody: Record<string, unknown> | null = null
     server.use(
       http.patch('/api/items/:id', async ({ request }) => {
-        capturedBody = await request.json() as Record<string, unknown>
+        capturedBody = (await request.json()) as Record<string, unknown>
         return HttpResponse.json({ id: 'item-1' })
-      })
+      }),
     )
 
     const item = makeItem({ active: true })
     const onSave = vi.fn()
 
     renderWithProviders(
-      <EditQuestionModal
-        opened={true}
-        onClose={vi.fn()}
-        isCreating={false}
-        item={item}
-        onSave={onSave}
-      />
+      <EditQuestionModal opened={true} onClose={vi.fn()} isCreating={false} item={item} onSave={onSave} />,
     )
 
-    await waitFor(() =>
-      expect(screen.getByRole('button', { name: /Deactivate/i })).toBeInTheDocument()
-    )
+    await waitFor(() => expect(screen.getByRole('button', { name: /Deactivate/i })).toBeInTheDocument())
 
     fireEvent.click(screen.getByRole('button', { name: /Deactivate/i }))
 
     await waitFor(() => {
       expect(capturedBody?.active).toBe(false)
     })
-    expect(vi.mocked(notifications.show)).toHaveBeenCalledWith(
-      expect.objectContaining({ color: 'orange' })
-    )
+    expect(vi.mocked(notifications.show)).toHaveBeenCalledWith(expect.objectContaining({ color: 'orange' }))
   })
 
   it('loads and displays module Select from GET /api/modules', async () => {
-    server.use(
-      http.get('/api/modules', () =>
-        HttpResponse.json({ modules: [{ id: 'module-1', name: 'Arrays' }] })
-      )
-    )
+    server.use(http.get('/api/modules', () => HttpResponse.json({ modules: [{ id: 'module-1', name: 'Arrays' }] })))
 
     renderWithProviders(
-      <EditQuestionModal
-        opened={true}
-        onClose={vi.fn()}
-        isCreating={true}
-        item={null}
-        onSave={vi.fn()}
-      />
+      <EditQuestionModal opened={true} onClose={vi.fn()} isCreating={true} item={null} onSave={vi.fn()} />,
     )
 
     // The "Module" label should appear once modules endpoint is called
