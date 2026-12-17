@@ -50,7 +50,7 @@ export async function GET(request: Request) {
     const auth = await requireOfferingRole(quiz.offeringId, STAFF_ROLES)
     if (!auth.ok) return auth.response
 
-    const includedModuleIds = quiz.quizModules.map((qm) => qm.module.id)
+    const includedModuleIds = quiz.quizModules.map(qm => qm.module.id)
 
     const quizItems = await prisma.item.findMany({
       where: {
@@ -60,7 +60,7 @@ export async function GET(request: Request) {
       select: { id: true },
     })
 
-    itemIds = quizItems.map((item) => item.id)
+    itemIds = quizItems.map(item => item.id)
 
     // If empty, return empty items array
     if (itemIds.length === 0) {
@@ -81,7 +81,7 @@ export async function GET(request: Request) {
       where: attemptWhereClause,
       select: { id: true },
     })
-    const attemptIds = attempts.map((attempt) => attempt.id)
+    const attemptIds = attempts.map(attempt => attempt.id)
 
     // If no attempts exist for this quiz, return empty stats
     if (attemptIds.length === 0) {
@@ -99,8 +99,8 @@ export async function GET(request: Request) {
 
       const optionLabels = ['A', 'B', 'C', 'D']
 
-      const items = itemIds.map((id) => {
-        const meta = itemsMeta.find((it) => it.id === id)
+      const items = itemIds.map(id => {
+        const meta = itemsMeta.find(it => it.id === id)
         const questionId = meta?.externalQuestionId ?? id
         const stem = meta?.stem ?? ''
         const moduleName = meta?.module?.name ?? null
@@ -215,7 +215,7 @@ export async function GET(request: Request) {
     }, {})
 
     // Build items array
-    const items = itemIds.map((id) => {
+    const items = itemIds.map(id => {
       const meta = metaById[id] ?? {}
       const questionId = meta.externalQuestionId ?? id
       const stem = meta.stem ?? ''

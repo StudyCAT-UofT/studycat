@@ -90,7 +90,7 @@ const StudentDashboard = () => {
             </Card>
           ) : (
             <SimpleGrid cols={{ base: 1, sm: 2, md: 3 }} spacing="lg">
-              {quizzes.map((quiz) => (
+              {quizzes.map(quiz => (
                 <StudentQuizCard key={quiz.id} quiz={quiz} />
               ))}
             </SimpleGrid>

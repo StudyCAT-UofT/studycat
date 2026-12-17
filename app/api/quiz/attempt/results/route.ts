@@ -48,7 +48,7 @@ export const POST = async (request: NextRequest) => {
 
     // Calculate statistics
     const totalQuestions = attempt.responses.length
-    const correctAnswers = attempt.responses.filter((r) => r.isCorrect).length
+    const correctAnswers = attempt.responses.filter(r => r.isCorrect).length
     const percentage = totalQuestions > 0 ? Math.round((correctAnswers / totalQuestions) * 100) : 0
 
     return NextResponse.json({
@@ -56,7 +56,7 @@ export const POST = async (request: NextRequest) => {
       totalQuestions,
       correctAnswers,
       percentage,
-      responses: attempt.responses.map((r) => ({
+      responses: attempt.responses.map(r => ({
         id: r.id,
         itemId: r.itemId,
         selectedLabel: r.selectedLabel,

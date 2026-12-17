@@ -25,7 +25,7 @@ export const ModulePerformanceRadarChart = ({ questions }: ModulePerformanceRada
     // Group questions by module and calculate average % correct
     const moduleMap = new Map<string, { total: number; sum: number }>()
 
-    questions.forEach((question) => {
+    questions.forEach(question => {
       const moduleName = question.moduleName || 'Unassigned'
       const current = moduleMap.get(moduleName) || { total: 0, sum: 0 }
       moduleMap.set(moduleName, {
@@ -50,7 +50,7 @@ export const ModulePerformanceRadarChart = ({ questions }: ModulePerformanceRada
     if (modulePerformanceData.length === 0) return []
 
     // Create data points for radar chart
-    return modulePerformanceData.map((item) => ({
+    return modulePerformanceData.map(item => ({
       module: item.module,
       '% Correct': Number(item.percentage.toFixed(1)),
     }))
@@ -68,8 +68,8 @@ export const ModulePerformanceRadarChart = ({ questions }: ModulePerformanceRada
             <PolarAngleAxis dataKey="module" tick={{ fontSize: 12 }} axisLine={false} />
             <PolarRadiusAxis angle={90} domain={[0, 100]} tick={false} axisLine={false} />
             <Tooltip
-              formatter={(value) => [`${Number(value).toFixed(1)}%`, '% Correct']}
-              labelFormatter={(label) => `Module: ${label}`}
+              formatter={value => [`${Number(value).toFixed(1)}%`, '% Correct']}
+              labelFormatter={label => `Module: ${label}`}
             />
             <Radar name="% Correct" dataKey="% Correct" stroke="#1971c2" fill="#1971c2" fillOpacity={0.6} />
             <Legend />

@@ -14,7 +14,7 @@ const CourseSelectionContent = () => {
   const { courseOfferings, setSelectedCourseOffering, loading } = useCourse()
 
   const handleCourseSelect = (courseOfferingId: string) => {
-    const selectedOffering = courseOfferings.find((co) => co.id === courseOfferingId)
+    const selectedOffering = courseOfferings.find(co => co.id === courseOfferingId)
     if (!selectedOffering) return
     const courseCode = selectedOffering.course.code
     const term = selectedOffering.term.name
@@ -71,7 +71,7 @@ const CourseSelectionContent = () => {
 
         {/* Course cards grid */}
         <SimpleGrid cols={{ base: 1, sm: 2, md: 3, lg: 4 }} spacing="lg">
-          {courseOfferings.map((offering) => (
+          {courseOfferings.map(offering => (
             <CourseCard key={offering.id} courseOffering={offering} onClick={() => handleCourseSelect(offering.id)} />
           ))}
         </SimpleGrid>

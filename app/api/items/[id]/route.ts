@@ -196,20 +196,20 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
     }
 
     // Validate that at least one option is marked as correct
-    const correctOptions = options.filter((opt) => opt.isCorrect)
+    const correctOptions = options.filter(opt => opt.isCorrect)
     if (correctOptions.length === 0) {
       return NextResponse.json({ error: 'At least one option must be marked as correct' }, { status: 400 })
     }
 
     // Validate option labels are unique
-    const optionLabels = options.map((opt) => opt.label)
+    const optionLabels = options.map(opt => opt.label)
     const uniqueLabels = new Set(optionLabels)
     if (optionLabels.length !== uniqueLabels.size) {
       return NextResponse.json({ error: 'Option labels must be unique' }, { status: 400 })
     }
 
     // Validate option text content is unique (no duplicate answer options)
-    const optionTexts = options.map((opt) => opt.text.trim())
+    const optionTexts = options.map(opt => opt.text.trim())
     const uniqueTexts = new Set(optionTexts)
     if (optionTexts.length !== uniqueTexts.size) {
       return NextResponse.json(
@@ -219,7 +219,7 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
     }
 
     // Use a transaction to update the item and its options
-    const updatedItem = await prisma.$transaction(async (tx) => {
+    const updatedItem = await prisma.$transaction(async tx => {
       // Update the item
       const item = await tx.item.update({
         where: { id },
@@ -246,7 +246,7 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
 
       // Create new options
       const newOptions = await Promise.all(
-        options.map((option) =>
+        options.map(option =>
           tx.itemOption.create({
             data: {
               itemId: id,

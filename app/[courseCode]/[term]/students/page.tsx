@@ -85,7 +85,7 @@ const StudentsContent = () => {
    */
   const studentCountText = useMemo(() => {
     if (loading || error) return null
-    const hiddenCount = students.filter((s) => s.hidden).length
+    const hiddenCount = students.filter(s => s.hidden).length
     const visibleCount = students.length - hiddenCount
     if (hiddenCount > 0) {
       return `${visibleCount} student${visibleCount !== 1 ? 's' : ''} (${hiddenCount} hidden)`
@@ -111,7 +111,7 @@ const StudentsContent = () => {
         },
         credentials: 'include',
         body: JSON.stringify({
-          enrollmentIds: deletingStudents.map((student) => student.id),
+          enrollmentIds: deletingStudents.map(student => student.id),
         }),
       })
 
@@ -138,7 +138,7 @@ const StudentsContent = () => {
    * Opens the hide confirmation modal for selected visible students
    */
   const handleHideSelected = (students: Student[]) => {
-    setHidingStudents(students.filter((s) => !s.hidden))
+    setHidingStudents(students.filter(s => !s.hidden))
     setHideModalOpened(true)
   }
 
@@ -155,7 +155,7 @@ const StudentsContent = () => {
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
         body: JSON.stringify({
-          enrollmentIds: hidingStudents.map((s) => s.id),
+          enrollmentIds: hidingStudents.map(s => s.id),
           hidden: true,
         }),
       })
@@ -180,7 +180,7 @@ const StudentsContent = () => {
    * Immediately unhides selected hidden students (no confirmation needed — reversible)
    */
   const handleUnhideSelected = async (students: Student[]) => {
-    const toUnhide = students.filter((s) => s.hidden)
+    const toUnhide = students.filter(s => s.hidden)
     if (toUnhide.length === 0) return
 
     try {
@@ -189,7 +189,7 @@ const StudentsContent = () => {
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
         body: JSON.stringify({
-          enrollmentIds: toUnhide.map((s) => s.id),
+          enrollmentIds: toUnhide.map(s => s.id),
           hidden: false,
         }),
       })
@@ -229,8 +229,8 @@ const StudentsContent = () => {
     }
   }
 
-  const selectedVisibleCount = selectedRecords.filter((s) => !s.hidden).length
-  const selectedHiddenCount = selectedRecords.filter((s) => s.hidden).length
+  const selectedVisibleCount = selectedRecords.filter(s => !s.hidden).length
+  const selectedHiddenCount = selectedRecords.filter(s => s.hidden).length
 
   return (
     <Container size="xl" py="xl">

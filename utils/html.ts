@@ -51,8 +51,8 @@ export function htmlToPlainText(html: string | null | undefined): string {
 
   // DOMParser builds an inert document: scripts do not run and images do not load
   const doc = new DOMParser().parseFromString(html, 'text/html')
-  doc.body.querySelectorAll('script, style, template').forEach((el) => el.remove())
-  doc.body.querySelectorAll(BLOCK_SELECTOR).forEach((el) => el.after(' '))
+  doc.body.querySelectorAll('script, style, template').forEach(el => el.remove())
+  doc.body.querySelectorAll(BLOCK_SELECTOR).forEach(el => el.after(' '))
   return (doc.body.textContent ?? '').replace(/\s+/g, ' ').trim()
 }
 

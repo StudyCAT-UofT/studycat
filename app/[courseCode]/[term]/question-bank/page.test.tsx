@@ -33,7 +33,7 @@ vi.mock('@/components/Tables', () => ({
     onSelectedRecordsChange?: (records: unknown[]) => void
   }) => (
     <div data-testid="question-bank-table">
-      {items.map((i) => (
+      {items.map(i => (
         <div key={i.id}>
           <span>{i.externalQuestionId}</span>
           {onSelectedRecordsChange && (

@@ -28,7 +28,7 @@ vi.mock('mantine-datatable', () => ({
               key={String(record.id ?? record.itemId ?? index)}
               data-testid={`row-${record.id ?? record.itemId ?? index}`}
             >
-              {columns.map((col) => (
+              {columns.map(col => (
                 <td key={col.accessor} data-col={col.accessor}>
                   {col.render ? col.render(record) : String(record[col.accessor] ?? '')}
                 </td>

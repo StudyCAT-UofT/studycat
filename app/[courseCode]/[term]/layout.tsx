@@ -16,7 +16,7 @@ export default function CourseLayout({ children }: { children: React.ReactNode }
   useEffect(() => {
     if (!courseCode || !courseOfferings.length) return
 
-    const match = courseOfferings.find((offering) => offering.course.code === courseCode && offering.term.name === term)
+    const match = courseOfferings.find(offering => offering.course.code === courseCode && offering.term.name === term)
 
     if (match) {
       setSelectedCourseOffering(match)

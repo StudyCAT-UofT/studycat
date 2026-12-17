@@ -75,8 +75,8 @@ export async function requireRole(
       where: { userId, offeringId: { in: offeringIds }, offeringRole: { in: [...roles] } },
       select: { offeringId: true },
     })
-    const covered = new Set(enrollments.map((e) => e.offeringId))
-    allowed = offeringIds.every((id) => covered.has(id))
+    const covered = new Set(enrollments.map(e => e.offeringId))
+    allowed = offeringIds.every(id => covered.has(id))
   }
 
   if (allowed && courseIds.length > 0) {
@@ -84,8 +84,8 @@ export async function requireRole(
       where: { userId, offeringRole: { in: [...roles] }, offering: { courseId: { in: courseIds } } },
       select: { offering: { select: { courseId: true } } },
     })
-    const covered = new Set(enrollments.map((e) => e.offering.courseId))
-    allowed = courseIds.every((id) => covered.has(id))
+    const covered = new Set(enrollments.map(e => e.offering.courseId))
+    allowed = courseIds.every(id => covered.has(id))
   }
 
   if (allowed) return { ok: true, session: auth.session, isAdmin: false }

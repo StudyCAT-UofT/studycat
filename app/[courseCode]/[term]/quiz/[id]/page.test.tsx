@@ -34,7 +34,7 @@ vi.mock('next/navigation', () => ({
 }))
 
 // Stub ProtectedRoute and RoleBasedRoute as transparent wrappers
-vi.mock('@/components', async (importOriginal) => {
+vi.mock('@/components', async importOriginal => {
   const actual = await importOriginal<Record<string, unknown>>()
   return {
     ...actual,

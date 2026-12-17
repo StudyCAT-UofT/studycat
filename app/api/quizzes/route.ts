@@ -117,16 +117,16 @@ export async function GET(request: Request) {
     })
 
     // Transform quiz data and calculate comprehensive statistics
-    const quizzesWithStats = quizzes.map((quiz) => {
+    const quizzesWithStats = quizzes.map(quiz => {
       // Filter for completed attempts to calculate meaningful statistics
-      const completedAttempts = quiz.attempts.filter((attempt) => attempt.status === 'COMPLETED')
+      const completedAttempts = quiz.attempts.filter(attempt => attempt.status === 'COMPLETED')
       const totalAttempts = quiz.attempts.length
 
       // Calculate average score percentage for completed attempts only
       let averageScore = null
       if (completedAttempts.length > 0) {
         const totalCorrect = completedAttempts.reduce((sum, attempt) => {
-          const correctResponses = attempt.responses.filter((response) => response.isCorrect).length
+          const correctResponses = attempt.responses.filter(response => response.isCorrect).length
           return sum + correctResponses
         }, 0)
         const totalResponses = completedAttempts.reduce((sum, attempt) => sum + attempt.responses.length, 0)
@@ -137,7 +137,7 @@ export async function GET(request: Request) {
       const completionRate = totalAttempts > 0 ? (completedAttempts.length / totalAttempts) * 100 : null
 
       // Convert includedModuleIds to module names
-      const includedModuleNames = quiz.quizModules.map((qm) => qm.module.name)
+      const includedModuleNames = quiz.quizModules.map(qm => qm.module.name)
 
       // Return standardized quiz object with calculated statistics
       return {
@@ -349,7 +349,7 @@ export async function DELETE(request: Request) {
       return NextResponse.json({ error: 'One or more quizzes not found' }, { status: 404 })
     }
 
-    const auth = await requireRole({ offeringIds: existingQuizzes.map((q) => q.offeringId) }, STAFF_ROLES)
+    const auth = await requireRole({ offeringIds: existingQuizzes.map(q => q.offeringId) }, STAFF_ROLES)
     if (!auth.ok) return auth.response
 
     // Delete the quizzes

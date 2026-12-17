@@ -52,7 +52,7 @@ const QuizContent = ({ quizId }: { quizId: string }) => {
     async (attemptIdOverride?: string) => {
       const attemptId = attemptIdOverride || quizState.attemptId
 
-      setQuizState((prev) => ({
+      setQuizState(prev => ({
         ...prev,
         loadingFeedback: true,
         feedback: null,
@@ -60,7 +60,7 @@ const QuizContent = ({ quizId }: { quizId: string }) => {
 
       try {
         const feedbackData = await quizClient.getFeedback(attemptId)
-        setQuizState((prev) => ({
+        setQuizState(prev => ({
           ...prev,
           showFeedback: true,
           feedbackData,
@@ -68,7 +68,7 @@ const QuizContent = ({ quizId }: { quizId: string }) => {
         }))
       } catch (error) {
         console.error('Failed to fetch quiz feedback:', error)
-        setQuizState((prev) => ({
+        setQuizState(prev => ({
           ...prev,
           error: error instanceof Error ? error.message : 'Failed to fetch quiz feedback',
           loadingFeedback: false,
@@ -88,18 +88,18 @@ const QuizContent = ({ quizId }: { quizId: string }) => {
     const initQuiz = async () => {
       if (!selectedCourseOffering?.id) {
         console.error('No course offering selected')
-        setQuizState((prev) => ({ ...prev, error: 'No course offering selected', loading: false }))
+        setQuizState(prev => ({ ...prev, error: 'No course offering selected', loading: false }))
         return
       }
 
       if (!user?.userId) {
         console.error('User not authenticated')
-        setQuizState((prev) => ({ ...prev, error: 'User not authenticated', loading: false }))
+        setQuizState(prev => ({ ...prev, error: 'User not authenticated', loading: false }))
         return
       }
 
       try {
-        setQuizState((prev) => ({ ...prev, loading: true, error: undefined }))
+        setQuizState(prev => ({ ...prev, loading: true, error: undefined }))
 
         const response = await quizClient.initAttempt({
           quizId,
@@ -107,7 +107,7 @@ const QuizContent = ({ quizId }: { quizId: string }) => {
         })
 
         if (response.nextAction === 'FINISH') {
-          setQuizState((prev) => ({
+          setQuizState(prev => ({
             ...prev,
             attemptId: response.attemptId,
             isFinished: true,
@@ -144,7 +144,7 @@ const QuizContent = ({ quizId }: { quizId: string }) => {
         }
 
         console.error('Quiz initialization failed:', error)
-        setQuizState((prev) => ({
+        setQuizState(prev => ({
           ...prev,
           error: error instanceof Error ? error.message : 'Failed to start quiz',
           loading: false,
@@ -178,7 +178,7 @@ const QuizContent = ({ quizId }: { quizId: string }) => {
         answerIndex,
       })
 
-      setQuizState((prev) => ({
+      setQuizState(prev => ({
         ...prev,
         feedback: response.feedback || null,
         nextItem: response.nextItem,
@@ -187,7 +187,7 @@ const QuizContent = ({ quizId }: { quizId: string }) => {
         allMastered: response.allMastered,
       }))
     } catch (error) {
-      setQuizState((prev) => ({
+      setQuizState(prev => ({
         ...prev,
         error: error instanceof Error ? error.message : 'Failed to submit answer',
       }))
@@ -200,7 +200,7 @@ const QuizContent = ({ quizId }: { quizId: string }) => {
       await showFeedbackScreen()
     } else {
       // Move to next question
-      setQuizState((prev) => ({
+      setQuizState(prev => ({
         ...prev,
         currentItem: prev.nextItem,
         currentItemToken: prev.nextItemToken,
@@ -217,7 +217,7 @@ const QuizContent = ({ quizId }: { quizId: string }) => {
 
   const handleContinueQuiz = () => {
     // Reset to quiz mode, will fetch next question
-    setQuizState((prev) => ({
+    setQuizState(prev => ({
       ...prev,
       showFeedback: false,
       feedbackData: undefined,
@@ -239,7 +239,7 @@ const QuizContent = ({ quizId }: { quizId: string }) => {
       window.location.reload()
     } catch (error) {
       console.error('Failed to continue quiz:', error)
-      setQuizState((prev) => ({
+      setQuizState(prev => ({
         ...prev,
         error: error instanceof Error ? error.message : 'Failed to continue quiz',
         loading: false,

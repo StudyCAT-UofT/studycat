@@ -138,7 +138,7 @@ const EditQuestionModal = ({
           ptBi: item.ptBi != null ? String(item.ptBi) : '',
           average: item.average != null ? String(item.average) : '',
           attemptsCount: item.attemptsCount != null ? String(item.attemptsCount) : '',
-          options: item.options.map((opt) => ({
+          options: item.options.map(opt => ({
             ...opt,
             justification: opt.justification || '',
           })),
@@ -180,7 +180,7 @@ const EditQuestionModal = ({
     const numberFields = [formData.irtA, formData.irtB, formData.irtC, formData.ptBi, formData.average]
 
     const hasInvalidNumbers =
-      numberFields.some((val) => val !== '' && !isValidNumberInput(val)) ||
+      numberFields.some(val => val !== '' && !isValidNumberInput(val)) ||
       (formData.attemptsCount !== '' && !isValidIntegerInput(formData.attemptsCount))
 
     if (hasInvalidNumbers) {
@@ -189,14 +189,14 @@ const EditQuestionModal = ({
     }
 
     // Validate that at least one option is marked as correct
-    const correctOptions = formData.options.filter((opt) => opt.isCorrect)
+    const correctOptions = formData.options.filter(opt => opt.isCorrect)
     if (correctOptions.length === 0) {
       setError('At least one option must be marked as correct')
       return
     }
 
     // Validate that all options have text
-    const emptyOptions = formData.options.filter((opt) => !opt.text.trim())
+    const emptyOptions = formData.options.filter(opt => !opt.text.trim())
     if (emptyOptions.length > 0) {
       setError('All options must have text')
       return
@@ -208,7 +208,7 @@ const EditQuestionModal = ({
     }
 
     const invalidCharCountOption = formData.options.find(
-      (opt) => opt.text.length > MAX_ANSWER_OPTION_CHARS || opt.justification.length > MAX_ANSWER_JUSTIFICATION_CHARS,
+      opt => opt.text.length > MAX_ANSWER_OPTION_CHARS || opt.justification.length > MAX_ANSWER_JUSTIFICATION_CHARS,
     )
     if (invalidCharCountOption) {
       const field = invalidCharCountOption.text.length > MAX_ANSWER_OPTION_CHARS ? 'text' : 'justification'
@@ -300,7 +300,7 @@ const EditQuestionModal = ({
 
     const nextLabel = String.fromCharCode(65 + formData.options.length)
     const newId = `temp-${nextOptionId.current++}`
-    setFormData((prev) => ({
+    setFormData(prev => ({
       ...prev,
       options: [...prev.options, { id: newId, label: nextLabel, text: '', justification: '', isCorrect: false }],
     }))
@@ -309,7 +309,7 @@ const EditQuestionModal = ({
   const handleRemoveOption = (indexToRemove: number) => {
     if (formData.options.length <= 2) return
 
-    setFormData((prev) => {
+    setFormData(prev => {
       const newOptions = prev.options
         .filter((_, index) => index !== indexToRemove)
         .map((opt, index) => ({
@@ -407,14 +407,14 @@ const EditQuestionModal = ({
           <TextInput
             label="Question ID"
             value={formData.externalQuestionId}
-            onChange={(e) => setFormData({ ...formData, externalQuestionId: e.target.value })}
+            onChange={e => setFormData({ ...formData, externalQuestionId: e.target.value })}
             required
           />
           <Select
             label="Module"
             value={formData.moduleId}
-            onChange={(value) => setFormData({ ...formData, moduleId: value || '' })}
-            data={availableModules.map((module) => ({
+            onChange={value => setFormData({ ...formData, moduleId: value || '' })}
+            data={availableModules.map(module => ({
               value: module.id,
               label: module.name,
             }))}
@@ -426,7 +426,7 @@ const EditQuestionModal = ({
         <Select
           label="Bloom's Taxonomy"
           value={formData.bloom}
-          onChange={(value) => setFormData({ ...formData, bloom: value || '' })}
+          onChange={value => setFormData({ ...formData, bloom: value || '' })}
           data={[
             { value: 'REMEMBER', label: 'Remember' },
             { value: 'UNDERSTAND', label: 'Understand' },
@@ -441,7 +441,7 @@ const EditQuestionModal = ({
         <Textarea
           label="Question Stem"
           value={formData.stem}
-          onChange={(e) => setFormData({ ...formData, stem: e.target.value })}
+          onChange={e => setFormData({ ...formData, stem: e.target.value })}
           minRows={3}
           required
         />
@@ -450,12 +450,12 @@ const EditQuestionModal = ({
           <TextInput
             label="Reference"
             value={formData.reference}
-            onChange={(e) => setFormData({ ...formData, reference: e.target.value })}
+            onChange={e => setFormData({ ...formData, reference: e.target.value })}
           />
           <TextInput
             label="Figure URL"
             value={formData.figureUrl}
-            onChange={(e) => setFormData({ ...formData, figureUrl: e.target.value })}
+            onChange={e => setFormData({ ...formData, figureUrl: e.target.value })}
           />
         </Group>
 
@@ -463,19 +463,19 @@ const EditQuestionModal = ({
           <TextInput
             label="IRT a"
             value={formData.irtA}
-            onChange={(e) => setFormData({ ...formData, irtA: e.target.value })}
+            onChange={e => setFormData({ ...formData, irtA: e.target.value })}
             error={formData.irtA !== '' && !isValidNumberInput(formData.irtA) ? 'Must be a valid number' : null}
           />
           <TextInput
             label="IRT b"
             value={formData.irtB}
-            onChange={(e) => setFormData({ ...formData, irtB: e.target.value })}
+            onChange={e => setFormData({ ...formData, irtB: e.target.value })}
             error={formData.irtB !== '' && !isValidNumberInput(formData.irtB) ? 'Must be a valid number' : null}
           />
           <TextInput
             label="IRT c"
             value={formData.irtC}
-            onChange={(e) => setFormData({ ...formData, irtC: e.target.value })}
+            onChange={e => setFormData({ ...formData, irtC: e.target.value })}
             error={formData.irtC !== '' && !isValidNumberInput(formData.irtC) ? 'Must be a valid number' : null}
           />
         </Group>
@@ -484,19 +484,19 @@ const EditQuestionModal = ({
           <TextInput
             label="Biserial"
             value={formData.ptBi}
-            onChange={(e) => setFormData({ ...formData, ptBi: e.target.value })}
+            onChange={e => setFormData({ ...formData, ptBi: e.target.value })}
             error={formData.ptBi !== '' && !isValidNumberInput(formData.ptBi) ? 'Must be a valid number' : null}
           />
           <TextInput
             label="Average"
             value={formData.average}
-            onChange={(e) => setFormData({ ...formData, average: e.target.value })}
+            onChange={e => setFormData({ ...formData, average: e.target.value })}
             error={formData.average !== '' && !isValidNumberInput(formData.average) ? 'Must be a valid number' : null}
           />
           <TextInput
             label="Attempts"
             value={formData.attemptsCount}
-            onChange={(e) => setFormData({ ...formData, attemptsCount: e.target.value })}
+            onChange={e => setFormData({ ...formData, attemptsCount: e.target.value })}
             error={
               formData.attemptsCount !== '' && !isValidIntegerInput(formData.attemptsCount)
                 ? 'Must be a valid integer'
@@ -515,7 +515,7 @@ const EditQuestionModal = ({
                 <Checkbox
                   label="Correct Answer"
                   checked={option.isCorrect}
-                  onChange={(e) => updateOption(index, 'isCorrect', e.currentTarget.checked)}
+                  onChange={e => updateOption(index, 'isCorrect', e.currentTarget.checked)}
                   description="Multiple answers can be correct"
                 />
               </Group>
@@ -532,13 +532,13 @@ const EditQuestionModal = ({
             <Textarea
               label="Option Text"
               value={option.text}
-              onChange={(e) => updateOption(index, 'text', e.target.value)}
+              onChange={e => updateOption(index, 'text', e.target.value)}
               minRows={2}
             />
             <Textarea
               label="Justification"
               value={option.justification}
-              onChange={(e) => updateOption(index, 'justification', e.target.value)}
+              onChange={e => updateOption(index, 'justification', e.target.value)}
               minRows={2}
               mt="sm"
             />

@@ -229,7 +229,7 @@ export default function QuizFeedback({
 
               {/* Prepare data for chart */}
               {(() => {
-                const chartData = feedbackData.modulePerformance.map((module) => ({
+                const chartData = feedbackData.modulePerformance.map(module => ({
                   module: module.moduleName,
                   'Your Mastery (θ)': module.theta,
                   'Mastery Threshold': module.threshold,
@@ -270,7 +270,7 @@ export default function QuizFeedback({
 
               {/* Individual module cards with details */}
               <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
-                {feedbackData.modulePerformance.map((module) => {
+                {feedbackData.modulePerformance.map(module => {
                   const hasMastered = module.theta >= module.threshold
 
                   return (
@@ -315,7 +315,7 @@ export default function QuizFeedback({
               </SimpleGrid>
 
               {/* Resource placeholder */}
-              {feedbackData.modulePerformance.some((m) => m.theta < m.threshold) && (
+              {feedbackData.modulePerformance.some(m => m.theta < m.threshold) && (
                 <Alert icon={<IconInfoCircle size={20} />} color="orange" variant="light">
                   <Text size="sm" fw={500}>
                     Recommended resources coming soon for modules where you can improve!
@@ -391,7 +391,7 @@ export default function QuizFeedback({
                             Answer Options:
                           </Text>
                           <Stack gap="xs">
-                            {[0, 1, 2, 3].map((optionIndex) =>
+                            {[0, 1, 2, 3].map(optionIndex =>
                               renderOption(
                                 question,
                                 optionIndex,

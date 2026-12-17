@@ -7,7 +7,7 @@ const messages = ruleMessages(ruleName, {
   expected: 'Expected a newline at the end of the file',
 })
 
-const rule = (primary) => {
+const rule = primary => {
   return (root, result) => {
     const validOptions = validateOptions(result, ruleName, { actual: primary })
     if (!validOptions) return

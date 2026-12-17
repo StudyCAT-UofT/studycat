@@ -67,19 +67,19 @@ export default function UsersPage() {
           <TextInput
             placeholder="Username"
             value={username}
-            onChange={(e) => setUsername(e.target.value)}
+            onChange={e => setUsername(e.target.value)}
             label="Username"
           />
           <TextInput
             placeholder="Given Name"
             value={givenName}
-            onChange={(e) => setGivenName(e.target.value)}
+            onChange={e => setGivenName(e.target.value)}
             label="Given Name"
           />
           <TextInput
             placeholder="Family Name"
             value={familyName}
-            onChange={(e) => setFamilyName(e.target.value)}
+            onChange={e => setFamilyName(e.target.value)}
             label="Family Name"
           />
           <Button onClick={createUser} w="fit-content" color="dark">
@@ -93,7 +93,7 @@ export default function UsersPage() {
           All Users
         </Title>
         <Stack gap="sm">
-          {users.map((user) => (
+          {users.map(user => (
             <Paper key={user.id} withBorder p="sm" radius="md">
               <Group>
                 <Text fw={600}>{user.username}</Text>

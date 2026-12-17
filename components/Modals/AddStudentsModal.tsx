@@ -52,7 +52,7 @@ const AddStudentsModal = ({ opened, onClose, onSave }: AddStudentsModalProps) =>
       Papa.parse(text, {
         header: true,
         skipEmptyLines: true,
-        complete: (results) => {
+        complete: results => {
           if (results.data.length === 0) {
             setValidationStatus({
               isValid: false,
@@ -63,10 +63,10 @@ const AddStudentsModal = ({ opened, onClose, onSave }: AddStudentsModalProps) =>
           }
 
           // Get column headers (case-insensitive check)
-          const headers = results.meta.fields?.map((h) => h.toLowerCase().trim()) || []
+          const headers = results.meta.fields?.map(h => h.toLowerCase().trim()) || []
 
           // Check for required username column (UTORid or username)
-          const hasUsername = headers.some((h) => h === 'utorid' || h === 'username')
+          const hasUsername = headers.some(h => h === 'utorid' || h === 'username')
 
           if (!hasUsername) {
             setValidationStatus({
@@ -79,8 +79,8 @@ const AddStudentsModal = ({ opened, onClose, onSave }: AddStudentsModalProps) =>
           }
 
           // Optional name columns
-          const hasGivenName = headers.some((h) => h === 'givenname' || h === 'firstname')
-          const hasFamilyName = headers.some((h) => h === 'familyname' || h === 'lastname')
+          const hasGivenName = headers.some(h => h === 'givenname' || h === 'firstname')
+          const hasFamilyName = headers.some(h => h === 'familyname' || h === 'lastname')
 
           const optionalInfo = []
           if (hasGivenName) optionalInfo.push('givenName')
@@ -143,14 +143,14 @@ const AddStudentsModal = ({ opened, onClose, onSave }: AddStudentsModalProps) =>
       Papa.parse<Record<string, string>>(text, {
         header: true,
         skipEmptyLines: true,
-        complete: async (results) => {
+        complete: async results => {
           try {
             // Map CSV rows to student data with flexible column naming
             const students: StudentRow[] = results.data
               .map((row: Record<string, string>) => {
                 // Normalize column names
                 const normalizedRow: Record<string, string> = {}
-                Object.keys(row).forEach((key) => {
+                Object.keys(row).forEach(key => {
                   normalizedRow[key.toLowerCase().trim()] = row[key]?.trim() || ''
                 })
 
@@ -169,7 +169,7 @@ const AddStudentsModal = ({ opened, onClose, onSave }: AddStudentsModalProps) =>
                   familyName: familyName || undefined,
                 }
               })
-              .filter((student) => student.username) // Filter out rows without username
+              .filter(student => student.username) // Filter out rows without username
 
             const response = await fetch('/api/students', {
               method: 'POST',
@@ -359,7 +359,7 @@ const AddStudentsModal = ({ opened, onClose, onSave }: AddStudentsModalProps) =>
             {validationStatus.message}
             {validationStatus.missingColumns && validationStatus.missingColumns.length > 0 && (
               <List size="sm" mt="xs">
-                {validationStatus.missingColumns.map((col) => (
+                {validationStatus.missingColumns.map(col => (
                   <List.Item key={col}>{col}</List.Item>
                 ))}
               </List>

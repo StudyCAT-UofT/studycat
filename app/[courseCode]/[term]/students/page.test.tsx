@@ -29,7 +29,7 @@ vi.mock('@/components/Tables', () => ({
     onSelectedRecordsChange: (records: unknown[]) => void
   }) => (
     <div data-testid="students-table">
-      {students.map((s) => (
+      {students.map(s => (
         <div key={s.id}>
           <span>{s.username}</span>
           <button onClick={() => onSelectedRecordsChange([s])}>Select {s.username}</button>

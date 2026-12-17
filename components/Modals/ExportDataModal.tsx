@@ -46,7 +46,7 @@ export const ExportDataModal = ({
           <Checkbox
             label="Include incomplete attempts"
             checked={includeIncomplete}
-            onChange={(event) => onIncludeIncompleteChange(event.currentTarget.checked)}
+            onChange={event => onIncludeIncompleteChange(event.currentTarget.checked)}
           />
         )}
         <Group justify="flex-end" mt="md">

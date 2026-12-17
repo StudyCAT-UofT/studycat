@@ -57,7 +57,7 @@ describe('ScoreDistributionChart', () => {
   it('score of 85 goes into bin "80-89"', () => {
     renderWithProviders(<ScoreDistributionChart attempts={[{ score: 85 }]} />)
     const data = getChartData()
-    const bin = data.find((d) => d.range === '80-89')
+    const bin = data.find(d => d.range === '80-89')
     expect(bin).toBeDefined()
     expect(bin!.count).toBe(1)
   })

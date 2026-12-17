@@ -135,7 +135,7 @@ const UploadPageContent = () => {
       }
 
       // Get column headers (normalized to lowercase)
-      const headers = Object.keys(rows[0]).map((h) => h.toLowerCase().trim())
+      const headers = Object.keys(rows[0]).map(h => h.toLowerCase().trim())
 
       // Required columns (case-insensitive matches)
       const requiredColumns = [
@@ -149,14 +149,14 @@ const UploadPageContent = () => {
       const missingColumns: string[] = []
 
       for (const col of requiredColumns) {
-        const found = col.names.some((name) => headers.includes(name))
+        const found = col.names.some(name => headers.includes(name))
         if (!found) {
           missingColumns.push(col.display)
         }
       }
 
       // At least one answer option (answer_a, answer_b, ...) must be present
-      const hasAnswerOption = headers.some((h) => /^answer_[a-z]$/.test(h))
+      const hasAnswerOption = headers.some(h => /^answer_[a-z]$/.test(h))
       if (!hasAnswerOption) {
         missingColumns.push('answer_a (at least one answer option required)')
       }
@@ -249,13 +249,13 @@ const UploadPageContent = () => {
         throw new Error(data?.error || 'Preview failed')
       }
 
-      const created = data.details.filter((d) => d.status === 'created')
-      const updated = data.details.filter((d) => d.status === 'updated')
-      const deactivated = data.details.filter((d) => d.status === 'deactivated')
+      const created = data.details.filter(d => d.status === 'created')
+      const updated = data.details.filter(d => d.status === 'updated')
+      const deactivated = data.details.filter(d => d.status === 'deactivated')
 
-      setApprovedCreated(new Set(created.map((d) => d.externalQuestionId!).filter(Boolean)))
-      setApprovedUpdated(new Set(updated.map((d) => d.externalQuestionId!).filter(Boolean)))
-      setApprovedDeactivated(new Set(deactivated.map((d) => d.itemId!).filter(Boolean)))
+      setApprovedCreated(new Set(created.map(d => d.externalQuestionId!).filter(Boolean)))
+      setApprovedUpdated(new Set(updated.map(d => d.externalQuestionId!).filter(Boolean)))
+      setApprovedDeactivated(new Set(deactivated.map(d => d.itemId!).filter(Boolean)))
 
       setDryRunDetails(data.details)
       setView('confirming')
@@ -296,12 +296,12 @@ const UploadPageContent = () => {
         throw new Error(data?.error || 'Upload failed')
       }
 
-      const created = data.details.filter((d) => d.status === 'created').length
-      const updated = data.details.filter((d) => d.status === 'updated').length
-      const unchanged = data.details.filter((d) => d.status === 'unchanged').length
-      const deactivated = data.details.filter((d) => d.status === 'deactivated').length
-      const skipped = data.details.filter((d) => d.status?.startsWith('skipped')).length
-      const errors = data.details.filter((d) => d.status === 'error').length
+      const created = data.details.filter(d => d.status === 'created').length
+      const updated = data.details.filter(d => d.status === 'updated').length
+      const unchanged = data.details.filter(d => d.status === 'unchanged').length
+      const deactivated = data.details.filter(d => d.status === 'deactivated').length
+      const skipped = data.details.filter(d => d.status?.startsWith('skipped')).length
+      const errors = data.details.filter(d => d.status === 'error').length
 
       const parts: string[] = []
       if (created > 0) parts.push(`Created: ${created}`)
@@ -321,8 +321,8 @@ const UploadPageContent = () => {
         notifications.show({
           title: `${errors} Question(s) Failed`,
           message: data.details
-            .filter((d) => d.status === 'error')
-            .map((d) => `• ${d.externalQuestionId ?? 'unknown'}: ${d.error ?? 'unknown error'}`)
+            .filter(d => d.status === 'error')
+            .map(d => `• ${d.externalQuestionId ?? 'unknown'}: ${d.error ?? 'unknown error'}`)
             .join('\n'),
           color: 'red',
           icon: <IconAlertCircle size={16} />,
@@ -335,8 +335,8 @@ const UploadPageContent = () => {
         notifications.show({
           title: `${skipped} Question(s) Skipped`,
           message: data.details
-            .filter((d) => d.status?.startsWith('skipped'))
-            .map((d) => `• ${d.externalQuestionId ?? 'unknown'}${d.error ? ': ' + d.error : ''}`)
+            .filter(d => d.status?.startsWith('skipped'))
+            .map(d => `• ${d.externalQuestionId ?? 'unknown'}${d.error ? ': ' + d.error : ''}`)
             .join('\n'),
           color: 'orange',
           icon: <IconAlertTriangle size={16} />,
@@ -380,12 +380,12 @@ const UploadPageContent = () => {
 
   // ── Confirmation screen ──────────────────────────────────────────────────
   if (view === 'confirming') {
-    const createdEntries = dryRunDetails.filter((d) => d.status === 'created')
-    const updatedEntries = dryRunDetails.filter((d) => d.status === 'updated')
-    const deactivatedEntries = dryRunDetails.filter((d) => d.status === 'deactivated')
-    const unchangedEntries = dryRunDetails.filter((d) => d.status === 'unchanged')
-    const skippedEntries = dryRunDetails.filter((d) => d.status?.startsWith('skipped'))
-    const errorEntries = dryRunDetails.filter((d) => d.status === 'error')
+    const createdEntries = dryRunDetails.filter(d => d.status === 'created')
+    const updatedEntries = dryRunDetails.filter(d => d.status === 'updated')
+    const deactivatedEntries = dryRunDetails.filter(d => d.status === 'deactivated')
+    const unchangedEntries = dryRunDetails.filter(d => d.status === 'unchanged')
+    const skippedEntries = dryRunDetails.filter(d => d.status?.startsWith('skipped'))
+    const errorEntries = dryRunDetails.filter(d => d.status === 'error')
 
     const nothingApproved = approvedCreated.size === 0 && approvedUpdated.size === 0 && approvedDeactivated.size === 0
 
@@ -419,7 +419,7 @@ const UploadPageContent = () => {
                     size="xs"
                     variant="subtle"
                     color="dark"
-                    onClick={() => setApprovedCreated(new Set(createdEntries.map((d) => d.externalQuestionId!)))}
+                    onClick={() => setApprovedCreated(new Set(createdEntries.map(d => d.externalQuestionId!)))}
                   >
                     All
                   </Button>
@@ -429,12 +429,12 @@ const UploadPageContent = () => {
                 </Group>
               </Group>
               <Stack gap={10}>
-                {createdEntries.map((d) => (
+                {createdEntries.map(d => (
                   <Checkbox
                     key={d.externalQuestionId}
                     label={<EntryLabel d={d} />}
                     checked={approvedCreated.has(d.externalQuestionId!)}
-                    onChange={(e) =>
+                    onChange={e =>
                       toggleSet(approvedCreated, setApprovedCreated, d.externalQuestionId!, e.currentTarget.checked)
                     }
                     styles={{ label: { paddingLeft: 8 } }}
@@ -459,7 +459,7 @@ const UploadPageContent = () => {
                     size="xs"
                     variant="subtle"
                     color="dark"
-                    onClick={() => setApprovedUpdated(new Set(updatedEntries.map((d) => d.externalQuestionId!)))}
+                    onClick={() => setApprovedUpdated(new Set(updatedEntries.map(d => d.externalQuestionId!)))}
                   >
                     All
                   </Button>
@@ -469,12 +469,12 @@ const UploadPageContent = () => {
                 </Group>
               </Group>
               <Stack gap={10}>
-                {updatedEntries.map((d) => (
+                {updatedEntries.map(d => (
                   <Checkbox
                     key={d.externalQuestionId}
                     label={<EntryLabel d={d} />}
                     checked={approvedUpdated.has(d.externalQuestionId!)}
-                    onChange={(e) =>
+                    onChange={e =>
                       toggleSet(approvedUpdated, setApprovedUpdated, d.externalQuestionId!, e.currentTarget.checked)
                     }
                     styles={{ label: { paddingLeft: 8 } }}
@@ -499,7 +499,7 @@ const UploadPageContent = () => {
                     size="xs"
                     variant="subtle"
                     color="dark"
-                    onClick={() => setApprovedDeactivated(new Set(deactivatedEntries.map((d) => d.itemId!)))}
+                    onClick={() => setApprovedDeactivated(new Set(deactivatedEntries.map(d => d.itemId!)))}
                   >
                     All
                   </Button>
@@ -509,12 +509,12 @@ const UploadPageContent = () => {
                 </Group>
               </Group>
               <Stack gap={10}>
-                {deactivatedEntries.map((d) => (
+                {deactivatedEntries.map(d => (
                   <Checkbox
                     key={d.itemId}
                     label={<EntryLabel d={d} />}
                     checked={approvedDeactivated.has(d.itemId!)}
-                    onChange={(e) =>
+                    onChange={e =>
                       toggleSet(approvedDeactivated, setApprovedDeactivated, d.itemId!, e.currentTarget.checked)
                     }
                     styles={{ label: { paddingLeft: 8 } }}
@@ -534,7 +534,7 @@ const UploadPageContent = () => {
                 <Text fw={500}>Unchanged (no action)</Text>
               </Group>
               <Text size="sm" style={{ wordBreak: 'break-word' }}>
-                {unchangedEntries.map((d) => d.externalQuestionId).join(', ')}
+                {unchangedEntries.map(d => d.externalQuestionId).join(', ')}
               </Text>
             </Card>
           )}
@@ -652,7 +652,7 @@ const UploadPageContent = () => {
                 >
                   <Stack gap="md" align="center">
                     <IconUpload size={48} stroke={1.5} color="#228be6" />
-                    <div onClick={(e) => e.stopPropagation()}>
+                    <div onClick={e => e.stopPropagation()}>
                       <FileInput
                         ref={fileInputRef}
                         label="Choose a spreadsheet file"
@@ -709,7 +709,7 @@ const UploadPageContent = () => {
                     {validationStatus.message}
                     {validationStatus.missingColumns && validationStatus.missingColumns.length > 0 && (
                       <List size="sm" mt="xs">
-                        {validationStatus.missingColumns.map((col) => (
+                        {validationStatus.missingColumns.map(col => (
                           <List.Item key={col}>{col}</List.Item>
                         ))}
                       </List>
@@ -727,7 +727,7 @@ const UploadPageContent = () => {
                   label="Deactivate questions not in file"
                   description="Questions with IDs not present in the uploaded file will be deactivated"
                   checked={deactivateMissing}
-                  onChange={(e) => setDeactivateMissing(e.currentTarget.checked)}
+                  onChange={e => setDeactivateMissing(e.currentTarget.checked)}
                   disabled={!selectedCourseOffering || loading}
                   styles={{ description: { color: 'black' } }}
                 />

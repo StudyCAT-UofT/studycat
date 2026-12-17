@@ -56,8 +56,8 @@ export function reviewQuestionsFor(
 ): DetailedQuestionReview[] {
   if (!showsCorrectness(level)) return []
   if (showsJustifications(level)) return questions
-  return questions.map((question) => ({
+  return questions.map(question => ({
     ...question,
-    options: question.options.map((option) => ({ ...option, justification: null })),
+    options: question.options.map(option => ({ ...option, justification: null })),
   }))
 }

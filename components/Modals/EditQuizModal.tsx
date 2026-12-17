@@ -103,16 +103,16 @@ const EditQuizModal = ({
   // Map module names to IDs when modules are loaded and we're editing
   useEffect(() => {
     if (opened && !isCreating && quiz && availableModules.length > 0) {
-      const moduleIds = quiz.quizModules?.map((qm) => qm.moduleId).filter(Boolean) || []
+      const moduleIds = quiz.quizModules?.map(qm => qm.moduleId).filter(Boolean) || []
 
       const thresholds: Record<string, number> = {}
-      quiz.quizModules?.forEach((qm) => {
+      quiz.quizModules?.forEach(qm => {
         if (qm.moduleId && qm.masteryThreshold !== undefined) {
           thresholds[qm.moduleId] = qm.masteryThreshold
         }
       })
 
-      setFormData((prev) => ({
+      setFormData(prev => ({
         ...prev,
         includedModuleIds: moduleIds,
         masteryThresholds: thresholds,
@@ -121,17 +121,17 @@ const EditQuizModal = ({
   }, [opened, isCreating, quiz, availableModules])
 
   const handleModulesChange = (value: string[]) => {
-    setFormData((prev) => {
+    setFormData(prev => {
       const updatedThresholds = { ...prev.masteryThresholds }
 
-      value.forEach((moduleId) => {
+      value.forEach(moduleId => {
         if (updatedThresholds[moduleId] === undefined) {
           updatedThresholds[moduleId] = 1.0 // default threshold
         }
       })
 
       // Remove thresholds for deselected modules
-      Object.keys(updatedThresholds).forEach((moduleId) => {
+      Object.keys(updatedThresholds).forEach(moduleId => {
         if (!value.includes(moduleId)) {
           delete updatedThresholds[moduleId]
         }
@@ -162,7 +162,7 @@ const EditQuizModal = ({
       return
     }
 
-    const masteryThresholdsArray = formData.includedModuleIds.map((id) => formData.masteryThresholds[id] ?? 1.0)
+    const masteryThresholdsArray = formData.includedModuleIds.map(id => formData.masteryThresholds[id] ?? 1.0)
 
     setLoading(true)
     setError(null)
@@ -259,7 +259,7 @@ const EditQuizModal = ({
         <TextInput
           label="Quiz Title"
           value={formData.title}
-          onChange={(e) => setFormData({ ...formData, title: e.target.value })}
+          onChange={e => setFormData({ ...formData, title: e.target.value })}
           placeholder="Enter quiz title"
           required
         />
@@ -267,7 +267,7 @@ const EditQuizModal = ({
         <MultiSelect
           label="Modules to Include"
           placeholder="Select modules"
-          data={availableModules.map((module) => ({
+          data={availableModules.map(module => ({
             value: module.id,
             label: module.name,
           }))}
@@ -300,16 +300,16 @@ const EditQuizModal = ({
               to establish mastery for students performing around the 75th percentile.
             </Text>
 
-            {formData.includedModuleIds.map((moduleId) => {
-              const currModule = availableModules.find((m) => m.id === moduleId)
+            {formData.includedModuleIds.map(moduleId => {
+              const currModule = availableModules.find(m => m.id === moduleId)
 
               return (
                 <NumberInput
                   key={moduleId}
                   label={currModule?.name || 'Module'}
                   value={formData.masteryThresholds[moduleId]}
-                  onChange={(value) =>
-                    setFormData((prev) => ({
+                  onChange={value =>
+                    setFormData(prev => ({
                       ...prev,
                       masteryThresholds: {
                         ...prev.masteryThresholds,
@@ -329,7 +329,7 @@ const EditQuizModal = ({
         <NumberInput
           label="Number of Questions"
           value={formData.fixedLength}
-          onChange={(value) => setFormData({ ...formData, fixedLength: typeof value === 'number' ? value : 10 })}
+          onChange={value => setFormData({ ...formData, fixedLength: typeof value === 'number' ? value : 10 })}
           min={1}
           max={100}
           required
@@ -342,7 +342,7 @@ const EditQuizModal = ({
           <Switch
             label={formData.isActive ? 'Active' : 'Inactive'}
             checked={formData.isActive}
-            onChange={(e) => setFormData({ ...formData, isActive: e.currentTarget.checked })}
+            onChange={e => setFormData({ ...formData, isActive: e.currentTarget.checked })}
           />
         </Box>
 
@@ -353,7 +353,7 @@ const EditQuizModal = ({
           <Switch
             label={formData.shuffled ? 'Shuffled' : 'Not Shuffled'}
             checked={formData.shuffled}
-            onChange={(e) => setFormData({ ...formData, shuffled: e.currentTarget.checked })}
+            onChange={e => setFormData({ ...formData, shuffled: e.currentTarget.checked })}
           />
         </Box>
 
@@ -364,7 +364,7 @@ const EditQuizModal = ({
           <Switch
             label={formData.repeatCorrectQuestions ? 'Repeat Allowed' : 'Do Not Repeat'}
             checked={formData.repeatCorrectQuestions}
-            onChange={(e) =>
+            onChange={e =>
               setFormData({
                 ...formData,
                 repeatCorrectQuestions: e.currentTarget.checked,
@@ -384,9 +384,9 @@ const EditQuizModal = ({
           <SegmentedControl
             fullWidth
             value={formData.feedbackVisibility}
-            onChange={(value) => {
+            onChange={value => {
               if (isFeedbackLevel(value)) {
-                setFormData((prev) => ({
+                setFormData(prev => ({
                   ...prev,
                   feedbackVisibility: value,
                 }))

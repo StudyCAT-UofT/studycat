@@ -29,7 +29,7 @@ vi.mock('@/components/Tables', () => ({
     onEditQuiz: (q: unknown) => void
   }) => (
     <div data-testid="quizzes-table">
-      {quizzes.map((q) => (
+      {quizzes.map(q => (
         <div key={q.id}>
           <span>{q.title}</span>
           <button onClick={() => onEditQuiz(q)}>Edit {q.title}</button>

@@ -51,7 +51,7 @@ export async function GET(request: NextRequest) {
 
     // Fetch quiz performance data for each student
     const studentsWithStats = await Promise.all(
-      enrollments.map(async (enrollment) => {
+      enrollments.map(async enrollment => {
         // Get all attempts for this enrollment in this course offering
         const attempts = await prisma.attempt.findMany({
           where: {
@@ -74,12 +74,12 @@ export async function GET(request: NextRequest) {
 
         // Calculate stats
         const totalAttempts = attempts.length
-        const completedAttempts = attempts.filter((a) => a.status === 'COMPLETED')
+        const completedAttempts = attempts.filter(a => a.status === 'COMPLETED')
 
         // Calculate average score from completed attempts
         let averageScore: number | null = null
         if (completedAttempts.length > 0) {
-          const scores = completedAttempts.map((attempt) => {
+          const scores = completedAttempts.map(attempt => {
             const totalQuestions = attempt.responses.length
             if (totalQuestions === 0) return 0
             const correctAnswers = attempt.responses.filter((r: { isCorrect: boolean }) => r.isCorrect).length

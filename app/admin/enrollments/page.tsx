@@ -61,7 +61,7 @@ export default function EnrollmentPage() {
     })
     const data = await res.json()
     if (res.ok) {
-      const enrolledUser = users.find((u) => u.id === newUserId)
+      const enrolledUser = users.find(u => u.id === newUserId)
       notifications.show({
         title: 'Enrollment created',
         message: `${enrolledUser?.username} was enrolled as ${newRole}.`,
@@ -118,7 +118,7 @@ export default function EnrollmentPage() {
             placeholder="Select Course Offering"
             value={selectedOfferingId}
             onChange={setSelectedOfferingId}
-            data={offerings.map((o) => ({ value: o.id, label: o.display }))}
+            data={offerings.map(o => ({ value: o.id, label: o.display }))}
             label="Select Course Offering"
           />
           <Button onClick={fetchEnrollments} w="fit-content" color="dark">
@@ -137,7 +137,7 @@ export default function EnrollmentPage() {
               placeholder="Select User"
               value={newUserId}
               onChange={setNewUserId}
-              data={users.map((u) => ({ value: u.id, label: u.username }))}
+              data={users.map(u => ({ value: u.id, label: u.username }))}
               searchable
               label="Select User"
             />
@@ -153,7 +153,7 @@ export default function EnrollmentPage() {
 
       {!loading && enrollments.length > 0 && (
         <Stack gap="sm">
-          {enrollments.map((e) => (
+          {enrollments.map(e => (
             <Paper key={e.userId} withBorder p="sm" radius="md">
               <Group justify="space-between">
                 <Text>

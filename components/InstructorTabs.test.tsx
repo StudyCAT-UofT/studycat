@@ -79,7 +79,7 @@ describe('InstructorTabs', () => {
     expect(screen.getByTestId('child-content')).toBeInTheDocument()
   })
 
-  it.each(['INSTRUCTOR', 'TA'])('shows all tabs when switching from a STUDENT course to an %s course', (targetRole) => {
+  it.each(['INSTRUCTOR', 'TA'])('shows all tabs when switching from a STUDENT course to an %s course', targetRole => {
     mockUseCourse.mockReturnValue(
       makeDefaultCourseValue({
         selectedCourseOffering: makeCourseOffering({ role: 'STUDENT' }),
@@ -108,7 +108,7 @@ describe('InstructorTabs', () => {
     expect(screen.getByRole('tab', { name: 'Students' })).toBeInTheDocument()
   })
 
-  it.each(['INSTRUCTOR', 'TA'])('hides all tabs when switching from an %s course to a STUDENT course', (targetRole) => {
+  it.each(['INSTRUCTOR', 'TA'])('hides all tabs when switching from an %s course to a STUDENT course', targetRole => {
     mockUseCourse.mockReturnValue(
       makeDefaultCourseValue({
         selectedCourseOffering: makeCourseOffering({ role: targetRole }),

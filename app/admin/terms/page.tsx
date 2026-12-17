@@ -55,7 +55,7 @@ export default function TermsPage() {
           <TextInput
             placeholder="Term Name (e.g. Fall 2026)"
             value={name}
-            onChange={(e) => setName(e.target.value)}
+            onChange={e => setName(e.target.value)}
             label="Term Name"
           />
           <Button onClick={createTerm} color="dark" w="fit-content">
@@ -65,7 +65,7 @@ export default function TermsPage() {
       </Paper>
 
       <Stack gap="sm">
-        {terms.map((term) => (
+        {terms.map(term => (
           <Paper key={term.id} withBorder p="sm" radius="md">
             <Text>{term.name}</Text>
           </Paper>

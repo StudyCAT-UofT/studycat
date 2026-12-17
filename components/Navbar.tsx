@@ -62,8 +62,8 @@ export const Navbar = () => {
             ) : courseOfferings.length > 0 ? (
               <Select
                 value={selectedCourseOffering?.id || null}
-                onChange={(value) => {
-                  const offering = courseOfferings.find((o) => o.id === value)
+                onChange={value => {
+                  const offering = courseOfferings.find(o => o.id === value)
                   if (!offering) return
                   setSelectedCourseOffering(offering || null)
 
@@ -72,7 +72,7 @@ export const Navbar = () => {
                   const newPath = pathname.replace(/^\/[^/]+\/[^/]+/, `/${newCourseCode}/${newTerm}`)
                   router.push(newPath)
                 }}
-                data={courseOfferings.map((offering) => ({
+                data={courseOfferings.map(offering => ({
                   value: offering.id,
                   label: offering.display,
                 }))}

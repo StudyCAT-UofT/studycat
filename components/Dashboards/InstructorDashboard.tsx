@@ -57,7 +57,7 @@ const InstructorDashboard = () => {
 
     try {
       // Fetch attempts for all quizzes in parallel
-      const attemptPromises = quizzes.map(async (quiz) => {
+      const attemptPromises = quizzes.map(async quiz => {
         try {
           const response = await fetch(`/api/data/attempt?quizId=${quiz.id}&includeIncomplete=true`, {
             credentials: 'include',
@@ -84,7 +84,7 @@ const InstructorDashboard = () => {
       oneWeekAgo.setDate(oneWeekAgo.getDate() - 7)
       oneWeekAgo.setHours(0, 0, 0, 0)
 
-      const pastWeekAttempts = combinedAttempts.filter((attempt) => {
+      const pastWeekAttempts = combinedAttempts.filter(attempt => {
         const startedAt = new Date(attempt.startedAt)
         return startedAt >= oneWeekAgo
       })
@@ -166,7 +166,7 @@ const InstructorDashboard = () => {
                   </Table.Tr>
                 </Table.Thead>
                 <Table.Tbody>
-                  {quizzes.map((quiz) => (
+                  {quizzes.map(quiz => (
                     <Table.Tr key={quiz.id}>
                       <Table.Td>
                         <Text fw={500} size="sm">

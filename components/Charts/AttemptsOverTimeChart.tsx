@@ -21,7 +21,7 @@ export const AttemptsOverTimeChart = ({ attempts }: AttemptsOverTimeChartProps) 
     const completedMap = new Map<string, number>()
     const incompleteMap = new Map<string, number>()
 
-    attempts.forEach((attempt) => {
+    attempts.forEach(attempt => {
       const date = new Date(attempt.startedAt)
       // Use local date string (YYYY-MM-DD) for consistent date handling
       const year = date.getFullYear()

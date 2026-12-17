@@ -28,7 +28,7 @@ export const StudentStatsTable = ({ attempts }: StudentStatsTableProps) => {
   const records = attempts
     .sort((a, b) => b.score - a.score)
     .map((attempt, index) => {
-      const correctCount = attempt.questions.filter((q) => q.isCorrect).length
+      const correctCount = attempt.questions.filter(q => q.isCorrect).length
       return {
         ...attempt,
         id: `${attempt.userId}-${attempt.startedAt}-${index}`,

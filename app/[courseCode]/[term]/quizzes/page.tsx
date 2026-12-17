@@ -94,7 +94,7 @@ const QuizzesContent = () => {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          ids: deletingQuizzes.map((quiz) => quiz.id),
+          ids: deletingQuizzes.map(quiz => quiz.id),
         }),
       })
 

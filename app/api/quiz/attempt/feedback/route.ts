@@ -78,7 +78,7 @@ export const POST = async (request: NextRequest) => {
 
     // Calculate performance summary
     const questionsAttempted = attempt.responses.length
-    const questionsCorrect = attempt.responses.filter((r) => r.isCorrect).length
+    const questionsCorrect = attempt.responses.filter(r => r.isCorrect).length
     const questionsIncorrect = questionsAttempted - questionsCorrect
     const percentage = questionsAttempted > 0 ? Math.round((questionsCorrect / questionsAttempted) * 100) : 0
 
@@ -94,7 +94,7 @@ export const POST = async (request: NextRequest) => {
     }
 
     // Get module IDs included in this quiz
-    const includedModuleIds = attempt.quiz.quizModules.map((qm) => qm.moduleId) || []
+    const includedModuleIds = attempt.quiz.quizModules.map(qm => qm.moduleId) || []
 
     // Build module performance data
     const modulePerformanceMap = new Map<
@@ -111,7 +111,7 @@ export const POST = async (request: NextRequest) => {
 
     // Initialize modules from quiz scope
     for (const moduleId of includedModuleIds) {
-      const m = attempt.quiz.offering.modules.find((m) => m.id === moduleId)
+      const m = attempt.quiz.offering.modules.find(m => m.id === moduleId)
       const threshold = masteryThresholdMap.get(moduleId) ?? 0
       if (m) {
         modulePerformanceMap.set(moduleId, {
@@ -146,7 +146,7 @@ export const POST = async (request: NextRequest) => {
     }
 
     // Convert to ModulePerformance array with performance levels
-    const modulePerformance: ModulePerformance[] = Array.from(modulePerformanceMap.values()).map((mod) => {
+    const modulePerformance: ModulePerformance[] = Array.from(modulePerformanceMap.values()).map(mod => {
       // If no questions were attempted in this module, still show performance based on overall theta
       // but mark it clearly in the UI
       const performance = thetaToPerformance(mod.theta)
@@ -165,7 +165,7 @@ export const POST = async (request: NextRequest) => {
     // Build detailed question review
     const optionLabels = ['A', 'B', 'C', 'D'] as const
     const questions: DetailedQuestionReview[] = attempt.responses.map((response, index) => {
-      const correctOption = response.item.options.find((opt) => opt.isCorrect)
+      const correctOption = response.item.options.find(opt => opt.isCorrect)
       const correctAnswerIndex = correctOption
         ? optionLabels.indexOf(correctOption.label as (typeof optionLabels)[number])
         : 0
@@ -184,7 +184,7 @@ export const POST = async (request: NextRequest) => {
         selectedAnswerIndex,
         correctAnswerIndex,
         isCorrect: response.isCorrect,
-        options: response.item.options.map((opt) => ({
+        options: response.item.options.map(opt => ({
           label: opt.label,
           text: opt.text,
           justification: opt.justification,

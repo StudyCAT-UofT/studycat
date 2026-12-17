@@ -77,7 +77,7 @@ export default function CoursesPage() {
             label="Course Title"
             placeholder="Course Title"
             value={title}
-            onChange={(e) => setTitle(e.target.value)}
+            onChange={e => setTitle(e.target.value)}
           />
           <Button onClick={createCourse} disabled={!!invalidCode} w="fit-content" color="dark">
             Create Course
@@ -86,7 +86,7 @@ export default function CoursesPage() {
       </Paper>
 
       <Stack gap="sm">
-        {courses.map((course) => (
+        {courses.map(course => (
           <Paper key={course.id} withBorder p="sm" radius="md">
             <Group>
               <Text fw={600}>{course.code}</Text>

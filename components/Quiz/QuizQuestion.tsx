@@ -58,7 +58,7 @@ const QuizQuestion = ({ item, onAnswer, onNext, feedback, shuffled, feedbackVisi
   }
 
   const selectedIndex = isFeedbackMode
-    ? shuffledIndices.findIndex((i) => i === feedback.selectedAnswerIndex)
+    ? shuffledIndices.findIndex(i => i === feedback.selectedAnswerIndex)
     : (submittedDisplayIndex ?? userSelectedIndex)
 
   const handleNext = () => {
@@ -91,7 +91,7 @@ const QuizQuestion = ({ item, onAnswer, onNext, feedback, shuffled, feedbackVisi
 
         <Radio.Group
           value={selectedIndex?.toString() || ''}
-          onChange={(value) => !isFeedbackMode && setUserSelectedIndex(parseInt(value))}
+          onChange={value => !isFeedbackMode && setUserSelectedIndex(parseInt(value))}
           name={`question-${item.item_id}`}
           label={<VisuallyHidden>{htmlToPlainText(item.stem)}</VisuallyHidden>}
         >

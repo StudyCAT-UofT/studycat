@@ -117,7 +117,7 @@ export async function POST(request: Request) {
     }
 
     // Normalize keys on rows so we can reference case-insensitively
-    const parsedRows = rawRows.map((r) => {
+    const parsedRows = rawRows.map(r => {
       const out: Record<string, unknown> = {}
       for (const key of Object.keys(r)) {
         out[normalizeHeader(key)] = r[key]
@@ -266,7 +266,7 @@ export async function POST(request: Request) {
 
           if (correctRaw != null) {
             if (Array.isArray(correctRaw)) {
-              isCorrect = correctRaw.some((c) => String(c).trim().toUpperCase() === label)
+              isCorrect = correctRaw.some(c => String(c).trim().toUpperCase() === label)
             } else {
               const c = String(correctRaw).trim()
               if (/^[A-Za-z]$/.test(c)) {
@@ -284,7 +284,7 @@ export async function POST(request: Request) {
         }
 
         const invalidCharCountOption = optionsToCreate.find(
-          (opt) =>
+          opt =>
             opt.text.length > MAX_ANSWER_OPTION_CHARS ||
             (opt.justification && opt.justification.length > MAX_ANSWER_JUSTIFICATION_CHARS),
         )
@@ -310,7 +310,7 @@ export async function POST(request: Request) {
 
         if (seenAnswerTexts.size < optionsToCreate.length) continue
 
-        if (!optionsToCreate.some((o) => o.isCorrect)) {
+        if (!optionsToCreate.some(o => o.isCorrect)) {
           details.push({ externalQuestionId, status: 'skipped: no correct answer specified' })
           continue
         }
@@ -321,7 +321,7 @@ export async function POST(request: Request) {
         }
         seenIds.add(externalQuestionId)
 
-        const ansString = optionsToCreate.map((option) => {
+        const ansString = optionsToCreate.map(option => {
           return `(${option.text},${option.justification})`
         })
 
@@ -372,16 +372,15 @@ export async function POST(request: Request) {
             existing.active !== itemActive
 
           // Check if options changed
-          const existingLabels = new Set(existing.options.map((o) => o.label))
-          const newLabels = new Set(optionsToCreate.map((o) => o.label))
-          const labelsMatch =
-            existingLabels.size === newLabels.size && [...existingLabels].every((l) => newLabels.has(l))
+          const existingLabels = new Set(existing.options.map(o => o.label))
+          const newLabels = new Set(optionsToCreate.map(o => o.label))
+          const labelsMatch = existingLabels.size === newLabels.size && [...existingLabels].every(l => newLabels.has(l))
 
           let optionsChanged = !labelsMatch
           if (!optionsChanged) {
             // Labels match — check if any option content differs
             for (const opt of optionsToCreate) {
-              const existingOpt = existing.options.find((o) => o.label === opt.label)
+              const existingOpt = existing.options.find(o => o.label === opt.label)
               if (
                 !existingOpt ||
                 existingOpt.text !== opt.text ||
@@ -422,13 +421,13 @@ export async function POST(request: Request) {
             if (optionsChanged) {
               // Removed options
               for (const existingOpt of existing.options) {
-                if (!optionsToCreate.find((o) => o.label === existingOpt.label)) {
+                if (!optionsToCreate.find(o => o.label === existingOpt.label)) {
                   diff[`opt_${existingOpt.label}`] = { old: existingOpt.text, new: '(removed)' }
                 }
               }
               // Added or changed options
               for (const opt of optionsToCreate) {
-                const existingOpt = existing.options.find((o) => o.label === opt.label)
+                const existingOpt = existing.options.find(o => o.label === opt.label)
                 if (!existingOpt) {
                   diff[`opt_${opt.label}`] = { old: '(added)', new: opt.text }
                 } else if (existingOpt.text !== opt.text) {
@@ -460,7 +459,7 @@ export async function POST(request: Request) {
           }
 
           // Update existing item in-place (preserves id and FK references)
-          const updatedItem = await prisma.$transaction(async (tx) => {
+          const updatedItem = await prisma.$transaction(async tx => {
             const item = await tx.item.update({
               where: { id: existing.id },
               data: {
@@ -481,9 +480,9 @@ export async function POST(request: Request) {
 
             // Upsert options by label to preserve option IDs where possible
             const upsertedOptions = await Promise.all(
-              optionsToCreate.map((opt) => {
+              optionsToCreate.map(opt => {
                 if (existingLabels.has(opt.label)) {
-                  const existingOpt = existing.options.find((o) => o.label === opt.label)!
+                  const existingOpt = existing.options.find(o => o.label === opt.label)!
                   return tx.itemOption.update({
                     where: { id: existingOpt.id },
                     data: {
@@ -507,7 +506,7 @@ export async function POST(request: Request) {
             )
 
             // Delete options that are no longer in the spreadsheet
-            const labelsToDelete = [...existingLabels].filter((l) => !newLabels.has(l))
+            const labelsToDelete = [...existingLabels].filter(l => !newLabels.has(l))
             if (labelsToDelete.length > 0) {
               await tx.itemOption.deleteMany({
                 where: {
@@ -618,7 +617,7 @@ export async function POST(request: Request) {
         if (!dryRun) {
           await prisma.item.updateMany({
             where: {
-              id: { in: itemsToDeactivate.map((i) => i.id) },
+              id: { in: itemsToDeactivate.map(i => i.id) },
             },
             data: { active: false },
           })
@@ -637,7 +636,7 @@ export async function POST(request: Request) {
       }
     }
     logger.debug(
-      { skipped: details.filter((d) => 'status' in d && d.status.startsWith('skipped')) },
+      { skipped: details.filter(d => 'status' in d && d.status.startsWith('skipped')) },
       'Upload skipped rows summary',
     )
     return NextResponse.json({ importedCount: details.length, details }, { status: 200 })

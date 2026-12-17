@@ -196,7 +196,7 @@ async function main() {
   console.log('📝 Creating quizzes...')
 
   // CSC101 Quizzes
-  const off101Modules = createdModules.filter((m) => m.offeringId === off101.id)
+  const off101Modules = createdModules.filter(m => m.offeringId === off101.id)
 
   // Quiz 1: Midterm (Active)
   const quiz1 = await prisma.quiz.create({
@@ -207,7 +207,7 @@ async function main() {
       fixedLength: 5,
       createdById: instructor.id,
       quizModules: {
-        create: off101Modules.map((m) => ({ moduleId: m.id, masteryThreshold: 0.7 })),
+        create: off101Modules.map(m => ({ moduleId: m.id, masteryThreshold: 0.7 })),
       },
     },
   })
@@ -228,10 +228,10 @@ async function main() {
 
   // Link Items to Quizzes
   // For simplicity, link all items from relevant modules to the quiz
-  const quiz1Items = await prisma.item.findMany({ where: { moduleId: { in: off101Modules.map((m) => m.id) } } })
+  const quiz1Items = await prisma.item.findMany({ where: { moduleId: { in: off101Modules.map(m => m.id) } } })
   const quiz1Selection = getRandomSubset(quiz1Items, 10) // Select 10 random items from pool
   await prisma.quizItem.createMany({
-    data: quiz1Selection.map((item) => ({ quizId: quiz1.id, itemId: item.id })),
+    data: quiz1Selection.map(item => ({ quizId: quiz1.id, itemId: item.id })),
   })
 
   // 7. Attempts & Responses
@@ -292,7 +292,7 @@ async function main() {
 }
 
 main()
-  .catch((e) => {
+  .catch(e => {
     console.error(e)
     process.exit(1)
   })

@@ -70,7 +70,7 @@ export const POST = async (request: NextRequest) => {
     }
 
     // Determine the correct answer
-    const correctOption = item.options.find((opt) => opt.isCorrect)
+    const correctOption = item.options.find(opt => opt.isCorrect)
     if (!correctOption) {
       return NextResponse.json({ error: 'Item has no correct option' }, { status: 400 })
     }
@@ -83,7 +83,7 @@ export const POST = async (request: NextRequest) => {
     const isCorrect = selectedLabel === correctOption.label
 
     // Find the selected option
-    const selectedOption = item.options.find((opt) => opt.label === selectedLabel)
+    const selectedOption = item.options.find(opt => opt.label === selectedLabel)
 
     const correctAnswerIndex = optionLabels.indexOf(correctOption.label)
     if (correctAnswerIndex === -1) {
@@ -95,7 +95,7 @@ export const POST = async (request: NextRequest) => {
     // (e.g. a resubmission, or one request per option) could both pass it; the lock makes
     // them take turns, and every request after the first sees the new response count and
     // is rejected.
-    const response = await prisma.$transaction(async (tx) => {
+    const response = await prisma.$transaction(async tx => {
       await tx.$queryRaw`SELECT id FROM "Attempt" WHERE id = ${attempt.id}::uuid FOR UPDATE`
 
       const lockedPosition = await tx.response.count({ where: { attemptId: attempt.id } })

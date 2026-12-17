@@ -183,7 +183,7 @@ export const QuestionBankTable = ({
           <ActionIcon
             variant="subtle"
             color="blue"
-            onClick={(e) => {
+            onClick={e => {
               e.stopPropagation()
               handleEdit(item)
             }}
@@ -202,7 +202,7 @@ export const QuestionBankTable = ({
         Question Options:
       </Text>
       <Flex direction="row" gap="sm" wrap="wrap">
-        {record.options.map((option) => (
+        {record.options.map(option => (
           <Box
             key={option.id}
             p="sm"

@@ -34,7 +34,7 @@ export default function MockShibbolethPage() {
       <h1>Mock Shibboleth Login</h1>
 
       <form
-        onSubmit={(e) => {
+        onSubmit={e => {
           e.preventDefault()
           handleLogin()
         }}
@@ -44,7 +44,7 @@ export default function MockShibbolethPage() {
           <input
             type="text"
             value={utorid}
-            onChange={(e) => setUtorid(e.target.value)}
+            onChange={e => setUtorid(e.target.value)}
             placeholder="e.g., smithj01"
             style={{ width: '100%', padding: '8px' }}
           />

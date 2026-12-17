@@ -42,7 +42,7 @@ export async function GET() {
     })
 
     // Transform enrollment data into a more usable format for the frontend
-    const courseOfferings = enrollments.map((enrollment) => ({
+    const courseOfferings = enrollments.map(enrollment => ({
       id: enrollment.offering.id,
       // Generate display name: use custom display or fallback to formatted string
       display:
@@ -99,7 +99,7 @@ export async function DELETE(request: NextRequest) {
     }
 
     // Validate that all IDs are strings
-    if (!enrollmentIds.every((id) => typeof id === 'string')) {
+    if (!enrollmentIds.every(id => typeof id === 'string')) {
       return NextResponse.json({ error: 'All enrollment IDs must be strings' }, { status: 400 })
     }
 
@@ -191,10 +191,10 @@ async function authorizeStudentEnrollments(enrollmentIds: string[]): Promise<Nex
     return NextResponse.json({ error: 'One or more enrollments not found' }, { status: 404 })
   }
 
-  const auth = await requireRole({ offeringIds: enrollments.map((e) => e.offeringId) }, STAFF_ROLES)
+  const auth = await requireRole({ offeringIds: enrollments.map(e => e.offeringId) }, STAFF_ROLES)
   if (!auth.ok) return auth.response
 
-  if (enrollments.some((e) => e.offeringRole !== 'STUDENT')) {
+  if (enrollments.some(e => e.offeringRole !== 'STUDENT')) {
     return NextResponse.json({ error: 'Only student enrollments can be changed here' }, { status: 403 })
   }
 

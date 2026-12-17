@@ -191,7 +191,7 @@ const AnalyticsContent = () => {
    * Gets the selected quiz title
    */
   const selectedQuizTitle = useMemo(() => {
-    return quizzes.find((q) => q.id === selectedQuizId)?.title || 'Unknown Quiz'
+    return quizzes.find(q => q.id === selectedQuizId)?.title || 'Unknown Quiz'
   }, [quizzes, selectedQuizId])
 
   /**
@@ -277,8 +277,8 @@ const AnalyticsContent = () => {
               aria-labelledby="quiz-select-label"
               id="quiz-select"
               value={selectedQuizId}
-              onChange={(value) => setSelectedQuizId(value)}
-              data={quizzes.map((quiz) => ({
+              onChange={value => setSelectedQuizId(value)}
+              data={quizzes.map(quiz => ({
                 value: quiz.id,
                 label: quiz.title,
               }))}

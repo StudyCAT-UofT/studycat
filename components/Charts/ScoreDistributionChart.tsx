@@ -35,8 +35,8 @@ export const ScoreDistributionChart = ({ attempts }: ScoreDistributionChartProps
       label: '100',
     })
 
-    const distribution = bins.map((bin) => {
-      const count = attempts.filter((a) => a.score >= bin.min && a.score <= bin.max).length
+    const distribution = bins.map(bin => {
+      const count = attempts.filter(a => a.score >= bin.min && a.score <= bin.max).length
       return {
         range: bin.label,
         count,

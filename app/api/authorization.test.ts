@@ -259,7 +259,7 @@ const cases: Case[] = [
 const writeMocks = () => {
   const writes = ['create', 'createMany', 'update', 'updateMany', 'delete', 'deleteMany', 'upsert']
   const models = Object.values(prisma as unknown as Record<string, Record<string, unknown>>)
-  const fns = models.flatMap((m) => (typeof m === 'object' && m ? writes.map((w) => m[w]).filter(Boolean) : []))
+  const fns = models.flatMap(m => (typeof m === 'object' && m ? writes.map(w => m[w]).filter(Boolean) : []))
   return [...fns, (prisma as unknown as { $transaction: unknown }).$transaction] as ReturnType<typeof vi.fn>[]
 }
 
@@ -274,10 +274,10 @@ const setUpFixtures = (targetEnrollmentRole: Role = 'STUDENT') => {
   }) => {
     if (args?.where?.userId === SESSION.userId) {
       const roles = args.where.offeringRole?.in ?? []
-      const mine = caller.enrollments.filter((e) => roles.includes(e.role))
+      const mine = caller.enrollments.filter(e => roles.includes(e.role))
       return args.select?.offering
-        ? mine.map((e) => ({ offering: { courseId: e.courseId } }))
-        : mine.map((e) => ({ offeringId: e.offeringId }))
+        ? mine.map(e => ({ offering: { courseId: e.courseId } }))
+        : mine.map(e => ({ offeringId: e.offeringId }))
     }
     return [{ id: 'e1', offeringId: 'o1', offeringRole: targetEnrollmentRole }]
   }) as never)
@@ -376,7 +376,7 @@ describe('users with no role in the course (staff of a different course)', () =>
 describe('students of the course', () => {
   const student = () => become({ enrollments: [{ offeringId: 'o1', courseId: 'c1', role: 'STUDENT' }] })
 
-  it.each(cases.filter((c) => c.staffOnly))('$name returns 403 and writes nothing', async ({ call }) => {
+  it.each(cases.filter(c => c.staffOnly))('$name returns 403 and writes nothing', async ({ call }) => {
     student()
     const res = await call()
     expect(res.status).toBe(403)

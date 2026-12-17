@@ -100,14 +100,14 @@ export async function GET(request: Request) {
     })
 
     // Transform data
-    const data = attempts.map((attempt) => {
+    const data = attempts.map(attempt => {
       const total = attempt.responses.length
       const correctCount = attempt.responses.reduce((acc, r) => acc + (r.isCorrect ? 1 : 0), 0)
 
       const scorePct = total > 0 ? (correctCount / total) * 100 : 0
 
       // Build question data
-      const questions = attempt.responses.map((r) => ({
+      const questions = attempt.responses.map(r => ({
         questionId: r.item?.externalQuestionId ?? r.itemId,
         stem: r.item?.stem ?? '(no text)',
         isCorrect: r.isCorrect,

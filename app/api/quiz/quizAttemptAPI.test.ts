@@ -511,7 +511,7 @@ describe('POST /api/quiz/attempt/results', () => {
 describe('feedback visibility', () => {
   const itemWithJustifications = {
     ...mockItem,
-    options: mockItem.options.map((o) => ({ ...o, justification: `Why ${o.label}` })),
+    options: mockItem.options.map(o => ({ ...o, justification: `Why ${o.label}` })),
   }
   const nextItem = { item_id: 'item-2', skill: 'mod-1', stem: 'Next?', options: ['x', 'y'], reference: 'Chapter 3' }
 

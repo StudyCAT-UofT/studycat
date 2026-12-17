@@ -157,20 +157,20 @@ export async function POST(request: Request) {
     }
 
     // Validate that at least one option is marked as correct
-    const correctOptions = options.filter((opt) => opt.isCorrect)
+    const correctOptions = options.filter(opt => opt.isCorrect)
     if (correctOptions.length === 0) {
       return NextResponse.json({ error: 'At least one option must be marked as correct' }, { status: 400 })
     }
 
     // Validate option labels are unique
-    const optionLabels = options.map((opt) => opt.label)
+    const optionLabels = options.map(opt => opt.label)
     const uniqueLabels = new Set(optionLabels)
     if (optionLabels.length !== uniqueLabels.size) {
       return NextResponse.json({ error: 'Option labels must be unique' }, { status: 400 })
     }
 
     // Validate option text content is unique (no duplicate answer options)
-    const optionTexts = options.map((opt) => opt.text.trim())
+    const optionTexts = options.map(opt => opt.text.trim())
     const uniqueTexts = new Set(optionTexts)
     if (optionTexts.length !== uniqueTexts.size) {
       return NextResponse.json(
@@ -179,9 +179,9 @@ export async function POST(request: Request) {
       )
     }
 
-    const irtC = options.filter((opt) => opt.isCorrect).length / options.length
+    const irtC = options.filter(opt => opt.isCorrect).length / options.length
     // Use a transaction to create the item and its options
-    const newItem = await prisma.$transaction(async (tx) => {
+    const newItem = await prisma.$transaction(async tx => {
       // Create the item
       const item = await tx.item.create({
         data: {
@@ -202,7 +202,7 @@ export async function POST(request: Request) {
 
       // Create options
       const newOptions = await Promise.all(
-        options.map((option) =>
+        options.map(option =>
           tx.itemOption.create({
             data: {
               itemId: item.id,
@@ -298,7 +298,7 @@ export async function DELETE(request: Request) {
     }
 
     // Validate that all IDs are strings
-    if (!ids.every((id) => typeof id === 'string')) {
+    if (!ids.every(id => typeof id === 'string')) {
       return NextResponse.json({ error: 'All ids must be strings' }, { status: 400 })
     }
 
@@ -333,5 +333,5 @@ async function authorizeItems(ids: string[]) {
       response: NextResponse.json({ error: 'One or more items not found' }, { status: 404 }),
     }
   }
-  return requireRole({ courseIds: items.map((item) => item.courseId) }, STAFF_ROLES)
+  return requireRole({ courseIds: items.map(item => item.courseId) }, STAFF_ROLES)
 }

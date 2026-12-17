@@ -206,7 +206,7 @@ export const QuizzesTable = ({
         <Group gap="xs">
           <ActionIcon
             variant="subtle"
-            onClick={(e) => {
+            onClick={e => {
               e.stopPropagation()
               if (onEditQuiz) {
                 onEditQuiz(quiz)

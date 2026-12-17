@@ -86,7 +86,7 @@ export const QuestionStatsTable = ({ questions, selectedQuizId }: QuestionStatsT
           Question Options:
         </Text>
         <Flex direction="row" gap="sm" wrap="wrap">
-          {record.options.map((option) => {
+          {record.options.map(option => {
             const percentage = optionPercentages[option.label as 'A' | 'B' | 'C' | 'D'] || 0
             return (
               <Box
@@ -184,7 +184,7 @@ export const QuestionStatsTable = ({ questions, selectedQuizId }: QuestionStatsT
         records={paginatedQuestions}
         columns={questionColumns}
         sortStatus={sortStatus}
-        onSortStatusChange={(status) => {
+        onSortStatusChange={status => {
           setSortStatus(status)
           setPage(1)
         }}
@@ -198,7 +198,7 @@ export const QuestionStatsTable = ({ questions, selectedQuizId }: QuestionStatsT
         withColumnBorders
         withRowBorders
         page={page}
-        onPageChange={(newPage) => {
+        onPageChange={newPage => {
           setPage(newPage)
         }}
         totalRecords={sortedQuestions.length}

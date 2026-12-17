@@ -98,11 +98,11 @@ const QuestionBankContent = () => {
 
   // Get unique modules and blooms for filter options
   const uniqueModules = useMemo(() => {
-    return Array.from(new Set(items.map((item) => item.module.name))).sort()
+    return Array.from(new Set(items.map(item => item.module.name))).sort()
   }, [items])
 
   const uniqueBlooms = useMemo(() => {
-    return Array.from(new Set(items.map((item) => item.bloom))).sort()
+    return Array.from(new Set(items.map(item => item.bloom))).sort()
   }, [items])
 
   // Filter items based on search and filter criteria
@@ -113,7 +113,7 @@ const QuestionBankContent = () => {
     if (searchQuery.trim()) {
       const query = searchQuery.toLowerCase()
       filtered = filtered.filter(
-        (item) =>
+        item =>
           item.externalQuestionId.toLowerCase().includes(query) ||
           item.module.name.toLowerCase().includes(query) ||
           item.bloom.toLowerCase().includes(query) ||
@@ -124,12 +124,12 @@ const QuestionBankContent = () => {
 
     // Module filter
     if (selectedModules.length > 0) {
-      filtered = filtered.filter((item) => selectedModules.includes(item.module.name))
+      filtered = filtered.filter(item => selectedModules.includes(item.module.name))
     }
 
     // Bloom taxonomy filter
     if (selectedBlooms.length > 0) {
-      filtered = filtered.filter((item) => selectedBlooms.includes(item.bloom))
+      filtered = filtered.filter(item => selectedBlooms.includes(item.bloom))
     }
 
     return filtered
@@ -224,7 +224,7 @@ const QuestionBankContent = () => {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          ids: deletingItems.map((item) => item.id),
+          ids: deletingItems.map(item => item.id),
         }),
       })
 
@@ -256,36 +256,36 @@ const QuestionBankContent = () => {
           <Group gap="sm">
             {selectedRecords.length > 0 && (
               <>
-                {selectedRecords.some((r) => r.active) && (
+                {selectedRecords.some(r => r.active) && (
                   <Button
                     color="orange"
                     variant="light"
                     leftSection={<IconEyeOff size={16} />}
                     onClick={() =>
                       handleToggleActive(
-                        selectedRecords.filter((r) => r.active).map((r) => r.id),
+                        selectedRecords.filter(r => r.active).map(r => r.id),
                         false,
                       )
                     }
                     disabled={loading}
                   >
-                    Deactivate ({selectedRecords.filter((r) => r.active).length})
+                    Deactivate ({selectedRecords.filter(r => r.active).length})
                   </Button>
                 )}
-                {selectedRecords.some((r) => !r.active) && (
+                {selectedRecords.some(r => !r.active) && (
                   <Button
                     color="green"
                     variant="light"
                     leftSection={<IconEye size={16} />}
                     onClick={() =>
                       handleToggleActive(
-                        selectedRecords.filter((r) => !r.active).map((r) => r.id),
+                        selectedRecords.filter(r => !r.active).map(r => r.id),
                         true,
                       )
                     }
                     disabled={loading}
                   >
-                    Reactivate ({selectedRecords.filter((r) => !r.active).length})
+                    Reactivate ({selectedRecords.filter(r => !r.active).length})
                   </Button>
                 )}
                 <Button
@@ -316,7 +316,7 @@ const QuestionBankContent = () => {
                   <Switch
                     label="Include inactive questions"
                     checked={includeInactiveDownload}
-                    onChange={(e) => setIncludeInactiveDownload(e.currentTarget.checked)}
+                    onChange={e => setIncludeInactiveDownload(e.currentTarget.checked)}
                     size="sm"
                   />
                 </Menu.Item>
@@ -362,7 +362,7 @@ const QuestionBankContent = () => {
               <TextInput
                 placeholder="Search questions by ID, module, bloom taxonomy, stem, or reference..."
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
+                onChange={e => setSearchQuery(e.target.value)}
                 leftSection={<IconSearch size={16} />}
                 rightSection={
                   searchQuery ? (
@@ -389,7 +389,7 @@ const QuestionBankContent = () => {
               <Flex gap="md" wrap="wrap" align="center">
                 <MultiSelect
                   placeholder="Filter by modules"
-                  data={uniqueModules.map((module) => ({ value: module, label: module }))}
+                  data={uniqueModules.map(module => ({ value: module, label: module }))}
                   value={selectedModules}
                   onChange={setSelectedModules}
                   clearable
@@ -406,7 +406,7 @@ const QuestionBankContent = () => {
                 <Switch
                   label="Show inactive"
                   checked={showInactive}
-                  onChange={(e) => setShowInactive(e.currentTarget.checked)}
+                  onChange={e => setShowInactive(e.currentTarget.checked)}
                 />
                 {hasActiveFilters && (
                   <Button variant="subtle" color="gray" onClick={clearFilters}>

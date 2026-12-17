@@ -143,8 +143,8 @@ export default function LoginPage() {
                 label="UTORid"
                 placeholder="Enter your UTORid"
                 value={username}
-                onChange={(e) => setUsername(e.currentTarget.value)}
-                onKeyDown={(e) => e.key === 'Enter' && handleLogin()}
+                onChange={e => setUsername(e.currentTarget.value)}
+                onKeyDown={e => e.key === 'Enter' && handleLogin()}
               />
               <Button onClick={handleLogin} loading={loading} fullWidth variant="filled" color="dark">
                 Login

@@ -94,13 +94,13 @@ export async function GET(request: Request) {
       // Interleaved answer options and justifications
       for (let i = 0; i < maxOptions; i++) {
         const letter = String.fromCharCode(97 + i)
-        const option = item.options.find((o) => o.label === String.fromCharCode(65 + i))
+        const option = item.options.find(o => o.label === String.fromCharCode(65 + i))
         row[`answer_${letter}`] = option?.text ?? null
         row[`answer_justification_${letter}`] = option?.justification ?? null
       }
 
       // Determine correct answer letter(s)
-      const correctLabels = item.options.filter((o) => o.isCorrect).map((o) => o.label)
+      const correctLabels = item.options.filter(o => o.isCorrect).map(o => o.label)
       row['correct_answer'] = correctLabels.length === 1 ? correctLabels[0] : correctLabels.join(',')
 
       row['reference'] = item.reference ?? null

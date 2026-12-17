@@ -37,7 +37,7 @@ export const CourseProvider = ({ children }: { children: ReactNode }) => {
       // Try to restore selected course from localStorage
       const savedCourseId = localStorage.getItem(SELECTED_COURSE_KEY)
       if (savedCourseId && offerings.length > 0) {
-        const savedOffering = offerings.find((offering) => offering.id === savedCourseId)
+        const savedOffering = offerings.find(offering => offering.id === savedCourseId)
         if (savedOffering) {
           setSelectedCourseOfferingState(savedOffering)
         } else {

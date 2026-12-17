@@ -50,11 +50,11 @@ export const CourseCard = ({ courseOffering, onClick }: CourseCardProps) => {
       shadow="sm"
       onClick={onClick}
       style={{ cursor: 'pointer', transition: 'box-shadow 0.2s ease, transform 0.2s ease', minHeight: 180 }}
-      onMouseEnter={(e) => {
+      onMouseEnter={e => {
         e.currentTarget.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.15)'
         e.currentTarget.style.transform = 'translateY(-2px)'
       }}
-      onMouseLeave={(e) => {
+      onMouseLeave={e => {
         e.currentTarget.style.boxShadow = ''
         e.currentTarget.style.transform = ''
       }}

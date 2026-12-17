@@ -45,7 +45,7 @@ export const POST = async (request: NextRequest) => {
     })
 
     // Get module IDs for the FastAPI service
-    const moduleIds = quiz?.quizModules.map((qm) => qm.moduleId) || []
+    const moduleIds = quiz?.quizModules.map(qm => qm.moduleId) || []
 
     if (!quiz) {
       return NextResponse.json({ error: 'Quiz not found or inactive' }, { status: 404 })
@@ -100,7 +100,7 @@ export const POST = async (request: NextRequest) => {
           scopeSnapshot: JSON.stringify({
             includedModuleIds: moduleIds,
             includedBlooms: quiz.includedBlooms,
-            eligibleItemIds: quiz.quizItems.map((qi) => qi.itemId),
+            eligibleItemIds: quiz.quizItems.map(qi => qi.itemId),
           }),
         },
       })

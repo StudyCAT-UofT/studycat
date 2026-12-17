@@ -242,7 +242,7 @@ export const StudentsTable = ({
                 size="xs"
                 variant="subtle"
                 color="dark"
-                onClick={(e) => {
+                onClick={e => {
                   e.stopPropagation()
                   onToggleHidden(student.id, !student.hidden)
                 }}

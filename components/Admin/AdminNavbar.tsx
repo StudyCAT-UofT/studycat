@@ -22,7 +22,7 @@ export const AdminNavbar = ({ links }: AdminNavbarProps) => {
       </Text>
       <Divider mb="sm" />
       <Stack gap={4}>
-        {links.map((link) => {
+        {links.map(link => {
           const isActive = pathname === link.href
 
           return (

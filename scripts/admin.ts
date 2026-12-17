@@ -23,7 +23,7 @@ async function main() {
 }
 
 main()
-  .catch((e) => {
+  .catch(e => {
     console.error('Seed Failed: ', e)
     process.exit(1)
   })

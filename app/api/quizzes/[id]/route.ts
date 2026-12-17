@@ -79,7 +79,7 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
         )
       }
 
-      validModuleIds = modules.map((m) => m.id)
+      validModuleIds = modules.map(m => m.id)
     }
 
     // Validate fixedLength if provided
@@ -105,7 +105,7 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
             },
             // Add new modules (skip duplicates)
             create: validModuleIds
-              .filter((moduleId) => !existingQuiz.quizModules.some((qm) => qm.moduleId === moduleId))
+              .filter(moduleId => !existingQuiz.quizModules.some(qm => qm.moduleId === moduleId))
               .map((moduleId, index) => ({
                 moduleId,
                 masteryThreshold: masteryThresholds[index],

@@ -91,7 +91,7 @@ export const InstructorTabs = ({ children }: InstructorTabsProps) => {
     // Find the first tab config that matches the current pathname
     // Check all tabs except dashboard (index 0) first to avoid false matches
     const nonDashboardTabs = TAB_CONFIGS.slice(1)
-    const matchingTab = nonDashboardTabs.find((tab) => pathname.includes(tab.route))
+    const matchingTab = nonDashboardTabs.find(tab => pathname.includes(tab.route))
 
     // If a non-dashboard tab matches, return it
     if (matchingTab) {
@@ -111,7 +111,7 @@ export const InstructorTabs = ({ children }: InstructorTabsProps) => {
     if (!value) return
 
     // Find the tab config for the selected value
-    const selectedTab = TAB_CONFIGS.find((tab) => tab.value === value)
+    const selectedTab = TAB_CONFIGS.find(tab => tab.value === value)
 
     if (selectedTab) {
       router.push(`/${courseCode}/${selectedCourseOffering.term.name.replace(/\s+/g, '-')}${selectedTab.route}`)
@@ -126,7 +126,7 @@ export const InstructorTabs = ({ children }: InstructorTabsProps) => {
   return (
     <Tabs value={currentTab} onChange={handleTabChange}>
       <Tabs.List>
-        {TAB_CONFIGS.map((tab) => (
+        {TAB_CONFIGS.map(tab => (
           <Tabs.Tab key={tab.value} value={tab.value}>
             {tab.label}
           </Tabs.Tab>
