@@ -156,7 +156,7 @@ export const POST = async (request: NextRequest) => {
       await prisma.response.delete({
         where: { id: response.id },
       });
-      
+
       return NextResponse.json(
         { error: `FastAPI service error: ${error instanceof Error ? error.message : 'Unknown error'}` },
         { status: 500 }
@@ -170,19 +170,10 @@ export const POST = async (request: NextRequest) => {
         data: {
           status: 'COMPLETED',
           finishedAt: new Date(),
-          engineMasteryAtFinish: JSON.stringify(fastApiData.mastery),
+          engineMasteryAtFinish: JSON.stringify(fastApiData.theta),
         },
       });
     }
-
-    // The FastAPI service should have already updated the response with the mastery snapshot
-    // But let's ensure it's set in case there was an issue
-    await prisma.response.update({
-      where: { id: response.id },
-      data: {
-        engineMasterySnapshot: JSON.stringify(fastApiData.mastery),
-      },
-    });
 
     // Return response to frontend, revealing only what the quiz's feedback setting allows
     const feedbackLevel = toFeedbackLevel(attempt.quiz.feedbackVisibility);
