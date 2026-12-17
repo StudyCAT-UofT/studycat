@@ -10,13 +10,13 @@ export const runtime = 'nodejs'
 
 /**
  * GET /api/quizzes
- * 
+ *
  * Fetches quizzes for a specific course offering with comprehensive statistics.
- * 
+ *
  * Query Parameters:
  * - courseOfferingId (required): The ID of the course offering to fetch quizzes for
  * - active (optional): Filter by active status. If true, only active quizzes. If false, only inactive quizzes. If omitted, all quizzes.
- * 
+ *
  * Returns:
  * - 200: Array of quizzes with statistics
  * - 400: Missing course offering ID
@@ -63,8 +63,8 @@ export async function GET(request: Request) {
         createdBy: {
           select: {
             id: true,
-            username: true
-          }
+            username: true,
+          },
         },
         // Include attempt data for statistics
         attempts: {
@@ -75,10 +75,10 @@ export async function GET(request: Request) {
             finishedAt: true,
             responses: {
               select: {
-                isCorrect: true
-              }
-            }
-          }
+                isCorrect: true,
+              },
+            },
+          },
         },
         // Include quiz items to determine modules and question count
         quizItems: {
@@ -89,13 +89,13 @@ export async function GET(request: Request) {
                 module: {
                   select: {
                     id: true,
-                    name: true
-                  }
+                    name: true,
+                  },
                 },
-                bloom: true
-              }
-            }
-          }
+                bloom: true,
+              },
+            },
+          },
         },
         quizModules: {
           select: {
@@ -105,15 +105,15 @@ export async function GET(request: Request) {
             module: {
               select: {
                 id: true,
-                name: true
-              }
-            }
-          }
-        }
+                name: true,
+              },
+            },
+          },
+        },
       },
       orderBy: [
-        { createdAt: 'desc' } // Show newest quizzes first
-      ]
+        { createdAt: 'desc' }, // Show newest quizzes first
+      ],
     })
 
     // Transform quiz data and calculate comprehensive statistics
@@ -121,7 +121,7 @@ export async function GET(request: Request) {
       // Filter for completed attempts to calculate meaningful statistics
       const completedAttempts = quiz.attempts.filter(attempt => attempt.status === 'COMPLETED')
       const totalAttempts = quiz.attempts.length
-      
+
       // Calculate average score percentage for completed attempts only
       let averageScore = null
       if (completedAttempts.length > 0) {
@@ -135,7 +135,7 @@ export async function GET(request: Request) {
 
       // Calculate completion rate (completed attempts / total attempts)
       const completionRate = totalAttempts > 0 ? (completedAttempts.length / totalAttempts) * 100 : null
-      
+
       // Convert includedModuleIds to module names
       const includedModuleNames = quiz.quizModules.map(qm => qm.module.name)
 
@@ -160,11 +160,11 @@ export async function GET(request: Request) {
         stats: {
           totalAttempts,
           averageScore,
-          completionRate
+          completionRate,
         },
         includedModules: includedModuleNames,
         includedBlooms: quiz.includedBlooms,
-        quizModules: quiz.quizModules
+        quizModules: quiz.quizModules,
       }
     })
 
@@ -178,9 +178,9 @@ export async function GET(request: Request) {
 
 /**
  * POST /api/quizzes
- * 
+ *
  * Creates a new quiz for a specific course offering.
- * 
+ *
  * Body:
  * - courseOfferingId (required): The ID of the course offering
  * - title (required): The quiz title
@@ -191,7 +191,7 @@ export async function GET(request: Request) {
  * - repeatCorrectQuestions (optional): Whether students should see previously correct questions on subsequent quiz attempts (default: true)
  * - feedbackVisibility (optional): Whether feedback should be available to students after questions and after the quiz (default: full)
  * - fixedLength (required): Number of questions in the quiz
- * 
+ *
  * Returns:
  * - 201: Created quiz
  * - 400: Missing required fields
@@ -206,11 +206,30 @@ export async function POST(request: Request) {
     }
 
     const body = await request.json()
-    const { courseOfferingId, title, includedModuleIds, masteryThresholds, active = true, shuffled = false, repeatCorrectQuestions = true, feedbackVisibility = feedbackLevels.FULL, fixedLength } = body
+    const {
+      courseOfferingId,
+      title,
+      includedModuleIds,
+      masteryThresholds,
+      active = true,
+      shuffled = false,
+      repeatCorrectQuestions = true,
+      feedbackVisibility = feedbackLevels.FULL,
+      fixedLength,
+    } = body
 
     // Validate required fields
-    if (!courseOfferingId || !title || !includedModuleIds || !Array.isArray(includedModuleIds) || includedModuleIds.length === 0) {
-      return NextResponse.json({ error: 'Course offering ID, title, and at least one module are required' }, { status: 400 })
+    if (
+      !courseOfferingId ||
+      !title ||
+      !includedModuleIds ||
+      !Array.isArray(includedModuleIds) ||
+      includedModuleIds.length === 0
+    ) {
+      return NextResponse.json(
+        { error: 'Course offering ID, title, and at least one module are required' },
+        { status: 400 },
+      )
     }
 
     const auth = await requireOfferingRole(courseOfferingId, STAFF_ROLES)
@@ -227,21 +246,18 @@ export async function POST(request: Request) {
     ) {
       return NextResponse.json(
         { error: 'masteryThresholds must be an array matching includedModuleIds length' },
-        { status: 400 }
+        { status: 400 },
       )
     }
 
     // Invalid feedbackVisibility level
     if (!Object.values(feedbackLevels).includes(feedbackVisibility)) {
-      return NextResponse.json(
-        { error: 'Invalid feedback visibility level' },
-        { status: 400 }
-      )
+      return NextResponse.json({ error: 'Invalid feedback visibility level' }, { status: 400 })
     }
 
     // Verify the course offering exists
     const courseOffering = await prisma.courseOffering.findUnique({
-      where: { id: courseOfferingId }
+      where: { id: courseOfferingId },
     })
 
     if (!courseOffering) {
@@ -252,12 +268,15 @@ export async function POST(request: Request) {
     const modules = await prisma.module.findMany({
       where: {
         id: { in: includedModuleIds },
-        offeringId: courseOfferingId
-      }
+        offeringId: courseOfferingId,
+      },
     })
 
     if (modules.length !== includedModuleIds.length) {
-      return NextResponse.json({ error: 'One or more modules not found or do not belong to this course offering' }, { status: 400 })
+      return NextResponse.json(
+        { error: 'One or more modules not found or do not belong to this course offering' },
+        { status: 400 },
+      )
     }
 
     // Create the quiz
@@ -270,21 +289,19 @@ export async function POST(request: Request) {
         repeatCorrectQuestions,
         feedbackVisibility,
         fixedLength,
-        createdById: session.userId
-      }
+        createdById: session.userId,
+      },
     })
 
     // Create QuizModule entries linking the quiz to modules
-    const quizModulesData = includedModuleIds.map(
-      (moduleId: string, index: number) => ({
-        quizId: quiz.id,
-        moduleId,
-        masteryThreshold: masteryThresholds[index]
-      })
-    )
+    const quizModulesData = includedModuleIds.map((moduleId: string, index: number) => ({
+      quizId: quiz.id,
+      moduleId,
+      masteryThreshold: masteryThresholds[index],
+    }))
 
     await prisma.quizModule.createMany({
-      data: quizModulesData
+      data: quizModulesData,
     })
 
     return NextResponse.json({ quiz }, { status: 201 })
@@ -296,12 +313,12 @@ export async function POST(request: Request) {
 
 /**
  * DELETE /api/quizzes
- * 
+ *
  * Deletes multiple quizzes by their IDs.
- * 
+ *
  * Body:
  * - ids (required): Array of quiz IDs to delete
- * 
+ *
  * Returns:
  * - 200: Success
  * - 400: Missing or invalid IDs
@@ -325,7 +342,7 @@ export async function DELETE(request: Request) {
 
     // Check if all quizzes exist
     const existingQuizzes = await prisma.quiz.findMany({
-      where: { id: { in: ids } }
+      where: { id: { in: ids } },
     })
 
     if (existingQuizzes.length !== ids.length) {
@@ -337,7 +354,7 @@ export async function DELETE(request: Request) {
 
     // Delete the quizzes
     await prisma.quiz.deleteMany({
-      where: { id: { in: ids } }
+      where: { id: { in: ids } },
     })
 
     return NextResponse.json({ success: true, deletedCount: ids.length })
@@ -346,4 +363,3 @@ export async function DELETE(request: Request) {
     return NextResponse.json({ error: 'Failed to delete quizzes' }, { status: 500 })
   }
 }
-

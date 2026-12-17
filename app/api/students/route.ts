@@ -7,12 +7,12 @@ export const runtime = 'nodejs'
 
 /**
  * GET /api/students
- * 
+ *
  * Fetches all students (enrollments with STUDENT role) for a specific course offering.
- * 
+ *
  * Query Parameters:
  * - courseOfferingId (required): The ID of the course offering to fetch students for
- * 
+ *
  * Returns:
  * - 200: Array of students with user information
  * - 400: Missing course offering ID
@@ -39,43 +39,43 @@ export async function GET(request: NextRequest) {
     const enrollments = await prisma.enrollment.findMany({
       where: {
         offeringId: courseOfferingId,
-        offeringRole: 'STUDENT'
+        offeringRole: 'STUDENT',
       },
       include: {
-        user: true
+        user: true,
       },
       orderBy: {
-        createdAt: 'desc'
-      }
+        createdAt: 'desc',
+      },
     })
 
     // Fetch quiz performance data for each student
     const studentsWithStats = await Promise.all(
-      enrollments.map(async (enrollment) => {
+      enrollments.map(async enrollment => {
         // Get all attempts for this enrollment in this course offering
         const attempts = await prisma.attempt.findMany({
           where: {
             enrollmentId: enrollment.id,
             quiz: {
-              offeringId: courseOfferingId
-            }
+              offeringId: courseOfferingId,
+            },
           },
           include: {
             responses: {
               select: {
-                isCorrect: true
-              }
-            }
+                isCorrect: true,
+              },
+            },
           },
           orderBy: {
-            startedAt: 'desc'
-          }
+            startedAt: 'desc',
+          },
         })
 
         // Calculate stats
         const totalAttempts = attempts.length
         const completedAttempts = attempts.filter(a => a.status === 'COMPLETED')
-        
+
         // Calculate average score from completed attempts
         let averageScore: number | null = null
         if (completedAttempts.length > 0) {
@@ -101,9 +101,9 @@ export async function GET(request: NextRequest) {
           hidden: enrollment.hidden,
           totalAttempts,
           averageScore,
-          lastActivity
+          lastActivity,
         }
-      })
+      }),
     )
 
     const students = studentsWithStats
@@ -112,22 +112,19 @@ export async function GET(request: NextRequest) {
   } catch (error) {
     // Log error for debugging while keeping client response generic
     logger.error({ err: error }, 'Error fetching students')
-    return NextResponse.json(
-      { error: 'Failed to fetch students' },
-      { status: 500 }
-    )
+    return NextResponse.json({ error: 'Failed to fetch students' }, { status: 500 })
   }
 }
 
 /**
  * POST /api/students
- * 
+ *
  * Creates new students for a course offering by creating users (if needed) and enrollments.
- * 
+ *
  * Body:
  * - courseOfferingId (required): The ID of the course offering
  * - students (required): Array of student objects with username, givenName (optional), familyName (optional)
- * 
+ *
  * Returns:
  * - 201: Created students with results
  * - 400: Missing required fields
@@ -159,7 +156,7 @@ export async function POST(request: NextRequest) {
       .map((student: { username?: string; givenName?: string; familyName?: string }) => ({
         username: (student.username || '').trim(),
         givenName: (student.givenName || '').trim(),
-        familyName: (student.familyName || '').trim()
+        familyName: (student.familyName || '').trim(),
       }))
       .filter((student: { username: string; givenName: string; familyName: string }) => student.username.length > 0)
 
@@ -169,7 +166,7 @@ export async function POST(request: NextRequest) {
 
     // Verify course offering exists
     const courseOffering = await prisma.courseOffering.findUnique({
-      where: { id: courseOfferingId }
+      where: { id: courseOfferingId },
     })
 
     if (!courseOffering) {
@@ -180,17 +177,17 @@ export async function POST(request: NextRequest) {
       created: [] as Array<{ username: string; userId: string; enrollmentId: string }>,
       alreadyExists: [] as string[],
       errors: [] as Array<{ username: string; error: string }>,
-      missingNames: 0
+      missingNames: 0,
     }
 
     // Process each student
     for (const student of validStudents) {
       try {
         const { username, givenName, familyName } = student
-        
+
         // Check if user exists
         let user = await prisma.user.findUnique({
-          where: { username }
+          where: { username },
         })
 
         const hasMissingNames = !givenName && !familyName
@@ -198,11 +195,11 @@ export async function POST(request: NextRequest) {
         if (!user) {
           // Create new user with name fields
           user = await prisma.user.create({
-            data: { 
+            data: {
               username,
               givenName: givenName || '',
-              familyName: familyName || ''
-            }
+              familyName: familyName || '',
+            },
           })
         } else {
           // Update existing user with names if provided and not already set
@@ -211,8 +208,8 @@ export async function POST(request: NextRequest) {
               where: { id: user.id },
               data: {
                 givenName: givenName || user.givenName,
-                familyName: familyName || user.familyName
-              }
+                familyName: familyName || user.familyName,
+              },
             })
           }
         }
@@ -222,9 +219,9 @@ export async function POST(request: NextRequest) {
           where: {
             userId_offeringId: {
               userId: user.id,
-              offeringId: courseOfferingId
-            }
-          }
+              offeringId: courseOfferingId,
+            },
+          },
         })
 
         if (existingEnrollment) {
@@ -237,14 +234,14 @@ export async function POST(request: NextRequest) {
           data: {
             userId: user.id,
             offeringId: courseOfferingId,
-            offeringRole: 'STUDENT'
-          }
+            offeringRole: 'STUDENT',
+          },
         })
 
         results.created.push({
           username,
           userId: user.id,
-          enrollmentId: enrollment.id
+          enrollmentId: enrollment.id,
         })
 
         // Track missing names only for successfully enrolled students
@@ -263,10 +260,6 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     // Log error for debugging while keeping client response generic
     logger.error({ err: error }, 'Error creating students')
-    return NextResponse.json(
-      { error: 'Failed to create students' },
-      { status: 500 }
-    )
+    return NextResponse.json({ error: 'Failed to create students' }, { status: 500 })
   }
 }
-

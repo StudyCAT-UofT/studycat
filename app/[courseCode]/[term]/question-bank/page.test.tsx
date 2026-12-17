@@ -37,9 +37,7 @@ vi.mock('@/components/Tables', () => ({
         <div key={i.id}>
           <span>{i.externalQuestionId}</span>
           {onSelectedRecordsChange && (
-            <button onClick={() => onSelectedRecordsChange([i])}>
-              Select {i.externalQuestionId}
-            </button>
+            <button onClick={() => onSelectedRecordsChange([i])}>Select {i.externalQuestionId}</button>
           )}
         </div>
       ))}
@@ -48,13 +46,7 @@ vi.mock('@/components/Tables', () => ({
 }))
 
 vi.mock('@/components/Modals', () => ({
-  EditQuestionModal: ({
-    opened,
-    onClose,
-  }: {
-    opened: boolean
-    onClose: () => void
-  }) =>
+  EditQuestionModal: ({ opened, onClose }: { opened: boolean; onClose: () => void }) =>
     opened ? (
       <div data-testid="edit-question-modal">
         <button onClick={onClose}>Close</button>
@@ -84,9 +76,7 @@ describe('QuestionBankPage', () => {
   it('shows search input labeled "Search Questions"', async () => {
     renderWithProviders(<QuestionBankPage />)
     await waitFor(() => {
-      expect(
-        screen.getByRole('textbox', { name: /search questions/i })
-      ).toBeInTheDocument()
+      expect(screen.getByRole('textbox', { name: /search questions/i })).toBeInTheDocument()
     })
   })
 
@@ -96,8 +86,8 @@ describe('QuestionBankPage', () => {
         HttpResponse.json({
           items: [makeItem({ id: 'i-1', externalQuestionId: 'Q100' })],
           total: 1,
-        })
-      )
+        }),
+      ),
     )
     renderWithProviders(<QuestionBankPage />)
     await waitFor(() => {
@@ -136,16 +126,16 @@ describe('QuestionBankPage', () => {
         HttpResponse.json({
           items: [makeItem({ id: 'i-1', externalQuestionId: 'Q100', active: true })],
           total: 1,
-        })
-      )
+        }),
+      ),
     )
 
     let capturedBody: Record<string, unknown> | null = null
     server.use(
       http.patch('/api/items', async ({ request }) => {
-        capturedBody = await request.json() as Record<string, unknown>
+        capturedBody = (await request.json()) as Record<string, unknown>
         return HttpResponse.json({ success: true, message: '1 item(s) updated' })
-      })
+      }),
     )
 
     const user = userEvent.setup()
@@ -155,9 +145,7 @@ describe('QuestionBankPage', () => {
     await user.click(screen.getByRole('button', { name: /select Q100/i }))
 
     // "Deactivate (1)" button should appear for active items
-    await waitFor(() =>
-      expect(screen.getByRole('button', { name: /deactivate/i })).toBeInTheDocument()
-    )
+    await waitFor(() => expect(screen.getByRole('button', { name: /deactivate/i })).toBeInTheDocument())
     await user.click(screen.getByRole('button', { name: /deactivate/i }))
 
     await waitFor(() => {
@@ -172,16 +160,16 @@ describe('QuestionBankPage', () => {
         HttpResponse.json({
           items: [makeItem({ id: 'i-1', externalQuestionId: 'Q100', active: false })],
           total: 1,
-        })
-      )
+        }),
+      ),
     )
 
     let capturedBody: Record<string, unknown> | null = null
     server.use(
       http.patch('/api/items', async ({ request }) => {
-        capturedBody = await request.json() as Record<string, unknown>
+        capturedBody = (await request.json()) as Record<string, unknown>
         return HttpResponse.json({ success: true, message: '1 item(s) updated' })
-      })
+      }),
     )
 
     const user = userEvent.setup()
@@ -190,9 +178,7 @@ describe('QuestionBankPage', () => {
     await waitFor(() => expect(screen.getByText('Q100')).toBeInTheDocument())
     await user.click(screen.getByRole('button', { name: /select Q100/i }))
 
-    await waitFor(() =>
-      expect(screen.getByRole('button', { name: /reactivate/i })).toBeInTheDocument()
-    )
+    await waitFor(() => expect(screen.getByRole('button', { name: /reactivate/i })).toBeInTheDocument())
     await user.click(screen.getByRole('button', { name: /reactivate/i }))
 
     await waitFor(() => {
@@ -207,16 +193,16 @@ describe('QuestionBankPage', () => {
         HttpResponse.json({
           items: [makeItem({ id: 'i-1', externalQuestionId: 'Q100', active: true })],
           total: 1,
-        })
-      )
+        }),
+      ),
     )
 
     let capturedBody: Record<string, unknown> | null = null
     server.use(
       http.delete('/api/items', async ({ request }) => {
-        capturedBody = await request.json() as Record<string, unknown>
+        capturedBody = (await request.json()) as Record<string, unknown>
         return HttpResponse.json({ success: true })
-      })
+      }),
     )
 
     const user = userEvent.setup()
@@ -225,15 +211,11 @@ describe('QuestionBankPage', () => {
     await waitFor(() => expect(screen.getByText('Q100')).toBeInTheDocument())
     await user.click(screen.getByRole('button', { name: /select Q100/i }))
 
-    await waitFor(() =>
-      expect(screen.getByRole('button', { name: /delete selected/i })).toBeInTheDocument()
-    )
+    await waitFor(() => expect(screen.getByRole('button', { name: /delete selected/i })).toBeInTheDocument())
     await user.click(screen.getByRole('button', { name: /delete selected/i }))
 
     // Confirmation modal — click the "Delete" confirm button
-    await waitFor(() =>
-      expect(screen.getByRole('button', { name: /^delete$/i })).toBeInTheDocument()
-    )
+    await waitFor(() => expect(screen.getByRole('button', { name: /^delete$/i })).toBeInTheDocument())
     await user.click(screen.getByRole('button', { name: /^delete$/i }))
 
     await waitFor(() => {
@@ -250,8 +232,8 @@ describe('QuestionBankPage', () => {
             makeItem({ id: 'i-2', externalQuestionId: 'BETA', stem: 'Beta question' }),
           ],
           total: 2,
-        })
-      )
+        }),
+      ),
     )
 
     const user = userEvent.setup()

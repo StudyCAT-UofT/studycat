@@ -17,10 +17,8 @@ vi.mock('@mantine/core', async () => {
   return {
     ...actual,
     AppShell: {
-      ...(actual as Record<string, unknown>).AppShell as object,
-      Navbar: ({ children }: { children: React.ReactNode }) => (
-        <nav data-testid="admin-navbar">{children}</nav>
-      ),
+      ...((actual as Record<string, unknown>).AppShell as object),
+      Navbar: ({ children }: { children: React.ReactNode }) => <nav data-testid="admin-navbar">{children}</nav>,
     },
   }
 })

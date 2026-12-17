@@ -1,14 +1,14 @@
-import pino from 'pino';
-import pretty from 'pino-pretty';
+import pino from 'pino'
+import pretty from 'pino-pretty'
 
-const isDev = process.env.NODE_ENV !== 'production';
+const isDev = process.env.NODE_ENV !== 'production'
 
 // pino-pretty is used as a direct destination stream (not via pino's
 // worker-thread `transport` option) so it survives being bundled by
 // Turbopack/webpack for the Next.js server build.
 const destination = isDev
   ? pretty({ colorize: true, translateTime: 'SYS:standard', ignore: 'pid,hostname' })
-  : undefined;
+  : undefined
 
 export const logger = pino(
   {
@@ -21,5 +21,5 @@ export const logger = pino(
       censor: '[REDACTED]',
     },
   },
-  destination
-);
+  destination,
+)

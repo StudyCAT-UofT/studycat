@@ -6,9 +6,7 @@ import { ScoreDistributionChart } from './ScoreDistributionChart'
 // ─── Module mocks ─────────────────────────────────────────────────────────────
 
 vi.mock('@mantine/charts', () => ({
-  BarChart: ({ data }: { data: unknown[] }) => (
-    <div data-testid="bar-chart" data-chart={JSON.stringify(data)} />
-  ),
+  BarChart: ({ data }: { data: unknown[] }) => <div data-testid="bar-chart" data-chart={JSON.stringify(data)} />,
 }))
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────

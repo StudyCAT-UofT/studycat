@@ -22,11 +22,11 @@ const question = {
 } as DetailedQuestionReview
 
 describe('toFeedbackLevel', () => {
-  it.each(['full', 'no-just', 'none'])('keeps %s', (level) => {
+  it.each(['full', 'no-just', 'none'])('keeps %s', level => {
     expect(toFeedbackLevel(level)).toBe(level)
   })
 
-  it.each([undefined, null, '', 'FULL', 'partial'])('fails closed to none for %j', (value) => {
+  it.each([undefined, null, '', 'FULL', 'partial'])('fails closed to none for %j', value => {
     expect(toFeedbackLevel(value)).toBe('none')
   })
 })
@@ -68,7 +68,7 @@ describe('presentedItemFor', () => {
     expect(presentedItemFor('full', item)).toEqual(item)
   })
 
-  it.each<FeedbackLevel>(['no-just', 'none'])('drops the reference for %s without mutating the item', (level) => {
+  it.each<FeedbackLevel>(['no-just', 'none'])('drops the reference for %s without mutating the item', level => {
     expect(presentedItemFor(level, item)).toEqual({ item_id: 'i', reference: null })
     expect(item.reference).toBe('Chapter 3')
   })
@@ -85,8 +85,8 @@ describe('reviewQuestionsFor', () => {
 
   it('drops option justifications for no-just', () => {
     const [reviewed] = reviewQuestionsFor('no-just', [question])
-    expect(reviewed.options.map((o) => o.justification)).toEqual([null, null])
-    expect(reviewed.options.map((o) => o.isCorrect)).toEqual([true, false])
+    expect(reviewed.options.map(o => o.justification)).toEqual([null, null])
+    expect(reviewed.options.map(o => o.isCorrect)).toEqual([true, false])
     expect(question.options[0].justification).toBe('Right')
   })
 

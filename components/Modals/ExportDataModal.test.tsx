@@ -27,54 +27,36 @@ describe('ExportDataModal', () => {
   })
 
   it('shows checkbox for attempt type', () => {
-    renderWithProviders(
-      <ExportDataModal {...defaultProps} exportDataType="attempt" />
-    )
-    expect(
-      screen.getByText(/Include incomplete attempts/i)
-    ).toBeInTheDocument()
+    renderWithProviders(<ExportDataModal {...defaultProps} exportDataType="attempt" />)
+    expect(screen.getByText(/Include incomplete attempts/i)).toBeInTheDocument()
   })
 
   it('shows checkbox for question type', () => {
-    renderWithProviders(
-      <ExportDataModal {...defaultProps} exportDataType="question" />
-    )
-    expect(
-      screen.getByText(/Include incomplete attempts/i)
-    ).toBeInTheDocument()
+    renderWithProviders(<ExportDataModal {...defaultProps} exportDataType="question" />)
+    expect(screen.getByText(/Include incomplete attempts/i)).toBeInTheDocument()
   })
 
   it('does NOT show checkbox for theta type', () => {
-    renderWithProviders(
-      <ExportDataModal {...defaultProps} exportDataType="theta" />
-    )
-    expect(
-      screen.queryByText(/Include incomplete attempts/i)
-    ).not.toBeInTheDocument()
+    renderWithProviders(<ExportDataModal {...defaultProps} exportDataType="theta" />)
+    expect(screen.queryByText(/Include incomplete attempts/i)).not.toBeInTheDocument()
   })
 
   it('calls onConfirm when Export button clicked', () => {
     const onConfirm = vi.fn()
-    renderWithProviders(
-      <ExportDataModal {...defaultProps} onConfirm={onConfirm} />
-    )
+    renderWithProviders(<ExportDataModal {...defaultProps} onConfirm={onConfirm} />)
     fireEvent.click(screen.getByRole('button', { name: /export/i }))
     expect(onConfirm).toHaveBeenCalledTimes(1)
   })
 
   it('calls onClose when Cancel button clicked', () => {
     const onClose = vi.fn()
-    renderWithProviders(
-      <ExportDataModal {...defaultProps} onClose={onClose} />
-    )
+    renderWithProviders(<ExportDataModal {...defaultProps} onClose={onClose} />)
     fireEvent.click(screen.getByRole('button', { name: /cancel/i }))
     expect(onClose).toHaveBeenCalledTimes(1)
   })
 
   it('Export button shows loading state when loading=true', () => {
-    renderWithProviders(
-      <ExportDataModal {...defaultProps} loading={true} />
-    )
+    renderWithProviders(<ExportDataModal {...defaultProps} loading={true} />)
     // When loading, the button should be in a loading/disabled state
     const exportButton = screen.getByRole('button', { name: /export/i })
     expect(exportButton).toBeDisabled()

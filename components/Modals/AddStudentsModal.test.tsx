@@ -21,25 +21,13 @@ describe('AddStudentsModal', () => {
   })
 
   it('shows modal title "Add Students"', () => {
-    renderWithProviders(
-      <AddStudentsModal
-        opened={true}
-        onClose={vi.fn()}
-        onSave={vi.fn()}
-      />
-    )
+    renderWithProviders(<AddStudentsModal opened={true} onClose={vi.fn()} onSave={vi.fn()} />)
 
     expect(screen.getByText('Add Students')).toBeInTheDocument()
   })
 
   it('upload button "Upload & Add Students" is initially disabled', () => {
-    renderWithProviders(
-      <AddStudentsModal
-        opened={true}
-        onClose={vi.fn()}
-        onSave={vi.fn()}
-      />
-    )
+    renderWithProviders(<AddStudentsModal opened={true} onClose={vi.fn()} onSave={vi.fn()} />)
 
     const uploadButton = screen.getByRole('button', {
       name: /Upload & Add Students/i,
@@ -48,29 +36,15 @@ describe('AddStudentsModal', () => {
   })
 
   it('shows "Expected CSV Format" information section', () => {
-    renderWithProviders(
-      <AddStudentsModal
-        opened={true}
-        onClose={vi.fn()}
-        onSave={vi.fn()}
-      />
-    )
+    renderWithProviders(<AddStudentsModal opened={true} onClose={vi.fn()} onSave={vi.fn()} />)
 
     expect(screen.getByText(/Expected CSV Format/i)).toBeInTheDocument()
   })
 
   it('shows valid format alert after uploading a valid CSV file', async () => {
-    renderWithProviders(
-      <AddStudentsModal
-        opened={true}
-        onClose={vi.fn()}
-        onSave={vi.fn()}
-      />
-    )
+    renderWithProviders(<AddStudentsModal opened={true} onClose={vi.fn()} onSave={vi.fn()} />)
 
-    const fileInput = document.querySelector(
-      'input[type="file"]'
-    ) as HTMLInputElement
+    const fileInput = document.querySelector('input[type="file"]') as HTMLInputElement
 
     if (fileInput) {
       const csvContent = 'username\njdoe\njanedoe'
@@ -95,17 +69,9 @@ describe('AddStudentsModal', () => {
   })
 
   it('shows invalid format alert after uploading CSV without username column', async () => {
-    renderWithProviders(
-      <AddStudentsModal
-        opened={true}
-        onClose={vi.fn()}
-        onSave={vi.fn()}
-      />
-    )
+    renderWithProviders(<AddStudentsModal opened={true} onClose={vi.fn()} onSave={vi.fn()} />)
 
-    const fileInput = document.querySelector(
-      'input[type="file"]'
-    ) as HTMLInputElement
+    const fileInput = document.querySelector('input[type="file"]') as HTMLInputElement
 
     if (fileInput) {
       const csvContent = 'email\ntest@example.com'

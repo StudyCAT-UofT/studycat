@@ -32,9 +32,7 @@ vi.mock('@/components/Tables', () => ({
       {students.map(s => (
         <div key={s.id}>
           <span>{s.username}</span>
-          <button onClick={() => onSelectedRecordsChange([s])}>
-            Select {s.username}
-          </button>
+          <button onClick={() => onSelectedRecordsChange([s])}>Select {s.username}</button>
         </div>
       ))}
     </div>
@@ -42,13 +40,7 @@ vi.mock('@/components/Tables', () => ({
 }))
 
 vi.mock('@/components/Modals', () => ({
-  AddStudentsModal: ({
-    opened,
-    onClose,
-  }: {
-    opened: boolean
-    onClose: () => void
-  }) =>
+  AddStudentsModal: ({ opened, onClose }: { opened: boolean; onClose: () => void }) =>
     opened ? (
       <div data-testid="add-students-modal">
         <button onClick={onClose}>Close</button>
@@ -76,8 +68,8 @@ describe('StudentsPage', () => {
       http.get('/api/students', () =>
         HttpResponse.json({
           students: [makeStudent({ id: 's-1', username: 'johndoe' })],
-        })
-      )
+        }),
+      ),
     )
     renderWithProviders(<StudentsPage />)
     await waitFor(() => {
@@ -105,8 +97,8 @@ describe('StudentsPage', () => {
       http.get('/api/students', () =>
         HttpResponse.json({
           students: [makeStudent({ id: 's-1', username: 'johndoe', hidden: false })],
-        })
-      )
+        }),
+      ),
     )
     const user = userEvent.setup()
     renderWithProviders(<StudentsPage />)
@@ -127,8 +119,8 @@ describe('StudentsPage', () => {
       http.get('/api/students', () =>
         HttpResponse.json({
           students: [makeStudent({ id: 's-1', username: 'johndoe' })],
-        })
-      )
+        }),
+      ),
     )
     const user = userEvent.setup()
     renderWithProviders(<StudentsPage />)
@@ -151,16 +143,16 @@ describe('StudentsPage', () => {
       http.get('/api/students', () =>
         HttpResponse.json({
           students: [makeStudent({ id: 's-1', username: 'johndoe', hidden: false })],
-        })
-      )
+        }),
+      ),
     )
 
     let capturedBody: Record<string, unknown> | null = null
     server.use(
       http.patch('/api/enrollments', async ({ request }) => {
-        capturedBody = await request.json() as Record<string, unknown>
+        capturedBody = (await request.json()) as Record<string, unknown>
         return HttpResponse.json({ success: true })
-      })
+      }),
     )
 
     const user = userEvent.setup()
@@ -168,16 +160,12 @@ describe('StudentsPage', () => {
 
     await waitFor(() => expect(screen.getByText('johndoe')).toBeInTheDocument())
     await user.click(screen.getByRole('button', { name: /select johndoe/i }))
-    await waitFor(() =>
-      expect(screen.getByRole('button', { name: /hide selected/i })).toBeInTheDocument()
-    )
+    await waitFor(() => expect(screen.getByRole('button', { name: /hide selected/i })).toBeInTheDocument())
 
     await user.click(screen.getByRole('button', { name: /hide selected/i }))
 
     // Confirmation modal appears — click "Hide" to confirm
-    await waitFor(() =>
-      expect(screen.getByRole('button', { name: /^hide$/i })).toBeInTheDocument()
-    )
+    await waitFor(() => expect(screen.getByRole('button', { name: /^hide$/i })).toBeInTheDocument())
     await user.click(screen.getByRole('button', { name: /^hide$/i }))
 
     await waitFor(() => {
@@ -191,16 +179,16 @@ describe('StudentsPage', () => {
       http.get('/api/students', () =>
         HttpResponse.json({
           students: [makeStudent({ id: 's-1', username: 'johndoe' })],
-        })
-      )
+        }),
+      ),
     )
 
     let capturedBody: Record<string, unknown> | null = null
     server.use(
       http.delete('/api/enrollments', async ({ request }) => {
-        capturedBody = await request.json() as Record<string, unknown>
+        capturedBody = (await request.json()) as Record<string, unknown>
         return HttpResponse.json({ success: true })
-      })
+      }),
     )
 
     const user = userEvent.setup()
@@ -208,16 +196,12 @@ describe('StudentsPage', () => {
 
     await waitFor(() => expect(screen.getByText('johndoe')).toBeInTheDocument())
     await user.click(screen.getByRole('button', { name: /select johndoe/i }))
-    await waitFor(() =>
-      expect(screen.getByRole('button', { name: /delete selected/i })).toBeInTheDocument()
-    )
+    await waitFor(() => expect(screen.getByRole('button', { name: /delete selected/i })).toBeInTheDocument())
 
     await user.click(screen.getByRole('button', { name: /delete selected/i }))
 
     // Confirmation modal appears — click "Remove" to confirm
-    await waitFor(() =>
-      expect(screen.getByRole('button', { name: /remove/i })).toBeInTheDocument()
-    )
+    await waitFor(() => expect(screen.getByRole('button', { name: /remove/i })).toBeInTheDocument())
     await user.click(screen.getByRole('button', { name: /remove/i }))
 
     await waitFor(() => {
@@ -233,8 +217,8 @@ describe('StudentsPage', () => {
             makeStudent({ id: 's-1', username: 'johndoe', hidden: false }),
             makeStudent({ id: 's-2', username: 'janedoe', hidden: true }),
           ],
-        })
-      )
+        }),
+      ),
     )
     renderWithProviders(<StudentsPage />)
 
@@ -253,7 +237,7 @@ describe('StudentsPage', () => {
           students: [makeStudent({ id: 's-1', username: 'johndoe', hidden: false })],
         })
       }),
-      http.patch('/api/enrollments', () => HttpResponse.json({ success: true }))
+      http.patch('/api/enrollments', () => HttpResponse.json({ success: true })),
     )
 
     const user = userEvent.setup()
@@ -262,9 +246,7 @@ describe('StudentsPage', () => {
     await waitFor(() => expect(screen.getByText('johndoe')).toBeInTheDocument())
     await user.click(screen.getByRole('button', { name: /select johndoe/i }))
     await user.click(screen.getByRole('button', { name: /hide selected/i }))
-    await waitFor(() =>
-      expect(screen.getByRole('button', { name: /^hide$/i })).toBeInTheDocument()
-    )
+    await waitFor(() => expect(screen.getByRole('button', { name: /^hide$/i })).toBeInTheDocument())
     await user.click(screen.getByRole('button', { name: /^hide$/i }))
 
     await waitFor(() => {

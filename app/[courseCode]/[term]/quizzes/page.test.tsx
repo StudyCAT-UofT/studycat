@@ -40,15 +40,7 @@ vi.mock('@/components/Tables', () => ({
 }))
 
 vi.mock('@/components/Modals', () => ({
-  EditQuizModal: ({
-    opened,
-    onClose,
-    isCreating,
-  }: {
-    opened: boolean
-    onClose: () => void
-    isCreating: boolean
-  }) =>
+  EditQuizModal: ({ opened, onClose, isCreating }: { opened: boolean; onClose: () => void; isCreating: boolean }) =>
     opened ? (
       <div data-testid="edit-quiz-modal">
         {isCreating ? 'Create Modal' : 'Edit Modal'}
@@ -74,9 +66,7 @@ describe('QuizzesPage', () => {
 
   it('renders quiz titles from API', async () => {
     server.use(
-      http.get('/api/quizzes', () =>
-        HttpResponse.json({ quizzes: [makeQuiz({ id: 'q-1', title: 'Quiz Alpha' })] })
-      )
+      http.get('/api/quizzes', () => HttpResponse.json({ quizzes: [makeQuiz({ id: 'q-1', title: 'Quiz Alpha' })] })),
     )
     renderWithProviders(<QuizzesPage />)
     await waitFor(() => {
@@ -102,9 +92,7 @@ describe('QuizzesPage', () => {
 
   it('edit button in table opens edit modal', async () => {
     server.use(
-      http.get('/api/quizzes', () =>
-        HttpResponse.json({ quizzes: [makeQuiz({ id: 'q-1', title: 'Quiz Alpha' })] })
-      )
+      http.get('/api/quizzes', () => HttpResponse.json({ quizzes: [makeQuiz({ id: 'q-1', title: 'Quiz Alpha' })] })),
     )
     const user = userEvent.setup()
     renderWithProviders(<QuizzesPage />)

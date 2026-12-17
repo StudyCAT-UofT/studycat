@@ -13,9 +13,7 @@ export const makeUser = (overrides: Partial<User> = {}): User => ({
   ...overrides,
 })
 
-export const makeCourseOffering = (
-  overrides: Partial<CourseOffering> = {}
-): CourseOffering => ({
+export const makeCourseOffering = (overrides: Partial<CourseOffering> = {}): CourseOffering => ({
   id: 'offering-1',
   display: 'CSC494 F24',
   course: { id: 'course-1', code: 'CSC494', title: 'Topics in Computer Science' },
@@ -64,9 +62,7 @@ export const makeFeedback = (overrides: Partial<Feedback> = {}): Feedback => ({
   ...overrides,
 })
 
-export const makeFeedbackData = (
-  overrides: Partial<FeedbackData> = {}
-): FeedbackData => ({
+export const makeFeedbackData = (overrides: Partial<FeedbackData> = {}): FeedbackData => ({
   attemptId: 'attempt-1',
   quizId: 'quiz-1',
   quizTitle: 'Test Quiz',
@@ -121,10 +117,7 @@ function AllProviders({ children }: { children: React.ReactNode }) {
  * at module level, then call makeDefaultAuthValue/makeDefaultCourseValue
  * in beforeEach to configure the mock return values.
  */
-export function renderWithProviders(
-  ui: React.ReactElement,
-  options?: Omit<RenderOptions, 'wrapper'>
-) {
+export function renderWithProviders(ui: React.ReactElement, options?: Omit<RenderOptions, 'wrapper'>) {
   return render(ui, { wrapper: AllProviders, ...options })
 }
 

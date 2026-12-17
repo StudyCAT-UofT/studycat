@@ -1,23 +1,23 @@
 .mantine-Pagination-control[data-active] {
-    background-color: #000 !important;
-    border-color: #000 !important;
+  background-color: #000 !important;
+  border-color: #000 !important;
 }
 
 .mantine-Divider-root {
-    --mantine-color-dimmed: #000;
+  --mantine-color-dimmed: #000;
 
-    border-color: #000 !important;
+  border-color: #000 !important;
 }
 
 .mantine-Checkbox-description {
-    color: #000 !important;
+  color: #000 !important;
 }
 
 .mantine-InputWrapper-required {
-    color: #BF1722 !important;
+  color: #bf1722 !important;
 }
 
 [data-disabled] .mantine-Radio-label {
-    color: black !important;
-    opacity: 1 !important;
+  color: black !important;
+  opacity: 1 !important;
 }

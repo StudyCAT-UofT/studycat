@@ -6,9 +6,7 @@ import { ModulePerformanceRadarChart } from './ModulePerformanceRadarChart'
 // ─── Module mocks ─────────────────────────────────────────────────────────────
 
 vi.mock('recharts', () => ({
-  RadarChart: ({ data }: { data: unknown[] }) => (
-    <div data-testid="radar-chart" data-chart={JSON.stringify(data)} />
-  ),
+  RadarChart: ({ data }: { data: unknown[] }) => <div data-testid="radar-chart" data-chart={JSON.stringify(data)} />,
   PolarGrid: () => null,
   PolarAngleAxis: () => null,
   PolarRadiusAxis: () => null,

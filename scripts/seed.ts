@@ -183,7 +183,7 @@ const main = async () => {
       irtA: 0.9,
       irtB: -0.8,
       irtC: 0.25,
-      ptBi: 0.70,
+      ptBi: 0.7,
       average: 0.65,
       attemptsCount: 140,
     },
@@ -200,7 +200,7 @@ const main = async () => {
       irtA: 1.1,
       irtB: 0.5,
       irtC: 0.2,
-      ptBi: 0.60,
+      ptBi: 0.6,
       average: 0.55,
       attemptsCount: 110,
     },
@@ -217,7 +217,7 @@ const main = async () => {
       irtA: 1.3,
       irtB: -0.3,
       irtC: 0.15,
-      ptBi: 0.80,
+      ptBi: 0.8,
       average: 0.75,
       attemptsCount: 130,
     },
@@ -236,7 +236,7 @@ const main = async () => {
       irtB: -0.6,
       irtC: 0.2,
       ptBi: 0.75,
-      average: 0.70,
+      average: 0.7,
       attemptsCount: 125,
     },
   })
@@ -253,7 +253,7 @@ const main = async () => {
       irtB: 0.2,
       irtC: 0.1,
       ptBi: 0.85,
-      average: 0.80,
+      average: 0.8,
       attemptsCount: 95,
     },
   })
@@ -286,7 +286,7 @@ const main = async () => {
       irtA: 1.6,
       irtB: 0.8,
       irtC: 0.05,
-      ptBi: 0.90,
+      ptBi: 0.9,
       average: 0.85,
       attemptsCount: 80,
     },
@@ -767,10 +767,10 @@ const main = async () => {
       userId: student1.id,
       offeringId: offering.id,
     },
-  });
+  })
 
   if (!student1Enrollment) {
-    throw new Error('Student1 enrollment not found');
+    throw new Error('Student1 enrollment not found')
   }
 
   // Create a completed attempt for student1
@@ -786,7 +786,20 @@ const main = async () => {
       scopeSnapshot: JSON.stringify({
         includedModuleIds: [module1.id, module2.id],
         includedBlooms: ['REMEMBER', 'UNDERSTAND', 'APPLY', 'ANALYZE', 'EVALUATE', 'CREATE'],
-        eligibleItemIds: [item1.id, item2.id, item3.id, item4.id, item5.id, item6.id, item7.id, item8.id, item9.id, item10.id, item11.id, item12.id],
+        eligibleItemIds: [
+          item1.id,
+          item2.id,
+          item3.id,
+          item4.id,
+          item5.id,
+          item6.id,
+          item7.id,
+          item8.id,
+          item9.id,
+          item10.id,
+          item11.id,
+          item12.id,
+        ],
       }),
       engineMasteryAtFinish: JSON.stringify({
         [module1.id]: 0.85,
@@ -1000,11 +1013,9 @@ const main = async () => {
       createdById: instructor.id,
       quizModules: {
         createMany: {
-          data: [
-            { moduleId: module2.id, masteryThreshold: 0.7 },
-          ],
+          data: [{ moduleId: module2.id, masteryThreshold: 0.7 }],
         },
-      }
+      },
     },
   })
 
@@ -1037,7 +1048,7 @@ const main = async () => {
             { moduleId: module2.id, masteryThreshold: 0.7 },
           ],
         },
-      }
+      },
     },
   })
 
@@ -1067,7 +1078,20 @@ const main = async () => {
       scopeSnapshot: JSON.stringify({
         includedModuleIds: [module1.id, module2.id],
         includedBlooms: ['REMEMBER', 'UNDERSTAND', 'APPLY', 'ANALYZE', 'EVALUATE', 'CREATE'],
-        eligibleItemIds: [item1.id, item2.id, item3.id, item4.id, item5.id, item6.id, item7.id, item8.id, item9.id, item10.id, item11.id, item12.id],
+        eligibleItemIds: [
+          item1.id,
+          item2.id,
+          item3.id,
+          item4.id,
+          item5.id,
+          item6.id,
+          item7.id,
+          item8.id,
+          item9.id,
+          item10.id,
+          item11.id,
+          item12.id,
+        ],
       }),
     },
   })
@@ -1205,7 +1229,20 @@ const main = async () => {
       scopeSnapshot: JSON.stringify({
         includedModuleIds: [module1.id, module2.id],
         includedBlooms: ['REMEMBER', 'UNDERSTAND', 'APPLY', 'ANALYZE', 'EVALUATE', 'CREATE'],
-        eligibleItemIds: [item1.id, item2.id, item3.id, item4.id, item5.id, item6.id, item7.id, item8.id, item9.id, item10.id, item11.id, item12.id],
+        eligibleItemIds: [
+          item1.id,
+          item2.id,
+          item3.id,
+          item4.id,
+          item5.id,
+          item6.id,
+          item7.id,
+          item8.id,
+          item9.id,
+          item10.id,
+          item11.id,
+          item12.id,
+        ],
       }),
     },
   })
@@ -1234,21 +1271,21 @@ const main = async () => {
     data: {
       code: 'CSC207',
       title: 'Software Design',
-    }
+    },
   })
 
   const course3 = await prisma.course.create({
     data: {
       code: 'CSC343',
       title: 'Introduction to Databases',
-    }
+    },
   })
 
   const course4 = await prisma.course.create({
     data: {
       code: 'CSC369',
       title: 'Operating Systems',
-    }
+    },
   })
 
   console.log('✅ Created additional courses')
@@ -1259,7 +1296,7 @@ const main = async () => {
       courseId: course2.id,
       termId: term.id,
       display: 'CSC207 - Fall 2024',
-    }
+    },
   })
 
   const offering3 = await prisma.courseOffering.create({
@@ -1267,7 +1304,7 @@ const main = async () => {
       courseId: course3.id,
       termId: term.id,
       display: 'CSC343 - Fall 2024',
-    }
+    },
   })
 
   const offering4 = await prisma.courseOffering.create({
@@ -1275,7 +1312,7 @@ const main = async () => {
       courseId: course4.id,
       termId: term.id,
       display: 'CSC369 - Fall 2024',
-    }
+    },
   })
 
   console.log('✅ Created additional course offerings')
@@ -1298,7 +1335,7 @@ const main = async () => {
         offeringId: offering4.id,
         offeringRole: 'INSTRUCTOR',
       },
-    ]
+    ],
   })
 
   console.log('✅ Enrolled instructor in additional courses')
@@ -1306,23 +1343,23 @@ const main = async () => {
   // Create modules for additional courses
   await Promise.all([
     prisma.module.create({
-      data: { offeringId: offering2.id, name: 'Design Patterns' }
+      data: { offeringId: offering2.id, name: 'Design Patterns' },
     }),
     prisma.module.create({
-      data: { offeringId: offering2.id, name: 'Object-Oriented Design' }
+      data: { offeringId: offering2.id, name: 'Object-Oriented Design' },
     }),
     prisma.module.create({
-      data: { offeringId: offering3.id, name: 'SQL Fundamentals' }
+      data: { offeringId: offering3.id, name: 'SQL Fundamentals' },
     }),
     prisma.module.create({
-      data: { offeringId: offering3.id, name: 'Database Normalization' }
+      data: { offeringId: offering3.id, name: 'Database Normalization' },
     }),
     prisma.module.create({
-      data: { offeringId: offering4.id, name: 'Process Management' }
+      data: { offeringId: offering4.id, name: 'Process Management' },
     }),
     prisma.module.create({
-      data: { offeringId: offering4.id, name: 'Memory Management' }
-    })
+      data: { offeringId: offering4.id, name: 'Memory Management' },
+    }),
   ])
 
   console.log('✅ Created modules for additional courses')
@@ -1355,7 +1392,7 @@ const main = async () => {
 }
 
 main()
-  .catch((e) => {
+  .catch(e => {
     console.error('❌ Seed failed:', e)
     process.exit(1)
   })

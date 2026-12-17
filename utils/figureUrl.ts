@@ -15,24 +15,24 @@ const HAS_EXTENSION = /\.[A-Za-z0-9]+$/
  * Anything else, such as placeholder text like "[none]", "none" or "N/A", returns null.
  */
 export function getDisplayableFigureUrl(value: string | null | undefined): string | null {
-    if (typeof value !== 'string') return null
-    const trimmed = value.trim()
-    if (trimmed.length === 0) return null
+  if (typeof value !== 'string') return null
+  const trimmed = value.trim()
+  if (trimmed.length === 0) return null
 
-    if (/^[a-z][a-z0-9+.-]*:/i.test(trimmed)) {
-        if (/^data:image\//i.test(trimmed)) return trimmed
-        try {
-            const url = new URL(trimmed)
-            return url.protocol === 'http:' || url.protocol === 'https:' ? trimmed : null
-        } catch {
-            return null
-        }
+  if (/^[a-z][a-z0-9+.-]*:/i.test(trimmed)) {
+    if (/^data:image\//i.test(trimmed)) return trimmed
+    try {
+      const url = new URL(trimmed)
+      return url.protocol === 'http:' || url.protocol === 'https:' ? trimmed : null
+    } catch {
+      return null
     }
+  }
 
-    if (trimmed.startsWith('/')) {
-        // Root-relative path, or a protocol-relative URL ("//host/fig.png")
-        return /\s/.test(trimmed) ? null : trimmed
-    }
+  if (trimmed.startsWith('/')) {
+    // Root-relative path, or a protocol-relative URL ("//host/fig.png")
+    return /\s/.test(trimmed) ? null : trimmed
+  }
 
-    return RELATIVE_PATH.test(trimmed) && HAS_EXTENSION.test(trimmed) ? trimmed : null
+  return RELATIVE_PATH.test(trimmed) && HAS_EXTENSION.test(trimmed) ? trimmed : null
 }

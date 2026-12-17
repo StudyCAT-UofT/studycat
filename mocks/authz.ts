@@ -21,7 +21,5 @@ export const requireRole = vi.fn(allowed)
 export const requireOfferingRole = vi.fn(allowed)
 export const requireCourseRole = vi.fn(allowed)
 
-export const unauthorizedResponse = () =>
-  NextResponse.json({ error: 'Authentication required' }, { status: 401 })
-export const forbiddenResponse = () =>
-  NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+export const unauthorizedResponse = () => NextResponse.json({ error: 'Authentication required' }, { status: 401 })
+export const forbiddenResponse = () => NextResponse.json({ error: 'Forbidden' }, { status: 403 })

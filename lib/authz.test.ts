@@ -12,15 +12,8 @@ vi.mock('@/lib/prisma', () => ({
 
 const { getSession } = await import('@/lib/auth')
 const { prisma } = await import('@/lib/prisma')
-const {
-  requireSession,
-  requireAdminUser,
-  requireRole,
-  requireOfferingRole,
-  requireCourseRole,
-  STAFF_ROLES,
-  ANY_ROLE,
-} = await import('./authz')
+const { requireSession, requireAdminUser, requireRole, requireOfferingRole, requireCourseRole, STAFF_ROLES, ANY_ROLE } =
+  await import('./authz')
 
 const SESSION = { userId: 'user-1', username: 'alice' }
 
@@ -31,13 +24,13 @@ const asUser = (isAdmin = false) => {
 
 /** Enrollments the user holds, as returned for an offering-scoped query. */
 const holdsOfferings = (...offeringIds: string[]) =>
-  vi.mocked(prisma.enrollment.findMany).mockResolvedValue(offeringIds.map((offeringId) => ({ offeringId })) as never)
+  vi.mocked(prisma.enrollment.findMany).mockResolvedValue(offeringIds.map(offeringId => ({ offeringId })) as never)
 
 /** Enrollments the user holds, as returned for a course-scoped query. */
 const holdsCourses = (...courseIds: string[]) =>
-  vi.mocked(prisma.enrollment.findMany).mockResolvedValue(
-    courseIds.map((courseId) => ({ offering: { courseId } })) as never,
-  )
+  vi
+    .mocked(prisma.enrollment.findMany)
+    .mockResolvedValue(courseIds.map(courseId => ({ offering: { courseId } })) as never)
 
 beforeEach(() => {
   vi.resetAllMocks()

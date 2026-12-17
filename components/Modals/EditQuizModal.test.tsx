@@ -24,13 +24,7 @@ describe('EditQuizModal', () => {
 
   it('shows "Create New Quiz" title in create mode', async () => {
     renderWithProviders(
-      <EditQuizModal
-        opened={true}
-        onClose={vi.fn()}
-        quiz={null}
-        isCreating={true}
-        onSave={vi.fn()}
-      />
+      <EditQuizModal opened={true} onClose={vi.fn()} quiz={null} isCreating={true} onSave={vi.fn()} />,
     )
 
     await waitFor(() => {
@@ -46,7 +40,7 @@ describe('EditQuizModal', () => {
         quiz={makeQuiz({ title: 'My Quiz' })}
         isCreating={false}
         onSave={vi.fn()}
-      />
+      />,
     )
 
     await waitFor(() => {
@@ -56,19 +50,11 @@ describe('EditQuizModal', () => {
 
   it('shows "Create Quiz" save button in create mode', async () => {
     renderWithProviders(
-      <EditQuizModal
-        opened={true}
-        onClose={vi.fn()}
-        quiz={null}
-        isCreating={true}
-        onSave={vi.fn()}
-      />
+      <EditQuizModal opened={true} onClose={vi.fn()} quiz={null} isCreating={true} onSave={vi.fn()} />,
     )
 
     await waitFor(() => {
-      expect(
-        screen.getByRole('button', { name: /Create Quiz/i })
-      ).toBeInTheDocument()
+      expect(screen.getByRole('button', { name: /Create Quiz/i })).toBeInTheDocument()
     })
   })
 
@@ -80,13 +66,11 @@ describe('EditQuizModal', () => {
         quiz={makeQuiz({ title: 'My Quiz' })}
         isCreating={false}
         onSave={vi.fn()}
-      />
+      />,
     )
 
     await waitFor(() => {
-      expect(
-        screen.getByRole('button', { name: /Save Changes/i })
-      ).toBeInTheDocument()
+      expect(screen.getByRole('button', { name: /Save Changes/i })).toBeInTheDocument()
     })
   })
 
@@ -98,7 +82,7 @@ describe('EditQuizModal', () => {
         quiz={makeQuiz({ title: 'My Quiz' })}
         isCreating={false}
         onSave={vi.fn()}
-      />
+      />,
     )
 
     await waitFor(() => {
@@ -109,19 +93,11 @@ describe('EditQuizModal', () => {
 
   it('shows error alert when title is empty and save clicked', async () => {
     renderWithProviders(
-      <EditQuizModal
-        opened={true}
-        onClose={vi.fn()}
-        quiz={null}
-        isCreating={true}
-        onSave={vi.fn()}
-      />
+      <EditQuizModal opened={true} onClose={vi.fn()} quiz={null} isCreating={true} onSave={vi.fn()} />,
     )
 
     await waitFor(() => {
-      expect(
-        screen.getByRole('button', { name: /Create Quiz/i })
-      ).toBeInTheDocument()
+      expect(screen.getByRole('button', { name: /Create Quiz/i })).toBeInTheDocument()
     })
 
     fireEvent.click(screen.getByRole('button', { name: /Create Quiz/i }))
@@ -136,24 +112,16 @@ describe('EditQuizModal', () => {
       http.get('/api/modules', () =>
         HttpResponse.json({
           modules: [{ id: 'module-1', name: 'Arrays' }],
-        })
-      )
+        }),
+      ),
     )
 
     renderWithProviders(
-      <EditQuizModal
-        opened={true}
-        onClose={vi.fn()}
-        quiz={null}
-        isCreating={true}
-        onSave={vi.fn()}
-      />
+      <EditQuizModal opened={true} onClose={vi.fn()} quiz={null} isCreating={true} onSave={vi.fn()} />,
     )
 
     await waitFor(() => {
-      expect(
-        screen.getByRole('button', { name: /Create Quiz/i })
-      ).toBeInTheDocument()
+      expect(screen.getByRole('button', { name: /Create Quiz/i })).toBeInTheDocument()
     })
 
     // Fill in the title so title validation passes
@@ -172,18 +140,14 @@ describe('EditQuizModal', () => {
 
   it('calls PUT /api/quizzes/:id in edit mode when modules are pre-loaded from quizModules', async () => {
     // Set up module data to return from /api/modules
-    server.use(
-      http.get('/api/modules', () =>
-        HttpResponse.json({ modules: [{ id: 'module-1', name: 'Arrays' }] })
-      )
-    )
+    server.use(http.get('/api/modules', () => HttpResponse.json({ modules: [{ id: 'module-1', name: 'Arrays' }] })))
 
     let capturedBody: Record<string, unknown> | null = null
     server.use(
       http.put('/api/quizzes/:id', async ({ request }) => {
-        capturedBody = await request.json() as Record<string, unknown>
+        capturedBody = (await request.json()) as Record<string, unknown>
         return HttpResponse.json({ id: 'quiz-1', title: 'My Quiz' })
-      })
+      }),
     )
 
     // Build a quiz whose quizModules will auto-populate the module selection
@@ -194,13 +158,7 @@ describe('EditQuizModal', () => {
     })
 
     renderWithProviders(
-      <EditQuizModal
-        opened={true}
-        onClose={vi.fn()}
-        quiz={quiz}
-        isCreating={false}
-        onSave={vi.fn()}
-      />
+      <EditQuizModal opened={true} onClose={vi.fn()} quiz={quiz} isCreating={false} onSave={vi.fn()} />,
     )
 
     // Wait for modules to load and form to auto-populate
@@ -219,11 +177,7 @@ describe('EditQuizModal', () => {
   })
 
   it('shows success alert after a successful PUT save', async () => {
-    server.use(
-      http.get('/api/modules', () =>
-        HttpResponse.json({ modules: [{ id: 'module-1', name: 'Arrays' }] })
-      )
-    )
+    server.use(http.get('/api/modules', () => HttpResponse.json({ modules: [{ id: 'module-1', name: 'Arrays' }] })))
 
     const quiz = makeQuiz({
       id: 'quiz-1',
@@ -232,18 +186,10 @@ describe('EditQuizModal', () => {
     })
 
     renderWithProviders(
-      <EditQuizModal
-        opened={true}
-        onClose={vi.fn()}
-        quiz={quiz}
-        isCreating={false}
-        onSave={vi.fn()}
-      />
+      <EditQuizModal opened={true} onClose={vi.fn()} quiz={quiz} isCreating={false} onSave={vi.fn()} />,
     )
 
-    await waitFor(() =>
-      expect(screen.getByRole('button', { name: /Save Changes/i })).toBeInTheDocument()
-    )
+    await waitFor(() => expect(screen.getByRole('button', { name: /Save Changes/i })).toBeInTheDocument())
 
     fireEvent.click(screen.getByRole('button', { name: /Save Changes/i }))
 
@@ -253,11 +199,7 @@ describe('EditQuizModal', () => {
   })
 
   it('calls onSave callback after a successful save', async () => {
-    server.use(
-      http.get('/api/modules', () =>
-        HttpResponse.json({ modules: [{ id: 'module-1', name: 'Arrays' }] })
-      )
-    )
+    server.use(http.get('/api/modules', () => HttpResponse.json({ modules: [{ id: 'module-1', name: 'Arrays' }] })))
 
     const onSave = vi.fn()
     const quiz = makeQuiz({
@@ -267,18 +209,10 @@ describe('EditQuizModal', () => {
     })
 
     renderWithProviders(
-      <EditQuizModal
-        opened={true}
-        onClose={vi.fn()}
-        quiz={quiz}
-        isCreating={false}
-        onSave={onSave}
-      />
+      <EditQuizModal opened={true} onClose={vi.fn()} quiz={quiz} isCreating={false} onSave={onSave} />,
     )
 
-    await waitFor(() =>
-      expect(screen.getByRole('button', { name: /Save Changes/i })).toBeInTheDocument()
-    )
+    await waitFor(() => expect(screen.getByRole('button', { name: /Save Changes/i })).toBeInTheDocument())
 
     fireEvent.click(screen.getByRole('button', { name: /Save Changes/i }))
 
@@ -289,12 +223,8 @@ describe('EditQuizModal', () => {
 
   it('shows error alert when API returns 500', async () => {
     server.use(
-      http.get('/api/modules', () =>
-        HttpResponse.json({ modules: [{ id: 'module-1', name: 'Arrays' }] })
-      ),
-      http.put('/api/quizzes/:id', () =>
-        HttpResponse.json({ error: 'Internal server error' }, { status: 500 })
-      )
+      http.get('/api/modules', () => HttpResponse.json({ modules: [{ id: 'module-1', name: 'Arrays' }] })),
+      http.put('/api/quizzes/:id', () => HttpResponse.json({ error: 'Internal server error' }, { status: 500 })),
     )
 
     const quiz = makeQuiz({
@@ -304,18 +234,10 @@ describe('EditQuizModal', () => {
     })
 
     renderWithProviders(
-      <EditQuizModal
-        opened={true}
-        onClose={vi.fn()}
-        quiz={quiz}
-        isCreating={false}
-        onSave={vi.fn()}
-      />
+      <EditQuizModal opened={true} onClose={vi.fn()} quiz={quiz} isCreating={false} onSave={vi.fn()} />,
     )
 
-    await waitFor(() =>
-      expect(screen.getByRole('button', { name: /Save Changes/i })).toBeInTheDocument()
-    )
+    await waitFor(() => expect(screen.getByRole('button', { name: /Save Changes/i })).toBeInTheDocument())
 
     fireEvent.click(screen.getByRole('button', { name: /Save Changes/i }))
 
@@ -325,11 +247,7 @@ describe('EditQuizModal', () => {
   })
 
   it('shows mastery threshold inputs when a module is selected via quizModules', async () => {
-    server.use(
-      http.get('/api/modules', () =>
-        HttpResponse.json({ modules: [{ id: 'module-1', name: 'Arrays' }] })
-      )
-    )
+    server.use(http.get('/api/modules', () => HttpResponse.json({ modules: [{ id: 'module-1', name: 'Arrays' }] })))
 
     const quiz = makeQuiz({
       id: 'quiz-1',
@@ -338,13 +256,7 @@ describe('EditQuizModal', () => {
     })
 
     renderWithProviders(
-      <EditQuizModal
-        opened={true}
-        onClose={vi.fn()}
-        quiz={quiz}
-        isCreating={false}
-        onSave={vi.fn()}
-      />
+      <EditQuizModal opened={true} onClose={vi.fn()} quiz={quiz} isCreating={false} onSave={vi.fn()} />,
     )
 
     // Once modules load, the threshold section should appear with the module name label

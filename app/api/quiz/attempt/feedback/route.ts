@@ -1,26 +1,23 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { prisma } from '@/lib/prisma';
-import { requireSession } from '@/lib/authz';
-import { thetaToPerformance } from '@/utils/thetaToPerformance';
-import type { FeedbackData, ModulePerformance, DetailedQuestionReview } from '@/types';
-import { logger } from '@/lib/logger';
-import { reviewQuestionsFor, toFeedbackLevel } from '@/lib/feedback-visibility';
+import { NextRequest, NextResponse } from 'next/server'
+import { prisma } from '@/lib/prisma'
+import { requireSession } from '@/lib/authz'
+import { thetaToPerformance } from '@/utils/thetaToPerformance'
+import type { FeedbackData, ModulePerformance, DetailedQuestionReview } from '@/types'
+import { logger } from '@/lib/logger'
+import { reviewQuestionsFor, toFeedbackLevel } from '@/lib/feedback-visibility'
 
 export const POST = async (request: NextRequest) => {
   try {
-    const auth = await requireSession();
-    if (!auth.ok) return auth.response;
-    const userId = auth.session.userId;
+    const auth = await requireSession()
+    if (!auth.ok) return auth.response
+    const userId = auth.session.userId
 
-    const body = await request.json();
-    const { attemptId } = body;
+    const body = await request.json()
+    const { attemptId } = body
 
     // Validate required fields
     if (!attemptId) {
-      return NextResponse.json(
-        { error: 'attemptId is required' },
-        { status: 400 }
-      );
+      return NextResponse.json({ error: 'attemptId is required' }, { status: 400 })
     }
 
     // Fetch attempt with all related data
@@ -36,9 +33,9 @@ export const POST = async (request: NextRequest) => {
             },
             quizModules: {
               include: {
-                module: true
-              }
-            }
+                module: true,
+              },
+            },
           },
         },
         enrollment: {
@@ -68,59 +65,54 @@ export const POST = async (request: NextRequest) => {
           },
         },
       },
-    });
+    })
 
     if (!attempt) {
-      return NextResponse.json(
-        { error: 'Attempt not found' },
-        { status: 404 }
-      );
+      return NextResponse.json({ error: 'Attempt not found' }, { status: 404 })
     }
 
     // Verify user owns this attempt
     if (attempt.enrollment.userId !== userId) {
-      return NextResponse.json(
-        { error: 'Unauthorized' },
-        { status: 403 }
-      );
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 403 })
     }
 
     // Calculate performance summary
-    const questionsAttempted = attempt.responses.length;
-    const questionsCorrect = attempt.responses.filter(r => r.isCorrect).length;
-    const questionsIncorrect = questionsAttempted - questionsCorrect;
-    const percentage = questionsAttempted > 0 
-      ? Math.round((questionsCorrect / questionsAttempted) * 100) 
-      : 0;
+    const questionsAttempted = attempt.responses.length
+    const questionsCorrect = attempt.responses.filter(r => r.isCorrect).length
+    const questionsIncorrect = questionsAttempted - questionsCorrect
+    const percentage = questionsAttempted > 0 ? Math.round((questionsCorrect / questionsAttempted) * 100) : 0
 
     // Calculate total time
-    const totalTimeMs = attempt.finishedAt 
+    const totalTimeMs = attempt.finishedAt
       ? new Date(attempt.finishedAt).getTime() - new Date(attempt.startedAt).getTime()
-      : Date.now() - new Date(attempt.startedAt).getTime();
+      : Date.now() - new Date(attempt.startedAt).getTime()
 
     // Build mastery threshold map from quizModules
-    const masteryThresholdMap = new Map<string, number>();
+    const masteryThresholdMap = new Map<string, number>()
     for (const quizModule of attempt.quiz.quizModules) {
-      masteryThresholdMap.set(quizModule.moduleId, quizModule.masteryThreshold);
+      masteryThresholdMap.set(quizModule.moduleId, quizModule.masteryThreshold)
     }
 
     // Get module IDs included in this quiz
-    const includedModuleIds = attempt.quiz.quizModules.map(qm => qm.moduleId) || [];
+    const includedModuleIds = attempt.quiz.quizModules.map(qm => qm.moduleId) || []
 
     // Build module performance data
-    const modulePerformanceMap = new Map<string, {
-      moduleId: string;
-      moduleName: string;
-      theta: number;
-      masteryThreshold: number;
-      questionsAttempted: number;
-      questionsCorrect: number;
-    }>();
+    const modulePerformanceMap = new Map<
+      string,
+      {
+        moduleId: string
+        moduleName: string
+        theta: number
+        masteryThreshold: number
+        questionsAttempted: number
+        questionsCorrect: number
+      }
+    >()
 
     // Initialize modules from quiz scope
     for (const moduleId of includedModuleIds) {
-      const m = attempt.quiz.offering.modules.find(m => m.id === moduleId);
-      const threshold = masteryThresholdMap.get(moduleId) ?? 0;
+      const m = attempt.quiz.offering.modules.find(m => m.id === moduleId)
+      const threshold = masteryThresholdMap.get(moduleId) ?? 0
       if (m) {
         modulePerformanceMap.set(moduleId, {
           moduleId: moduleId,
@@ -129,26 +121,26 @@ export const POST = async (request: NextRequest) => {
           masteryThreshold: threshold,
           questionsAttempted: 0,
           questionsCorrect: 0,
-        });
+        })
       }
     }
 
     // Add theta values from enrollment
     for (const theta of attempt.enrollment.thetas) {
       if (modulePerformanceMap.has(theta.moduleId)) {
-        const moduleData = modulePerformanceMap.get(theta.moduleId)!;
-        moduleData.theta = theta.value;
+        const moduleData = modulePerformanceMap.get(theta.moduleId)!
+        moduleData.theta = theta.value
       }
     }
 
     // Count questions per module from responses
     for (const response of attempt.responses) {
-      const moduleId = response.item.moduleId;
+      const moduleId = response.item.moduleId
       if (modulePerformanceMap.has(moduleId)) {
-        const moduleData = modulePerformanceMap.get(moduleId)!;
-        moduleData.questionsAttempted++;
+        const moduleData = modulePerformanceMap.get(moduleId)!
+        moduleData.questionsAttempted++
         if (response.isCorrect) {
-          moduleData.questionsCorrect++;
+          moduleData.questionsCorrect++
         }
       }
     }
@@ -157,7 +149,7 @@ export const POST = async (request: NextRequest) => {
     const modulePerformance: ModulePerformance[] = Array.from(modulePerformanceMap.values()).map(mod => {
       // If no questions were attempted in this module, still show performance based on overall theta
       // but mark it clearly in the UI
-      const performance = thetaToPerformance(mod.theta);
+      const performance = thetaToPerformance(mod.theta)
       return {
         moduleId: mod.moduleId,
         moduleName: mod.moduleName,
@@ -167,18 +159,18 @@ export const POST = async (request: NextRequest) => {
         performanceValue: performance.numericValue,
         questionsAttempted: mod.questionsAttempted,
         questionsCorrect: mod.questionsCorrect,
-      };
-    });
+      }
+    })
 
     // Build detailed question review
-    const optionLabels = ['A', 'B', 'C', 'D'] as const;
+    const optionLabels = ['A', 'B', 'C', 'D'] as const
     const questions: DetailedQuestionReview[] = attempt.responses.map((response, index) => {
-      const correctOption = response.item.options.find(opt => opt.isCorrect);
-      const correctAnswerIndex = correctOption 
-        ? optionLabels.indexOf(correctOption.label as typeof optionLabels[number])
-        : 0;
-      
-      const selectedAnswerIndex = optionLabels.indexOf(response.selectedLabel as typeof optionLabels[number]);
+      const correctOption = response.item.options.find(opt => opt.isCorrect)
+      const correctAnswerIndex = correctOption
+        ? optionLabels.indexOf(correctOption.label as (typeof optionLabels)[number])
+        : 0
+
+      const selectedAnswerIndex = optionLabels.indexOf(response.selectedLabel as (typeof optionLabels)[number])
 
       return {
         questionNumber: index + 1,
@@ -200,29 +192,29 @@ export const POST = async (request: NextRequest) => {
         })),
         answeredAt: response.answeredAt.toISOString(),
         responseTimeMs: response.responseTimeMs,
-      };
-    });
+      }
+    })
 
     // Determine if student can continue
-    let canContinue = false;
-    let continueReason: FeedbackData['continueReason'] = null;
+    let canContinue = false
+    let continueReason: FeedbackData['continueReason'] = null
 
     if (attempt.status === 'COMPLETED') {
-      canContinue = false;
-      continueReason = 'completed';
+      canContinue = false
+      continueReason = 'completed'
     } else if (questionsAttempted === 0) {
-      canContinue = true;
-      continueReason = 'not_started';
+      canContinue = true
+      continueReason = 'not_started'
     } else if (questionsAttempted < attempt.fixedLengthN) {
-      canContinue = true;
-      continueReason = 'in_progress';
+      canContinue = true
+      continueReason = 'in_progress'
     } else if (questionsAttempted >= attempt.fixedLengthN) {
       // Reached the fixed length - can continue since quizzes have no hard limit
-      canContinue = true;
-      continueReason = 'reached_limit';
+      canContinue = true
+      continueReason = 'reached_limit'
     }
 
-    const feedbackLevel = toFeedbackLevel(attempt.quiz.feedbackVisibility);
+    const feedbackLevel = toFeedbackLevel(attempt.quiz.feedbackVisibility)
     const feedbackData: FeedbackData = {
       attemptId: attempt.id,
       quizId: attempt.quizId,
@@ -242,16 +234,11 @@ export const POST = async (request: NextRequest) => {
       questions: reviewQuestionsFor(feedbackLevel, questions),
       canContinue,
       continueReason,
-    };
+    }
 
-    return NextResponse.json(feedbackData);
-
+    return NextResponse.json(feedbackData)
   } catch (error) {
-    logger.error({ err: error }, 'Error fetching attempt feedback');
-    return NextResponse.json(
-      { error: 'Internal server error' },
-      { status: 500 }
-    );
+    logger.error({ err: error }, 'Error fetching attempt feedback')
+    return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
   }
-};
-
+}

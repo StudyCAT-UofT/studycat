@@ -14,7 +14,7 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      test: ["CMD-SHELL", 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
       interval: 5s
       timeout: 5s
       retries: 20
@@ -141,7 +141,7 @@ services:
       - ldap_config:/etc/ldap/slapd.d
       # Mount the WHOLE folder to the prepopulate directory
       - ./shibboleth/ldap:/container/service/slapd/assets/config/bootstrap/ldif/custom
-    profiles: [ "shibboleth" ] # Only start with: docker compose --profile shibboleth up
+    profiles: ["shibboleth"] # Only start with: docker compose --profile shibboleth up
     restart: unless-stopped
 
   # One-off service to initialize the Shibboleth IdP configuration (run once before first build)
@@ -165,7 +165,7 @@ services:
       JETTY_BROWSER_SSL_KEYSTORE_PASSWORD: abc123
       JETTY_BACKCHANNEL_SSL_KEYSTORE_PASSWORD: abc123
       JETTY_MAX_HEAP: 1024m
-    profiles: [ "shibboleth" ] # Only start with: docker compose --profile shibboleth up
+    profiles: ["shibboleth"] # Only start with: docker compose --profile shibboleth up
     depends_on:
       - ldap
     restart: unless-stopped
@@ -190,7 +190,7 @@ services:
       SUPPORT_EMAIL: admin@studycat.local
       SHIB_METADATA_BACKUP_URL: https://idp.studycat.local:4443/idp/shibboleth
       SHIB_DOWNLOAD_METADATA: "false" # Use local metadata file instead
-    profiles: [ "shibboleth" ] # Only start with: docker compose --profile shibboleth up
+    profiles: ["shibboleth"] # Only start with: docker compose --profile shibboleth up
     depends_on:
       - idp
     restart: unless-stopped

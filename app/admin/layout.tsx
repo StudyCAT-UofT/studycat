@@ -3,11 +3,7 @@ import { redirect } from 'next/navigation'
 import { getSession, requireAdmin } from '@/lib/auth'
 import { AdminShell } from '@/components/Admin/AdminShell'
 
-export default async function AdminLayout({
-  children,
-}: {
-  children: ReactNode
-}) {
+export default async function AdminLayout({ children }: { children: ReactNode }) {
   const session = await getSession()
 
   if (!session) {
@@ -30,9 +26,5 @@ export default async function AdminLayout({
     { label: 'Enrollments', href: '/admin/enrollments' },
   ]
 
-  return (
-    <AdminShell links={links}>
-      {children}
-    </AdminShell>
-  )
+  return <AdminShell links={links}>{children}</AdminShell>
 }

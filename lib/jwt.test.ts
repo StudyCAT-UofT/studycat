@@ -1,7 +1,14 @@
 // @vitest-environment node
 import { describe, it, expect, vi, afterEach } from 'vitest'
 import jwt from 'jsonwebtoken'
-import { getJwtSecret, getSessionLifetimeSeconds, jwtSecretProblem, signToken, verifyToken, deriveSigningKey } from './jwt'
+import {
+  getJwtSecret,
+  getSessionLifetimeSeconds,
+  jwtSecretProblem,
+  signToken,
+  verifyToken,
+  deriveSigningKey,
+} from './jwt'
 
 const STRONG = 'k3Jq9vX2mP7rT4wZ8yB1nC6dF0gH5jL2sA9eQ3uV'
 
@@ -26,7 +33,7 @@ describe('jwtSecretProblem', () => {
 })
 
 describe('getJwtSecret in production', () => {
-  it.each([undefined, '', 'change-me-to-a-long-random-string', 'short'])('throws for %j', (secret) => {
+  it.each([undefined, '', 'change-me-to-a-long-random-string', 'short'])('throws for %j', secret => {
     vi.stubEnv('NODE_ENV', 'production')
     vi.stubEnv('JWT_SECRET', secret as string)
     expect(() => getJwtSecret()).toThrow(/JWT_SECRET/)
@@ -99,7 +106,7 @@ describe('session lifetime', () => {
     expect(lifetimeOf(signToken({ userId: 'u1', username: 'alice' }))).toBe(3600)
   })
 
-  it.each(['24h', '0', '-60', '1.5', ' 3600', 'abc'])('refuses to sign with SESSION_LIFETIME_SECONDS=%j', (value) => {
+  it.each(['24h', '0', '-60', '1.5', ' 3600', 'abc'])('refuses to sign with SESSION_LIFETIME_SECONDS=%j', value => {
     vi.stubEnv('SESSION_LIFETIME_SECONDS', value)
     expect(() => getSessionLifetimeSeconds()).toThrow(/SESSION_LIFETIME_SECONDS must be a positive whole number/)
     expect(() => signToken({ userId: 'u1', username: 'alice' })).toThrow(/SESSION_LIFETIME_SECONDS/)

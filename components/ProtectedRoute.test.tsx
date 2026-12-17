@@ -23,27 +23,21 @@ vi.mock('next/navigation', () => ({
 
 // Mock AuthenticatedLayout
 vi.mock('./AuthenticatedLayout', () => ({
-    AuthenticatedLayout: ({ children }: { children: React.ReactNode }) => (
-        <div data-testid="authenticated-layout">{children}</div>
-    ),
+  AuthenticatedLayout: ({ children }: { children: React.ReactNode }) => (
+    <div data-testid="authenticated-layout">{children}</div>
+  ),
 }))
 
 // Mock Mantine components
 vi.mock('@mantine/core', async () => {
-    const actual = await vi.importActual('@mantine/core')
-    return {
-        ...actual,
-        Container: ({ children }: { children: React.ReactNode }) => (
-            <div data-testid="container">{children}</div>
-        ),
-        Stack: ({ children }: { children: React.ReactNode }) => (
-            <div data-testid="stack">{children}</div>
-        ),
-        Center: ({ children }: { children: React.ReactNode }) => (
-            <div data-testid="center">{children}</div>
-        ),
-        Loader: () => <div data-testid="loader">Loading...</div>,
-    }
+  const actual = await vi.importActual('@mantine/core')
+  return {
+    ...actual,
+    Container: ({ children }: { children: React.ReactNode }) => <div data-testid="container">{children}</div>,
+    Stack: ({ children }: { children: React.ReactNode }) => <div data-testid="stack">{children}</div>,
+    Center: ({ children }: { children: React.ReactNode }) => <div data-testid="center">{children}</div>,
+    Loader: () => <div data-testid="loader">Loading...</div>,
+  }
 })
 
 describe('ProtectedRoute', () => {
@@ -63,7 +57,7 @@ describe('ProtectedRoute', () => {
         <ProtectedRoute>
           <div data-testid="protected-content">Protected Content</div>
         </ProtectedRoute>
-      </AuthProvider>
+      </AuthProvider>,
     )
 
     expect(screen.getByTestId('authenticated-layout')).toBeInTheDocument()
@@ -83,7 +77,7 @@ describe('ProtectedRoute', () => {
         <ProtectedRoute>
           <div>Content</div>
         </ProtectedRoute>
-      </AuthProvider>
+      </AuthProvider>,
     )
 
     expect(screen.getByTestId('loader')).toBeInTheDocument()
@@ -102,7 +96,7 @@ describe('ProtectedRoute', () => {
         <ProtectedRoute>
           <div>Content</div>
         </ProtectedRoute>
-      </AuthProvider>
+      </AuthProvider>,
     )
 
     expect(screen.getByTestId('loader')).toBeInTheDocument() // Shows loader while redirecting
@@ -124,7 +118,7 @@ describe('ProtectedRoute', () => {
         <ProtectedRoute fallback={customFallback}>
           <div>Content</div>
         </ProtectedRoute>
-      </AuthProvider>
+      </AuthProvider>,
     )
 
     expect(screen.getByTestId('custom-fallback')).toBeInTheDocument()
@@ -144,7 +138,7 @@ describe('ProtectedRoute', () => {
         <ProtectedRoute>
           <div>Content</div>
         </ProtectedRoute>
-      </AuthProvider>
+      </AuthProvider>,
     )
 
     expect(screen.getByTestId('loader')).toBeInTheDocument()
@@ -152,4 +146,3 @@ describe('ProtectedRoute', () => {
     expect(mockReplace).toHaveBeenCalledWith('/login')
   })
 })
-

@@ -26,11 +26,9 @@ type Denied = { ok: false; response: NextResponse }
 type SessionResult = { ok: true; session: UserSession } | Denied
 type RoleResult = { ok: true; session: UserSession; isAdmin: boolean } | Denied
 
-export const unauthorizedResponse = () =>
-  NextResponse.json({ error: 'Authentication required' }, { status: 401 })
+export const unauthorizedResponse = () => NextResponse.json({ error: 'Authentication required' }, { status: 401 })
 
-export const forbiddenResponse = () =>
-  NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+export const forbiddenResponse = () => NextResponse.json({ error: 'Forbidden' }, { status: 403 })
 
 const deny = (response: NextResponse): Denied => ({ ok: false, response })
 
@@ -77,8 +75,8 @@ export async function requireRole(
       where: { userId, offeringId: { in: offeringIds }, offeringRole: { in: [...roles] } },
       select: { offeringId: true },
     })
-    const covered = new Set(enrollments.map((e) => e.offeringId))
-    allowed = offeringIds.every((id) => covered.has(id))
+    const covered = new Set(enrollments.map(e => e.offeringId))
+    allowed = offeringIds.every(id => covered.has(id))
   }
 
   if (allowed && courseIds.length > 0) {
@@ -86,8 +84,8 @@ export async function requireRole(
       where: { userId, offeringRole: { in: [...roles] }, offering: { courseId: { in: courseIds } } },
       select: { offering: { select: { courseId: true } } },
     })
-    const covered = new Set(enrollments.map((e) => e.offering.courseId))
-    allowed = courseIds.every((id) => covered.has(id))
+    const covered = new Set(enrollments.map(e => e.offering.courseId))
+    allowed = courseIds.every(id => covered.has(id))
   }
 
   if (allowed) return { ok: true, session: auth.session, isAdmin: false }

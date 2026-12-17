@@ -56,7 +56,7 @@ describe('RoleBasedRoute', () => {
         <RoleBasedRoute permissions={{ requireRoles: ['INSTRUCTOR'] }}>
           <div data-testid="protected-content">Protected Content</div>
         </RoleBasedRoute>
-      </CourseProvider>
+      </CourseProvider>,
     )
 
     expect(screen.getByTestId('protected-content')).toBeInTheDocument()
@@ -74,7 +74,7 @@ describe('RoleBasedRoute', () => {
         <RoleBasedRoute permissions={{ requireAnyRole: ['INSTRUCTOR', 'TA'] }}>
           <div data-testid="protected-content">Protected Content</div>
         </RoleBasedRoute>
-      </CourseProvider>
+      </CourseProvider>,
     )
 
     expect(screen.getByTestId('protected-content')).toBeInTheDocument()
@@ -91,7 +91,7 @@ describe('RoleBasedRoute', () => {
         <RoleBasedRoute permissions={{ requireRoles: ['INSTRUCTOR'] }}>
           <div>Content</div>
         </RoleBasedRoute>
-      </CourseProvider>
+      </CourseProvider>,
     )
 
     expect(screen.getByTestId('loader')).toBeInTheDocument()
@@ -109,7 +109,7 @@ describe('RoleBasedRoute', () => {
         <RoleBasedRoute permissions={{ requireRoles: ['INSTRUCTOR'] }}>
           <div>Content</div>
         </RoleBasedRoute>
-      </CourseProvider>
+      </CourseProvider>,
     )
 
     expect(screen.getByText('Access Denied')).toBeInTheDocument()
@@ -131,7 +131,7 @@ describe('RoleBasedRoute', () => {
         >
           <div>Content</div>
         </RoleBasedRoute>
-      </CourseProvider>
+      </CourseProvider>,
     )
 
     expect(screen.getByText('Custom unauthorized message')).toBeInTheDocument()
@@ -150,7 +150,7 @@ describe('RoleBasedRoute', () => {
         <RoleBasedRoute permissions={{ requireRoles: ['INSTRUCTOR'] }} fallback={customFallback}>
           <div>Content</div>
         </RoleBasedRoute>
-      </CourseProvider>
+      </CourseProvider>,
     )
 
     expect(screen.getByTestId('custom-fallback')).toBeInTheDocument()
@@ -168,7 +168,7 @@ describe('RoleBasedRoute', () => {
         <RoleBasedRoute permissions={{ requireRoles: ['INSTRUCTOR'] }} redirectTo="/dashboard">
           <div>Content</div>
         </RoleBasedRoute>
-      </CourseProvider>
+      </CourseProvider>,
     )
 
     await waitFor(() => {
@@ -187,7 +187,7 @@ describe('RoleBasedRoute', () => {
         <RoleBasedRoute permissions={{ requireRoles: ['INSTRUCTOR'] }}>
           <div>Content</div>
         </RoleBasedRoute>
-      </CourseProvider>
+      </CourseProvider>,
     )
 
     expect(screen.getByText('Access Denied')).toBeInTheDocument()
@@ -204,7 +204,7 @@ describe('RoleBasedRoute', () => {
         <RoleBasedRoute permissions={{ requireAnyRole: ['INSTRUCTOR', 'TA'] }}>
           <div>Content</div>
         </RoleBasedRoute>
-      </CourseProvider>
+      </CourseProvider>,
     )
 
     expect(screen.getByText(/This page is only accessible to instructor or ta/i)).toBeInTheDocument()
@@ -221,10 +221,9 @@ describe('RoleBasedRoute', () => {
         <RoleBasedRoute permissions={{ requireRoles: ['INSTRUCTOR', 'TA'] }}>
           <div>Content</div>
         </RoleBasedRoute>
-      </CourseProvider>
+      </CourseProvider>,
     )
 
     expect(screen.getByText(/This page requires instructor and ta access/i)).toBeInTheDocument()
   })
 })
-

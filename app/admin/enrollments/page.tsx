@@ -23,10 +23,7 @@ export default function EnrollmentPage() {
   const [newRole, setNewRole] = useState<string | null>('STUDENT')
 
   async function fetchData() {
-    const [offeringsRes, usersRes] = await Promise.all([
-      fetch('/api/admin/offerings'),
-      fetch('/api/admin/users'),
-    ])
+    const [offeringsRes, usersRes] = await Promise.all([fetch('/api/admin/offerings'), fetch('/api/admin/users')])
     setOfferings((await offeringsRes.json()).offerings || [])
     setUsers((await usersRes.json()).users || [])
   }
@@ -64,7 +61,7 @@ export default function EnrollmentPage() {
     })
     const data = await res.json()
     if (res.ok) {
-      const enrolledUser = users.find((u) => u.id === newUserId)
+      const enrolledUser = users.find(u => u.id === newUserId)
       notifications.show({
         title: 'Enrollment created',
         message: `${enrolledUser?.username} was enrolled as ${newRole}.`,
@@ -105,11 +102,15 @@ export default function EnrollmentPage() {
     }
   }
 
-  useEffect(() => { fetchData() }, [])
+  useEffect(() => {
+    fetchData()
+  }, [])
 
   return (
     <div>
-      <Title order={1} mb="lg">Manage Enrollments</Title>
+      <Title order={1} mb="lg">
+        Manage Enrollments
+      </Title>
 
       <Paper withBorder p="lg" radius="md" mb="lg">
         <Stack>
@@ -117,32 +118,33 @@ export default function EnrollmentPage() {
             placeholder="Select Course Offering"
             value={selectedOfferingId}
             onChange={setSelectedOfferingId}
-            data={offerings.map((o) => ({ value: o.id, label: o.display }))}
+            data={offerings.map(o => ({ value: o.id, label: o.display }))}
             label="Select Course Offering"
           />
-          <Button onClick={fetchEnrollments} w="fit-content" color="dark">Load Enrollments</Button>
+          <Button onClick={fetchEnrollments} w="fit-content" color="dark">
+            Load Enrollments
+          </Button>
         </Stack>
       </Paper>
 
       {selectedOfferingId && (
         <Paper withBorder p="lg" radius="md" mb="xl">
-          <Title order={2} mb="md">Add Enrollment</Title>
+          <Title order={2} mb="md">
+            Add Enrollment
+          </Title>
           <Stack>
             <Select
               placeholder="Select User"
               value={newUserId}
               onChange={setNewUserId}
-              data={users.map((u) => ({ value: u.id, label: u.username }))}
+              data={users.map(u => ({ value: u.id, label: u.username }))}
               searchable
               label="Select User"
             />
-            <Select
-              value={newRole}
-              onChange={setNewRole}
-              data={['STUDENT', 'INSTRUCTOR', 'TA']}
-              label="Select Role"
-            />
-            <Button onClick={createEnrollment} color="green" variant="light" w="fit-content">Assign</Button>
+            <Select value={newRole} onChange={setNewRole} data={['STUDENT', 'INSTRUCTOR', 'TA']} label="Select Role" />
+            <Button onClick={createEnrollment} color="green" variant="light" w="fit-content">
+              Assign
+            </Button>
           </Stack>
         </Paper>
       )}
@@ -151,12 +153,11 @@ export default function EnrollmentPage() {
 
       {!loading && enrollments.length > 0 && (
         <Stack gap="sm">
-          {enrollments.map((e) => (
+          {enrollments.map(e => (
             <Paper key={e.userId} withBorder p="sm" radius="md">
               <Group justify="space-between">
                 <Text>
-                  {e.user.username}{' '}
-                  <Text span>({e.offeringRole})</Text>
+                  {e.user.username} <Text span>({e.offeringRole})</Text>
                 </Text>
                 <Button color="red" variant="light" size="xs" onClick={() => deleteEnrollment(e.userId)}>
                   Remove

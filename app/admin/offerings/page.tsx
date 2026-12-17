@@ -1,9 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import {
-  Title, Select, TextInput, Button, Paper, Stack, Group, Text
-} from '@mantine/core'
+import { Title, Select, TextInput, Button, Paper, Stack, Group, Text } from '@mantine/core'
 
 type Course = { id: string; code: string }
 type Term = { id: string; name: string }
@@ -43,11 +41,15 @@ export default function OfferingsPage() {
     fetchAll()
   }
 
-  useEffect(() => { fetchAll() }, [])
+  useEffect(() => {
+    fetchAll()
+  }, [])
 
   return (
     <div>
-      <Title order={1} mb="lg">Course Offerings</Title>
+      <Title order={1} mb="lg">
+        Course Offerings
+      </Title>
 
       <Paper withBorder p="lg" radius="md" mb="xl">
         <Stack>
@@ -55,20 +57,20 @@ export default function OfferingsPage() {
             placeholder="Select Course"
             value={courseId}
             onChange={setCourseId}
-            data={courses.map((c) => ({ value: c.id, label: c.code }))}
+            data={courses.map(c => ({ value: c.id, label: c.code }))}
             label="Select Course"
           />
           <Select
             placeholder="Select Term"
             value={termId}
             onChange={setTermId}
-            data={terms.map((t) => ({ value: t.id, label: t.name }))}
+            data={terms.map(t => ({ value: t.id, label: t.name }))}
             label="Select Term"
           />
           <TextInput
             placeholder="Display Name"
             value={display}
-            onChange={(e) => setDisplay(e.target.value)}
+            onChange={e => setDisplay(e.target.value)}
             label="Display Name"
           />
           <Button onClick={createOffering} w="fit-content" color="dark">
@@ -78,7 +80,7 @@ export default function OfferingsPage() {
       </Paper>
 
       <Stack gap="sm">
-        {offerings.map((o) => (
+        {offerings.map(o => (
           <Paper key={o.id} withBorder p="sm" radius="md">
             <Group>
               <Text fw={600}>{o.display}</Text>

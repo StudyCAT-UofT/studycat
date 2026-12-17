@@ -40,25 +40,25 @@ export async function GET(request: Request) {
     const items = await prisma.item.findMany({
       where: {
         courseId,
-        ...(includeInactive ? {} : { active: true }) // Only filter by active unless includeInactive is true
+        ...(includeInactive ? {} : { active: true }), // Only filter by active unless includeInactive is true
       },
       include: {
         // Include all answer options for each question
         options: {
-          orderBy: { label: 'asc' } // Sort options alphabetically by label
+          orderBy: { label: 'asc' }, // Sort options alphabetically by label
         },
         // Include module information
         module: {
           select: {
             id: true,
-            name: true
-          }
-        }
+            name: true,
+          },
+        },
       },
       orderBy: [
         { module: { name: 'asc' } }, // Group by module name first
-        { externalQuestionId: 'asc' } // Then by question ID within each module
-      ]
+        { externalQuestionId: 'asc' }, // Then by question ID within each module
+      ],
     })
 
     return NextResponse.json({ items })
@@ -99,21 +99,12 @@ export async function POST(request: Request) {
     const body = await request.json()
 
     // Validate required fields
-    const {
-      courseId,
-      externalQuestionId,
-      moduleId,
-      bloom,
-      stem,
-      reference,
-      figureUrl,
-      options
-    } = body
+    const { courseId, externalQuestionId, moduleId, bloom, stem, reference, figureUrl, options } = body
 
     if (!courseId || !externalQuestionId || !moduleId || !bloom || !stem || !options) {
       return NextResponse.json(
         { error: 'Missing required fields: courseId, externalQuestionId, moduleId, bloom, stem, options' },
-        { status: 400 }
+        { status: 400 },
       )
     }
 
@@ -122,30 +113,21 @@ export async function POST(request: Request) {
 
     // Validate bloom category
     if (!bloomCategories.includes(bloom as BloomCategory)) {
-      return NextResponse.json(
-        { error: 'Invalid bloom category' },
-        { status: 400 }
-      );
+      return NextResponse.json({ error: 'Invalid bloom category' }, { status: 400 })
     }
 
     // Validate options
     if (!Array.isArray(options) || options.length === 0) {
-      return NextResponse.json(
-        { error: 'Options must be a non-empty array' },
-        { status: 400 }
-      )
+      return NextResponse.json({ error: 'Options must be a non-empty array' }, { status: 400 })
     }
 
     // Check if course exists
     const course = await prisma.course.findUnique({
-      where: { id: courseId }
+      where: { id: courseId },
     })
 
     if (!course) {
-      return NextResponse.json(
-        { error: 'Course not found' },
-        { status: 404 }
-      )
+      return NextResponse.json({ error: 'Course not found' }, { status: 404 })
     }
 
     // Check if module exists and belongs to a course offering for this course
@@ -153,50 +135,38 @@ export async function POST(request: Request) {
       where: {
         id: moduleId,
         offering: {
-          courseId: courseId
-        }
-      }
+          courseId: courseId,
+        },
+      },
     })
 
     if (!existingModule) {
-      return NextResponse.json(
-        { error: 'Module not found or does not belong to this course' },
-        { status: 404 }
-      )
+      return NextResponse.json({ error: 'Module not found or does not belong to this course' }, { status: 404 })
     }
 
     // Check for duplicate externalQuestionId within the same course
     const duplicateItem = await prisma.item.findFirst({
       where: {
         courseId,
-        externalQuestionId
-      }
+        externalQuestionId,
+      },
     })
 
     if (duplicateItem) {
-      return NextResponse.json(
-        { error: 'A question with this ID already exists in this course' },
-        { status: 400 }
-      )
+      return NextResponse.json({ error: 'A question with this ID already exists in this course' }, { status: 400 })
     }
 
     // Validate that at least one option is marked as correct
     const correctOptions = options.filter(opt => opt.isCorrect)
     if (correctOptions.length === 0) {
-      return NextResponse.json(
-        { error: 'At least one option must be marked as correct' },
-        { status: 400 }
-      )
+      return NextResponse.json({ error: 'At least one option must be marked as correct' }, { status: 400 })
     }
 
     // Validate option labels are unique
     const optionLabels = options.map(opt => opt.label)
     const uniqueLabels = new Set(optionLabels)
     if (optionLabels.length !== uniqueLabels.size) {
-      return NextResponse.json(
-        { error: 'Option labels must be unique' },
-        { status: 400 }
-      )
+      return NextResponse.json({ error: 'Option labels must be unique' }, { status: 400 })
     }
 
     // Validate option text content is unique (no duplicate answer options)
@@ -205,13 +175,13 @@ export async function POST(request: Request) {
     if (optionTexts.length !== uniqueTexts.size) {
       return NextResponse.json(
         { error: 'Answer options must be unique - no duplicate text content allowed' },
-        { status: 400 }
+        { status: 400 },
       )
     }
 
     const irtC = options.filter(opt => opt.isCorrect).length / options.length
     // Use a transaction to create the item and its options
-    const newItem = await prisma.$transaction(async (tx) => {
+    const newItem = await prisma.$transaction(async tx => {
       // Create the item
       const item = await tx.item.create({
         data: {
@@ -226,8 +196,8 @@ export async function POST(request: Request) {
           // Set default IRT parameters
           irtA: 1.0,
           irtB: 0.0,
-          irtC
-        }
+          irtC,
+        },
       })
 
       // Create options
@@ -239,10 +209,10 @@ export async function POST(request: Request) {
               label: option.label,
               text: option.text,
               justification: option.justification || null,
-              isCorrect: option.isCorrect
-            }
-          })
-        )
+              isCorrect: option.isCorrect,
+            },
+          }),
+        ),
       )
 
       return { ...item, options: newOptions }
@@ -251,10 +221,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ item: newItem }, { status: 201 })
   } catch (error) {
     logger.error({ err: error }, 'Failed to create item')
-    return NextResponse.json(
-      { error: 'Failed to create item' },
-      { status: 500 }
-    )
+    return NextResponse.json({ error: 'Failed to create item' }, { status: 500 })
   }
 }
 
@@ -278,24 +245,15 @@ export async function PATCH(request: Request) {
     const { ids, active } = body
 
     if (!ids || !Array.isArray(ids) || ids.length === 0) {
-      return NextResponse.json(
-        { error: 'ids must be a non-empty array' },
-        { status: 400 }
-      )
+      return NextResponse.json({ error: 'ids must be a non-empty array' }, { status: 400 })
     }
 
     if (typeof active !== 'boolean') {
-      return NextResponse.json(
-        { error: 'active must be a boolean' },
-        { status: 400 }
-      )
+      return NextResponse.json({ error: 'active must be a boolean' }, { status: 400 })
     }
 
     if (!ids.every((id: unknown) => typeof id === 'string')) {
-      return NextResponse.json(
-        { error: 'All ids must be strings' },
-        { status: 400 }
-      )
+      return NextResponse.json({ error: 'All ids must be strings' }, { status: 400 })
     }
 
     const auth = await authorizeItems(ids)
@@ -303,19 +261,16 @@ export async function PATCH(request: Request) {
 
     const result = await prisma.item.updateMany({
       where: { id: { in: ids } },
-      data: { active }
+      data: { active },
     })
 
     return NextResponse.json({
       message: `Successfully ${active ? 'activated' : 'deactivated'} ${result.count} item(s)`,
-      count: result.count
+      count: result.count,
     })
   } catch (error) {
     logger.error({ err: error }, 'Failed to update items')
-    return NextResponse.json(
-      { error: 'Failed to update items' },
-      { status: 500 }
-    )
+    return NextResponse.json({ error: 'Failed to update items' }, { status: 500 })
   }
 }
 
@@ -339,18 +294,12 @@ export async function DELETE(request: Request) {
 
     // Validate required fields
     if (!ids || !Array.isArray(ids) || ids.length === 0) {
-      return NextResponse.json(
-        { error: 'ids must be a non-empty array' },
-        { status: 400 }
-      )
+      return NextResponse.json({ error: 'ids must be a non-empty array' }, { status: 400 })
     }
 
     // Validate that all IDs are strings
     if (!ids.every(id => typeof id === 'string')) {
-      return NextResponse.json(
-        { error: 'All ids must be strings' },
-        { status: 400 }
-      )
+      return NextResponse.json({ error: 'All ids must be strings' }, { status: 400 })
     }
 
     const auth = await authorizeItems(ids)
@@ -358,18 +307,15 @@ export async function DELETE(request: Request) {
 
     // Delete the items (options will be automatically deleted due to onDelete: Cascade)
     const result = await prisma.item.deleteMany({
-      where: { id: { in: ids } }
+      where: { id: { in: ids } },
     })
 
     return NextResponse.json({
-      message: `Successfully deleted ${result.count} item(s)`
+      message: `Successfully deleted ${result.count} item(s)`,
     })
   } catch (error) {
     logger.error({ err: error }, 'Failed to delete items')
-    return NextResponse.json(
-      { error: 'Failed to delete items' },
-      { status: 500 }
-    )
+    return NextResponse.json({ error: 'Failed to delete items' }, { status: 500 })
   }
 }
 
@@ -382,7 +328,10 @@ async function authorizeItems(ids: string[]) {
     select: { id: true, courseId: true },
   })
   if (items.length !== new Set(ids).size) {
-    return { ok: false as const, response: NextResponse.json({ error: 'One or more items not found' }, { status: 404 }) }
+    return {
+      ok: false as const,
+      response: NextResponse.json({ error: 'One or more items not found' }, { status: 404 }),
+    }
   }
-  return requireRole({ courseIds: items.map((item) => item.courseId) }, STAFF_ROLES)
+  return requireRole({ courseIds: items.map(item => item.courseId) }, STAFF_ROLES)
 }

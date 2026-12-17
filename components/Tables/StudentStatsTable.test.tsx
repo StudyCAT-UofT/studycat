@@ -19,14 +19,13 @@ vi.mock('mantine-datatable', () => ({
   }) => {
     if (error) return <div data-testid="table-error">{error}</div>
     if (fetching) return <div data-testid="table-loading">Loading...</div>
-    if (!records || records.length === 0)
-      return <div data-testid="table-empty">{noRecordsText}</div>
+    if (!records || records.length === 0) return <div data-testid="table-empty">{noRecordsText}</div>
     return (
       <table data-testid="data-table">
         <tbody>
-          {records.map((record) => (
+          {records.map(record => (
             <tr key={record.id as string} data-testid={`row-${record.id}`}>
-              {columns.map((col) => (
+              {columns.map(col => (
                 <td key={col.accessor} data-col={col.accessor}>
                   {col.render ? col.render(record) : String(record[col.accessor] ?? '')}
                 </td>
@@ -61,31 +60,23 @@ describe('StudentStatsTable', () => {
   })
 
   it('returns null when attempts is empty', () => {
-    renderWithProviders(
-      <StudentStatsTable attempts={[]} />
-    )
+    renderWithProviders(<StudentStatsTable attempts={[]} />)
     expect(screen.queryByText('Student Performance Summary')).not.toBeInTheDocument()
     expect(screen.queryByTestId('data-table')).not.toBeInTheDocument()
   })
 
   it('renders "Student Performance Summary" title when attempts exist', () => {
-    renderWithProviders(
-      <StudentStatsTable attempts={[highScoreAttempt]} />
-    )
+    renderWithProviders(<StudentStatsTable attempts={[highScoreAttempt]} />)
     expect(screen.getByText('Student Performance Summary')).toBeInTheDocument()
   })
 
   it('shows username in the table', () => {
-    renderWithProviders(
-      <StudentStatsTable attempts={[highScoreAttempt]} />
-    )
+    renderWithProviders(<StudentStatsTable attempts={[highScoreAttempt]} />)
     expect(screen.getByText('jdoe')).toBeInTheDocument()
   })
 
   it('shows green badge for score >= 80', () => {
-    renderWithProviders(
-      <StudentStatsTable attempts={[highScoreAttempt]} />
-    )
+    renderWithProviders(<StudentStatsTable attempts={[highScoreAttempt]} />)
     const badge = screen.getByText('85.0%')
     expect(badge).toBeInTheDocument()
     // Mantine Badge renders with a data-mantine-color or style containing the color
@@ -100,9 +91,7 @@ describe('StudentStatsTable', () => {
       score: 70,
       startedAt: '2024-01-03T00:00:00.000Z',
     })
-    renderWithProviders(
-      <StudentStatsTable attempts={[midScoreAttempt]} />
-    )
+    renderWithProviders(<StudentStatsTable attempts={[midScoreAttempt]} />)
     const badge = screen.getByText('70.0%')
     expect(badge).toBeInTheDocument()
     const badgeRoot = badge.closest('.mantine-Badge-root')
@@ -110,9 +99,7 @@ describe('StudentStatsTable', () => {
   })
 
   it('shows red badge for score < 60', () => {
-    renderWithProviders(
-      <StudentStatsTable attempts={[lowScoreAttempt]} />
-    )
+    renderWithProviders(<StudentStatsTable attempts={[lowScoreAttempt]} />)
     const badge = screen.getByText('45.0%')
     expect(badge).toBeInTheDocument()
     const badgeRoot = badge.closest('.mantine-Badge-root')

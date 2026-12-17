@@ -1,10 +1,4 @@
-import {
-  feedbackLevels,
-  type DetailedQuestionReview,
-  type Feedback,
-  type FeedbackLevel,
-  type QuizItem,
-} from '@/types'
+import { feedbackLevels, type DetailedQuestionReview, type Feedback, type FeedbackLevel, type QuizItem } from '@/types'
 
 /**
  * Server-side enforcement of a quiz's feedbackVisibility setting.
@@ -46,18 +40,24 @@ export function answerFeedbackFor(level: FeedbackLevel, feedback: Feedback): Fee
  * answering, so it is not sent otherwise.
  */
 export function presentedItemFor<T extends Pick<QuizItem, 'reference'>>(level: FeedbackLevel, item: T): T
-export function presentedItemFor<T extends Pick<QuizItem, 'reference'>>(level: FeedbackLevel, item: T | undefined): T | undefined
+export function presentedItemFor<T extends Pick<QuizItem, 'reference'>>(
+  level: FeedbackLevel,
+  item: T | undefined,
+): T | undefined
 export function presentedItemFor<T extends Pick<QuizItem, 'reference'>>(level: FeedbackLevel, item: T | undefined) {
   if (!item || showsJustifications(level)) return item
   return { ...item, reference: null }
 }
 
 /** The question-by-question review on the results screen. */
-export function reviewQuestionsFor(level: FeedbackLevel, questions: DetailedQuestionReview[]): DetailedQuestionReview[] {
+export function reviewQuestionsFor(
+  level: FeedbackLevel,
+  questions: DetailedQuestionReview[],
+): DetailedQuestionReview[] {
   if (!showsCorrectness(level)) return []
   if (showsJustifications(level)) return questions
-  return questions.map((question) => ({
+  return questions.map(question => ({
     ...question,
-    options: question.options.map((option) => ({ ...option, justification: null })),
+    options: question.options.map(option => ({ ...option, justification: null })),
   }))
 }

@@ -136,7 +136,11 @@ type Case = { name: string; call: () => Promise<Response>; staffOnly: boolean }
 const cases: Case[] = [
   // Admin-only
   { name: 'GET /api/users', call: () => usersRoute.GET(), staffOnly: true },
-  { name: 'POST /api/users', call: () => usersRoute.POST(req('/api/users', 'POST', { username: 'x' })), staffOnly: true },
+  {
+    name: 'POST /api/users',
+    call: () => usersRoute.POST(req('/api/users', 'POST', { username: 'x' })),
+    staffOnly: true,
+  },
 
   // Question bank
   { name: 'GET /api/items', call: () => itemsRoute.GET(req('/api/items?courseId=c1')), staffOnly: true },
@@ -146,7 +150,11 @@ const cases: Case[] = [
     call: () => itemsRoute.PATCH(req('/api/items', 'PATCH', { ids: ['i1'], active: false })),
     staffOnly: true,
   },
-  { name: 'DELETE /api/items', call: () => itemsRoute.DELETE(req('/api/items', 'DELETE', { ids: ['i1'] })), staffOnly: true },
+  {
+    name: 'DELETE /api/items',
+    call: () => itemsRoute.DELETE(req('/api/items', 'DELETE', { ids: ['i1'] })),
+    staffOnly: true,
+  },
   {
     name: 'PATCH /api/items/[id]',
     call: () => itemRoute.PATCH(req('/api/items/i1', 'PATCH', { active: false }), params('i1')),
@@ -167,8 +175,16 @@ const cases: Case[] = [
   { name: 'GET /api/modules', call: () => modulesRoute.GET(req('/api/modules?courseOfferingId=o1')), staffOnly: true },
 
   // Analytics
-  { name: 'GET /api/data/attempt', call: () => dataAttemptRoute.GET(req('/api/data/attempt?quizId=q1')), staffOnly: true },
-  { name: 'GET /api/data/question', call: () => dataQuestionRoute.GET(req('/api/data/question?quizId=q1')), staffOnly: true },
+  {
+    name: 'GET /api/data/attempt',
+    call: () => dataAttemptRoute.GET(req('/api/data/attempt?quizId=q1')),
+    staffOnly: true,
+  },
+  {
+    name: 'GET /api/data/question',
+    call: () => dataQuestionRoute.GET(req('/api/data/question?quizId=q1')),
+    staffOnly: true,
+  },
   {
     name: 'GET /api/data/theta',
     call: () => dataThetaRoute.GET(req('/api/data/theta?courseOfferingId=o1')),
@@ -224,7 +240,10 @@ const cases: Case[] = [
   // Another student's attempt (attempt a1 belongs to "victim")
   {
     name: 'POST /api/quiz/attempt/step',
-    call: () => stepRoute.POST(req('/api/quiz/attempt/step', 'POST', { attemptId: 'a1', itemId: 'i1', itemToken: 't', answerIndex: 0 })),
+    call: () =>
+      stepRoute.POST(
+        req('/api/quiz/attempt/step', 'POST', { attemptId: 'a1', itemId: 'i1', itemToken: 't', answerIndex: 0 }),
+      ),
     staffOnly: true,
   },
   {
@@ -240,9 +259,7 @@ const cases: Case[] = [
 const writeMocks = () => {
   const writes = ['create', 'createMany', 'update', 'updateMany', 'delete', 'deleteMany', 'upsert']
   const models = Object.values(prisma as unknown as Record<string, Record<string, unknown>>)
-  const fns = models.flatMap((m) =>
-    typeof m === 'object' && m ? writes.map((w) => m[w]).filter(Boolean) : [],
-  )
+  const fns = models.flatMap(m => (typeof m === 'object' && m ? writes.map(w => m[w]).filter(Boolean) : []))
   return [...fns, (prisma as unknown as { $transaction: unknown }).$transaction] as ReturnType<typeof vi.fn>[]
 }
 
@@ -257,10 +274,10 @@ const setUpFixtures = (targetEnrollmentRole: Role = 'STUDENT') => {
   }) => {
     if (args?.where?.userId === SESSION.userId) {
       const roles = args.where.offeringRole?.in ?? []
-      const mine = caller.enrollments.filter((e) => roles.includes(e.role))
+      const mine = caller.enrollments.filter(e => roles.includes(e.role))
       return args.select?.offering
-        ? mine.map((e) => ({ offering: { courseId: e.courseId } }))
-        : mine.map((e) => ({ offeringId: e.offeringId }))
+        ? mine.map(e => ({ offering: { courseId: e.courseId } }))
+        : mine.map(e => ({ offeringId: e.offeringId }))
     }
     return [{ id: 'e1', offeringId: 'o1', offeringRole: targetEnrollmentRole }]
   }) as never)
@@ -336,11 +353,13 @@ describe('anonymous visitors to the quiz attempt routes', () => {
   // The session is checked before the body is parsed, so a malformed body gets a 401, not a 500
   it.each(attemptRoutes)('POST /api/quiz/attempt/$name returns 401 for a malformed body', async ({ name, POST }) => {
     become({ loggedIn: false })
-    const res = await POST(new NextRequest(`${BASE}/api/quiz/attempt/${name}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: '{not json',
-    }))
+    const res = await POST(
+      new NextRequest(`${BASE}/api/quiz/attempt/${name}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: '{not json',
+      }),
+    )
     expect(res.status).toBe(401)
   })
 })
@@ -357,7 +376,7 @@ describe('users with no role in the course (staff of a different course)', () =>
 describe('students of the course', () => {
   const student = () => become({ enrollments: [{ offeringId: 'o1', courseId: 'c1', role: 'STUDENT' }] })
 
-  it.each(cases.filter((c) => c.staffOnly))('$name returns 403 and writes nothing', async ({ call }) => {
+  it.each(cases.filter(c => c.staffOnly))('$name returns 403 and writes nothing', async ({ call }) => {
     student()
     const res = await call()
     expect(res.status).toBe(403)

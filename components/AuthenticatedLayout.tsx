@@ -6,22 +6,18 @@ import { InstructorTabs } from './InstructorTabs'
 import { CourseProvider } from '@/lib/course-context'
 
 interface AuthenticatedLayoutProps {
-    children: React.ReactNode
+  children: React.ReactNode
 }
 
 export const AuthenticatedLayout = ({ children }: AuthenticatedLayoutProps) => {
-    return (
-        <CourseProvider>
-            <AppShell
-                header={{ height: 60 }}
-            >
-                <Navbar />
-                <AppShell.Main>
-                    <InstructorTabs>
-                        {children}
-                    </InstructorTabs>
-                </AppShell.Main>
-            </AppShell>
-        </CourseProvider>
-    )
+  return (
+    <CourseProvider>
+      <AppShell header={{ height: 60 }}>
+        <Navbar />
+        <AppShell.Main>
+          <InstructorTabs>{children}</InstructorTabs>
+        </AppShell.Main>
+      </AppShell>
+    </CourseProvider>
+  )
 }

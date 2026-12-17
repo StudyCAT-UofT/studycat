@@ -25,9 +25,9 @@ const key = () => deriveSigningKey('studycat:presented-item:v1')
 const sign = (payload: string) => createHmac('sha256', key()).update(payload).digest()
 
 export function signPresentedItem(item: PresentedItem): string {
-  const payload = Buffer.from(
-    JSON.stringify({ a: item.attemptId, i: item.itemId, p: item.position }),
-  ).toString('base64url')
+  const payload = Buffer.from(JSON.stringify({ a: item.attemptId, i: item.itemId, p: item.position })).toString(
+    'base64url',
+  )
   return `${payload}.${sign(payload).toString('base64url')}`
 }
 
@@ -51,10 +51,7 @@ export function verifyPresentedItem(token: unknown): PresentedItem | null {
 }
 
 /** True if `token` proves `itemId` is the item presented at `position` in `attemptId`. */
-export function isPresentedItem(
-  token: unknown,
-  expected: PresentedItem,
-): boolean {
+export function isPresentedItem(token: unknown, expected: PresentedItem): boolean {
   const claim = verifyPresentedItem(token)
   return (
     claim !== null &&
