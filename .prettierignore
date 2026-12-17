@@ -2,12 +2,9 @@
 
 # Generated or vendored
 pnpm-lock.yaml
+.pnpm-store/
 external/
 public/
 
 # Shibboleth SSO configuration and docs, also skipped by stylelint
 shibboleth/
-
-# Local pnpm store and test data, if present
-.pnpm-store/
-test-data/

@@ -1025,7 +1025,7 @@ For issues or questions:
 
 > **Version 2.4 Changes:** Added Issues 14 and 15 to the Troubleshooting section covering the two runtime issues discovered during end-to-end testing: IdP login page returning 404 due to missing `:4443` port in SSO endpoint URLs (Issue 14), and SP failing to locate IdP metadata when the `entityID` attribute is accidentally changed alongside the endpoint URLs (Issue 15). Expanded Issue 9 to explain the init script's short-lived `validUntil` as a common cause.
 
-> **Version 2.3 Changes:** Fixed one additional bug in Step 3g found during end-to-end login testing: 4. **Step 3g**: Added Python script to fix SSO/SLO endpoint `Location` URLs to include `:4443` (the IdP's HTTPS port). The init script generates metadata with port-less URLs (defaulting to 443), causing browsers to 404 on the IdP login page. The fix explicitly targets only `Location=` attributes to avoid corrupting the `entityID` attribute.
+> **Version 2.3 Changes:** Fixed one additional bug in Step 3g found during end-to-end login testing: Added Python script to fix SSO/SLO endpoint `Location` URLs to include `:4443` (the IdP's HTTPS port). The init script generates metadata with port-less URLs (defaulting to 443), causing browsers to 404 on the IdP login page. The fix explicitly targets only `Location=` attributes to avoid corrupting the `entityID` attribute.
 
 > **Version 2.2 Changes:** Fixed three bugs found during fresh-setup verification:
 >
