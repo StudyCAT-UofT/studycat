@@ -156,7 +156,7 @@ export const POST = async (request: NextRequest) => {
       await prisma.response.delete({
         where: { id: response.id },
       });
-      
+
       return NextResponse.json(
         { error: `FastAPI service error: ${error instanceof Error ? error.message : 'Unknown error'}` },
         { status: 500 }
@@ -170,7 +170,6 @@ export const POST = async (request: NextRequest) => {
         data: {
           status: 'COMPLETED',
           finishedAt: new Date(),
-          // The final ability estimate (theta) per module, not the true/false mastery flags
           engineMasteryAtFinish: JSON.stringify(fastApiData.theta),
         },
       });

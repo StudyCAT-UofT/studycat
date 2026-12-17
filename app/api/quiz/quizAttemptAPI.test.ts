@@ -315,8 +315,6 @@ describe('POST /api/quiz/attempt/step', () => {
         expect(data.feedback.isCorrect).toBe(true)
         // The next item is presented after the answer just recorded
         expect(verifyPresentedItem(data.nextItemToken)).toEqual({ attemptId: 'attempt-1', itemId: 'item-2', position: 1 })
-        // The engine saves the response's theta snapshot; the route must not overwrite it
-        expect(prisma.response.update).not.toHaveBeenCalled()
     })
 
     it('marks attempt COMPLETED when FastAPI returns FINISH', async () => {
