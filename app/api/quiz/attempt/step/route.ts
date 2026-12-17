@@ -170,19 +170,11 @@ export const POST = async (request: NextRequest) => {
         data: {
           status: 'COMPLETED',
           finishedAt: new Date(),
-          engineMasteryAtFinish: JSON.stringify(fastApiData.mastery),
+          // The final ability estimate (theta) per module, not the true/false mastery flags
+          engineMasteryAtFinish: JSON.stringify(fastApiData.theta),
         },
       });
     }
-
-    // The FastAPI service should have already updated the response with the mastery snapshot
-    // But let's ensure it's set in case there was an issue
-    await prisma.response.update({
-      where: { id: response.id },
-      data: {
-        engineMasterySnapshot: JSON.stringify(fastApiData.mastery),
-      },
-    });
 
     // Return response to frontend, revealing only what the quiz's feedback setting allows
     const feedbackLevel = toFeedbackLevel(attempt.quiz.feedbackVisibility);

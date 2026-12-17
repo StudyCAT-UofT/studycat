@@ -309,13 +309,14 @@ describe('POST /api/quiz/attempt/step', () => {
             next_item: { item_id: 'item-2', skill: 'mod-1', stem: 'Next?', options: [] },
         })
         vi.mocked(prisma.attempt.update).mockResolvedValue(mockAttempt as never)
-        vi.mocked(prisma.response.update).mockResolvedValue({} as never)
         const res = await stepRoute(makeRequest(stepBody()))
         expect(res.status).toBe(200)
         const data = await res.json()
         expect(data.feedback.isCorrect).toBe(true)
         // The next item is presented after the answer just recorded
         expect(verifyPresentedItem(data.nextItemToken)).toEqual({ attemptId: 'attempt-1', itemId: 'item-2', position: 1 })
+        // The engine saves the response's theta snapshot; the route must not overwrite it
+        expect(prisma.response.update).not.toHaveBeenCalled()
     })
 
     it('marks attempt COMPLETED when FastAPI returns FINISH', async () => {
@@ -329,11 +330,16 @@ describe('POST /api/quiz/attempt/step', () => {
             next_action: 'FINISH',
         })
         vi.mocked(prisma.attempt.update).mockResolvedValue({ ...mockAttempt, status: 'COMPLETED' } as never)
-        vi.mocked(prisma.response.update).mockResolvedValue({} as never)
         const res = await stepRoute(makeRequest(stepBody()))
         expect(res.status).toBe(200)
         expect(prisma.attempt.update).toHaveBeenCalledWith(
-            expect.objectContaining({ data: expect.objectContaining({ status: 'COMPLETED' }) })
+            expect.objectContaining({
+                data: expect.objectContaining({
+                    status: 'COMPLETED',
+                    // The final theta per module, not the true/false mastery flags
+                    engineMasteryAtFinish: JSON.stringify({ 'mod-1': 1.0 }),
+                }),
+            })
         )
     })
 
@@ -513,7 +519,6 @@ describe('feedback visibility', () => {
         )
         vi.mocked(prisma.item.findUnique).mockResolvedValue(itemWithJustifications as never)
         vi.mocked(prisma.response.create).mockResolvedValue({ id: 'resp-1' } as never)
-        vi.mocked(prisma.response.update).mockResolvedValue({} as never)
         vi.mocked(fastApiClient.stepAttempt).mockResolvedValue({
             attempt_id: 'attempt-1',
             theta: { 'mod-1': -0.4 },
